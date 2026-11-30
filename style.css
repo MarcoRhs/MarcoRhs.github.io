@@ -1686,3 +1686,17 @@ footer a { color: var(--ink); }
 .german-profile .contact-section > div:first-child p:last-child { margin-top: 20px; }
 @media (max-width: 900px) { .german-profile .adoption-record { grid-template-columns: 1fr; } }
 @media (max-width: 760px) { .german-profile .adoption-section .career-timeline { grid-template-columns: 1fr; } .german-profile .adoption-section .career-timeline > div + div { border-left: 0; border-top: 1px solid #cbdccc; } .german-profile .credential-card { grid-template-columns: 1fr; } .german-profile .credential-card > p:last-child { grid-column: auto; } }
+@media (max-width: 1040px) {
+  .german-profile .hero { min-height: 0; padding-bottom: 24px; }
+  .german-profile .hero-portrait { position: relative; inset: auto; height: clamp(450px, 130vw, 540px); margin-top: 24px; }
+  .german-profile .hero-portrait img { right: 4%; bottom: -8%; height: 106%; }
+  .german-profile .hero-bottom { position: relative; inset: auto; margin-top: 10px; }
+}
+@media (max-width: 760px) {
+  .german-profile .adoption-record-intro,
+  .german-profile .career-timeline,
+  .german-profile .career-timeline > div { min-width: 0; }
+  .german-profile .adoption-record-intro strong,
+  .german-profile .career-timeline p,
+  .german-profile .hero-proof span { overflow-wrap: anywhere; }
+}
