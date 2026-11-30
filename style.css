@@ -1675,3 +1675,14 @@ footer a { color: var(--ink); }
   .language-link { padding-inline: 5px; }
   .nav-cta { padding-inline: 8px; }
 }
+
+/* German page: four career entries and grouped contact content. */
+.german-profile .adoption-record { grid-template-columns: minmax(230px, .7fr) minmax(0, 1.3fr); }
+.german-profile .adoption-section .career-timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.german-profile .adoption-section .career-timeline > div:nth-child(3) { border-left: 0; }
+.german-profile .adoption-section .career-timeline > div:nth-child(n+3) { border-top: 1px solid #cbdccc; }
+.german-profile .credential-card { grid-template-columns: 185px minmax(180px, .8fr) minmax(0, 1.2fr); }
+.german-profile .credential-card > p:last-child { grid-column: 3; }
+.german-profile .contact-section > div:first-child p:last-child { margin-top: 20px; }
+@media (max-width: 900px) { .german-profile .adoption-record { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .german-profile .adoption-section .career-timeline { grid-template-columns: 1fr; } .german-profile .adoption-section .career-timeline > div + div { border-left: 0; border-top: 1px solid #cbdccc; } .german-profile .credential-card { grid-template-columns: 1fr; } .german-profile .credential-card > p:last-child { grid-column: auto; } }

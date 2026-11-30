@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://ulkqedfxgogayealzqpv.supabase.co; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Marco Rohns – KI-Implementierung und Customer Success</title>
@@ -25,7 +25,7 @@
 <link rel="alternate" type="text/markdown" href="../resume.md" title="Lebenslauf als Markdown (Englisch)">
 <link rel="alternate" type="text/plain" href="../llms.txt" title="Quellenübersicht für KI-Assistenten">
 <link rel="preload" href="../assets/marco-hero.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="../style.css?v=28">
+<link rel="stylesheet" href="../style.css?v=29">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -78,6 +78,7 @@
         <p class="intro">Von der ersten Anforderung bis zur Nutzung im Arbeitsalltag: Mit Erfahrung aus dem Customer Success bei Ryte, der Einführung von KI-Lösungen bei e-bot7 und der Entwicklung von ManeMap verbinde ich Kundenbedürfnisse mit technischer Umsetzung.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#adoption">Berufserfahrung <span aria-hidden="true">↘</span></a>
+          <a class="button button-secondary" href="#askzone">Lebenslauf befragen ↗</a>
           <a class="button button-secondary" href="#arbeitsproben">Arbeitsproben <span aria-hidden="true">↘</span></a>
         </div>
       </div>
@@ -101,6 +102,7 @@
         <p>Ich habe Einführung, technische Abstimmung und Kundenbetreuung verantwortet und eng mit Produkt, Entwicklung und Vertrieb zusammengearbeitet.</p>
       </div>
       <div class="adoption-record">
+        <div class="adoption-record-intro"><span>In der Praxis</span><strong>Kundenbedürfnisse verstehen und gemeinsam mit technischen Teams umsetzen.</strong></div>
         <div class="career-timeline">
           <div>
             <span>2022–2025 / Ryte</span>
@@ -154,16 +156,19 @@
       </div>
     </section>
 
+    <section class="ask-section" id="askzone" aria-labelledby="ask-title">
+      <div class="ask-intro"><p class="eyebrow">Fragen zum Lebenslauf</p><h2 id="ask-title"><span>Fragen Sie direkt nach.</span><picture><source srcset="../assets/gpt-pet.webp" type="image/webp"><img class="ask-pet" src="../assets/gpt-pet-transparent.png" width="70" height="84" alt=""></picture></h2><p>Fragen zu meiner Erfahrung, technischen Entscheidungen oder passenden Rollen. Die Antworten basieren auf meinem veröffentlichten Lebenslauf und können Fehler enthalten.</p><div class="source-links"><a href="../Marco_Rohns_CV.pdf" download>Lebenslauf als PDF ↓</a><a href="../resume.md" hreflang="en">Lebenslauf lesen (Englisch) ↗</a></div></div>
+      <div class="ask-panel panel-border" aria-label="Lebenslauf-Assistent"><div class="ask-panel-head"><div><p class="panel-eyebrow">Lebenslauf-Assistent</p><h3>Was möchten Sie wissen?</h3></div><span class="availability">DE · EN · ES</span></div><div class="askbox"><label for="q">Ihre Frage</label><textarea id="q" rows="3" maxlength="600" placeholder="Welche Erfahrung hat Marco mit der Einführung von KI?"></textarea><div class="askrow"><span class="hint">Mit Enter absenden. Bis zu 15 Fragen pro Tag.</span><span><button class="primary" id="askBtn" type="button">Fragen</button><button class="ghost stop" id="stopBtn" type="button" hidden>Stoppen</button></span></div></div><p class="chips-label">Frage auswählen</p><div class="chips" id="chips" aria-label="Vorgeschlagene Fragen"></div><p class="panel-note">Bitte prüfen Sie wichtige Angaben anhand der Quelle.</p><p class="ask-privacy">AskCV übermittelt Ihre Frage an Supabase und Google Gemini. Fragen und Antworten werden bis zu 90 Tage gespeichert. <a href="../privacy.html#askcv">Datenschutzhinweise (Englisch)</a></p><div class="thread" id="thread" aria-live="polite"></div></div>
+    </section>
     <section class="contact-section panel-border" id="kontakt" aria-labelledby="contact-title">
-      <p class="eyebrow">Kontakt</p>
+      <div><p class="eyebrow">Kontakt</p>
       <h2 id="contact-title">Lassen Sie uns ins Gespräch kommen.</h2>
-      <p>Ich suche eine unbefristete Remote-Stelle in der KI-Implementierung, Lösungsberatung, im technischen Customer Success oder im Technical Account Management. Vollzeit oder passende Teilzeit sind möglich.</p>
+      <p>Ich suche eine unbefristete Remote-Stelle in der KI-Implementierung, Lösungsberatung, im technischen Customer Success oder im Technical Account Management. Vollzeit oder passende Teilzeit sind möglich.</p><p><a href="../resume.md" hreflang="en">Lebenslauf als Text (Englisch)</a></p></div>
       <div class="contact-actions">
         <a class="button button-light" href="mailto:marco.rohns12@gmail.com">E-Mail schreiben</a>
         <a class="button button-outline" href="../Marco_Rohns_CV.pdf" download>Lebenslauf (Englisch) ↓</a>
         <a class="button button-outline" href="https://www.linkedin.com/in/marco-rohns" rel="noopener">LinkedIn ↗</a>
       </div>
-      <p><a href="../resume.md" hreflang="en">Lebenslauf als Text (Englisch)</a></p>
     </section>
   </main>
 
@@ -172,5 +177,6 @@
     <div><a href="../legal.html">Impressum</a><a href="../privacy.html">Datenschutz</a><a href="../" hreflang="en" lang="en">English</a></div>
   </footer>
 </div>
+<script src="askcv-de.js?v=1" defer></script>
 </body>
 </html>
