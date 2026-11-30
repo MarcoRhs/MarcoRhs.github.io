@@ -1659,3 +1659,19 @@ footer a { color: var(--ink); }
 }
 .direction-art-phone img { border-width: 2px; border-radius: 17px; }
 .screen-annotation .screen-preview-disclaimer { margin: 0 0 7px; color: #bfd4c3; font-size: 11px; }
+
+/* Keep mobile controls and proof cards readable across both languages. */
+@media (max-width: 760px) {
+  .home-page .hero-actions { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .home-page .hero-actions .button { grid-column: auto; width: 100%; min-width: 0; white-space: normal; text-align: center; }
+  .hero-proof { width: min(185px, 43%); min-width: 0; }
+  .hero-proof span { white-space: normal; }
+  .hero-proof-adoption { left: 4%; right: auto; top: 48%; }
+  .hero-proof-product { right: 4%; left: auto; top: 68%; bottom: auto; }
+}
+@media (max-width: 380px) {
+  .site-header .brand span { font-size: 14px; }
+  .site-header nav { gap: 0; }
+  .language-link { padding-inline: 5px; }
+  .nav-cta { padding-inline: 8px; }
+}
