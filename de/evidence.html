@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Nachweise und technische Entscheidungen – Marco Rohns</title>
+<meta name="description" content="Quellcode, datierte Testergebnisse und technische Entscheidungen zu AskCV und ManeMap. Mit Angaben dazu, was die Nachweise abdecken.">
+<link rel="canonical" href="https://marcorhs.github.io/de/evidence.html">
+<link rel="alternate" hreflang="en" href="https://marcorhs.github.io/evidence.html">
+<link rel="alternate" hreflang="de" href="https://marcorhs.github.io/de/evidence.html">
+<link rel="icon" href="../assets/favicon-64.png" type="image/png">
+<link rel="stylesheet" href="../style.css?v=36">
+<link rel="stylesheet" href="../evidence.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": "https://marcorhs.github.io/de/evidence.html#webpage",
+  "name": "Was kannst du selbst prüfen?",
+  "description": "Öffentlicher Quellcode, Testberichte und technische Entscheidungen zu AskCV und ManeMap.",
+  "url": "https://marcorhs.github.io/de/evidence.html",
+  "inLanguage": "de",
+  "isPartOf": {
+    "@id": "https://marcorhs.github.io/#website"
+  },
+  "about": [
+    {
+      "@id": "https://marcorhs.github.io/#marco-rohns"
+    },
+    {
+      "@id": "https://www.manemap.app/#app"
+    },
+    {
+      "@id": "https://marcorhs.github.io/askcv.html#article"
+    },
+    {
+      "@id": "https://marcorhs.github.io/architecture.html#article"
+    }
+  ]
+}
+</script>
+</head>
+<body><a class="skip-link" href="#main">Zum Inhalt</a><div class="page-shell">
+<header class="site-header"><a class="brand" href="./"><img src="../photo.jpg" width="40" height="40" alt=""><span>Marco Rohns</span></a><nav aria-label="Hauptnavigation"><div class="nav-links" id="nav-links"><a class="nav-link" href="./">Portfolio</a><a class="nav-link" href="architecture.html">ManeMap</a><a class="nav-link" href="askcv.html">AskCV</a></div><a class="nav-link language-link" href="../evidence.html" hreflang="en" lang="en">English</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menü öffnen"><span></span><span></span><span></span></button></nav></header>
+<main id="main">
+<section class="arch-hero"><p class="eyebrow">Nachweise und Entscheidungen</p><h1>Was kannst du selbst prüfen?</h1><p>Hier kannst du nachvollziehen, wie die Systeme umgesetzt wurden, welche Tests dokumentiert sind und wo ihre Aussagekraft endet. Öffentlichen Code kannst du direkt einsehen. Angaben zur Umsetzung von ManeMap und zu Ergebnissen aus Kundenprojekten stammen aus meiner eigenen Arbeit und wurden für diese Seite nicht unabhängig geprüft.</p><div class="source-links"><a href="#askcv">Nachweise zu AskCV ↓</a><a href="#milo">Nachweise zu ManeMap ↓</a><a href="#decisions">Technische Entscheidungen ↓</a></div></section>
+<section class="architecture-section" id="askcv"><div class="section-heading"><p class="eyebrow">Öffentliche Implementierung</p><h2>AskCV: Quellcode, Grenzen und Tests</h2><p>Der Assistent übergibt dem Modell den geprüften Lebenslauf vollständig und kontrolliert danach das Antwortformat. Eine Wissenssuche ist dafür nicht eingesetzt. Ein gültiger Verweis auf einen Lebenslaufabschnitt allein belegt keine Aussage in der Antwort.</p></div>
+<div class="credentials-grid"><article class="credential-card"><p class="card-kicker">Quellcode</p><h3>Die Umsetzung im Code nachvollziehen</h3><p>Im Repository findest du Eingabeprüfung, Aufbau der Modellanfrage, Prüfung der Quellenangaben, Anfragelimits und Fehlerbehandlung.</p><a href="https://github.com/MarcoRhs/MarcoRhs.github.io/tree/main/supabase/functions/ask-cv">Quellcode öffnen ↗</a></article>
+<article class="credential-card"><p class="card-kicker">Historischer Stand · 2. Oktober 2026</p><h3>31 von 31 Offline-Tests bestanden</h3><p>Der dokumentierte Test nach der letzten Korrektur lief mit Gemini 2.5 Flash, Musterprüfungen und manueller Sichtung. Er sagt nichts über den heutigen Betrieb oder die allgemeine Richtigkeit der Antworten aus.</p><a href="https://github.com/MarcoRhs/MarcoRhs.github.io/blob/main/docs/evaluation.md">Testbericht lesen (Englisch) ↗</a></article>
+<article class="credential-card"><p class="card-kicker">Methode und Risiken</p><h3>Was die Prüfungen abdecken</h3><p>Festgelegte Fragen überprüfen konkrete Fehlerfälle. Auch bestandene Wiederholungstests können keine Sicherheit bei unbekannten Eingaben oder gezielten Angriffen garantieren.</p><a href="https://github.com/MarcoRhs/MarcoRhs.github.io/blob/main/docs/threat-model.md">Risikobewertung lesen (Englisch) ↗</a></article></div><div class="source-links"><a href="askcv.html">Technische Fallstudie lesen →</a><a href="https://github.com/MarcoRhs/MarcoRhs.github.io/actions">Automatische Prüfläufe auf GitHub ansehen ↗</a></div></section>
+<section class="architecture-section architecture-section-dark" id="milo"><div class="section-heading"><p class="eyebrow">Nicht öffentlicher Quellcode · eigener Testbericht</p><h2>ManeMap: App und Notfallweiterleitung</h2><p>Die heutige Kotlin-App mit Compose folgte auf eine erste React-Native-Version, die mit einem externen Team entstand. Die App ist öffentlich verfügbar. Ihr Quellcode bleibt privat, daher lassen sich Angaben zur Umsetzung über diese Seite nicht unabhängig prüfen.</p></div><div class="credentials-grid"><article class="credential-card"><p class="card-kicker">Veröffentlicht · 21. August 2026</p><h3>Weiterleitungstests für v117</h3><p>Unter 103 regelbasierten Fällen war ein bekannter Fehler. Alle zwölf Kurzprüfungen im Live-System bestanden. Der Bericht deckt die Notfallweiterleitung dieser Version ab. Klinische Richtigkeit, Relevanz der Suche, Quellentreue der Antworten und heutige Leistung liegen außerhalb des Prüfumfangs.</p><a href="https://github.com/MarcoRhs/MarcoRhs.github.io/blob/main/docs/milo-evaluation.md">Testbericht zur Version lesen (Englisch) ↗</a></article><article class="credential-card"><p class="card-kicker">Architektur</p><h3>Vom Pferdeprofil zur Antwort</h3><p>Die Fallstudie beschreibt, wie Kontext zusammengestellt, Wissen abgerufen und Anfragen weitergeleitet werden. Du findest dort auch Fehlerfälle und erfährst, welche Vorkehrungen umgesetzt und welche Ergebnisse gemessen wurden.</p><a href="architecture.html">ManeMap-Architektur ansehen →</a></article></div></section>
+<section class="architecture-section" id="decisions"><div class="section-heading"><p class="eyebrow">Technische Abwägungen</p><h2>Warum ich mich so entschieden habe</h2></div><div class="credentials-grid"><article class="credential-card"><p class="card-kicker">AskCV · Wissensgrundlage</p><h3>Den vollständigen Lebenslauf nutzen</h3><p>Der kurze, geprüfte Lebenslauf passt vollständig in die Modellanfrage. Das spart eine Suchrangfolge und einen weiteren Dienst. Die Größe des Texts und die gemeinsame Bereitstellung von Code und Quelle bleiben zu beachten. Wenn die Quelle wächst oder gezielt durchsucht werden muss, lohnt es sich, die Wissenssuche neu zu prüfen.</p></article><article class="credential-card"><p class="card-kicker">AskCV · Antwortprüfung</p><h3>Erlaubte Quellenangaben aus dem Lebenslauf ableiten</h3><p>Ein Test zeigte, dass ein starres Limit eine Antwort mit sechs gültigen Abschnittsverweisen abwies. Das Limit richtet sich jetzt nach der erlaubten Quellenliste. Ein gültiger Verweis allein bestätigt den Inhalt der Antwort noch nicht.</p></article><article class="credential-card"><p class="card-kicker">ManeMap · Zuverlässigkeit</p><h3>Wartezeiten beim Modellaufruf begrenzen</h3><p>Die Architektur beschreibt feste Zeitlimits, begrenzte Wiederholungen und Abbrüche. Das sind Vorkehrungen im Code. Veröffentlichte Messwerte zu Verfügbarkeit und Antwortzeit liegen hier nicht vor.</p></article></div></section>
+<section class="contact-section"><div><p class="eyebrow">Zusammenarbeit</p><h2>Was möchtest du für dein Team umsetzen?</h2><p>Schreib mir, wenn du über eine Stelle, eine Einführung oder ein KI-Projekt mit Kundenkontakt sprechen möchtest.</p></div><div class="contact-actions"><a class="button button-light" href="mailto:marco.rohns12@gmail.com">Marco schreiben ↗</a><a class="button button-outline" href="./">Portfolio →</a></div></section>
+</main><footer><p>Die historischen Ergebnisse tragen ein Datum. In den öffentlichen Prüfläufen findest du das Ausführungsdatum und den jeweiligen Prüfumfang.</p><div><a href="../privacy.html">Datenschutz</a><a href="../legal.html">Impressum</a></div></footer></div><script src="../arch.js?v=9" defer></script>
+</body></html>

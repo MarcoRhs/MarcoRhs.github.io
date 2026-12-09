@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AskCV: Technik und Tests – Marco Rohns</title>
+<meta name="description" content="So arbeitet AskCV mit dem Lebenslauf, prüft Eingaben und Antworten, begrenzt Anfragen und dokumentiert seine Tests.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AskCV: Technik und Tests – Marco Rohns">
+<meta property="og:description" content="Öffentlicher Quellcode, technische Entscheidungen, Wiederholungstests und bekannte Grenzen des Lebenslauf-Assistenten.">
+<meta property="og:url" content="https://marcorhs.github.io/de/askcv.html">
+<meta property="og:image" content="https://marcorhs.github.io/assets/social-preview.png?v=2">
+<link rel="icon" href="../assets/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="canonical" href="https://marcorhs.github.io/de/askcv.html">
+<link rel="alternate" hreflang="en" href="https://marcorhs.github.io/askcv.html">
+<link rel="alternate" hreflang="de" href="https://marcorhs.github.io/de/askcv.html">
+<link rel="alternate" type="text/plain" href="../llms-full.txt" title="Ausführliches Profil für KI-Agenten (Englisch)">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "@id": "https://marcorhs.github.io/de/askcv.html#article",
+  "headline": "So funktioniert der Lebenslauf-Assistent",
+  "description": "Wie AskCV den geprüften Lebenslauf nutzt, Quellenangaben kontrolliert und Anfragen verarbeitet. Mit dokumentierten Wiederholungstests.",
+  "inLanguage": "de",
+  "mainEntityOfPage": "https://marcorhs.github.io/de/askcv.html",
+  "isPartOf": {
+    "@id": "https://marcorhs.github.io/#website"
+  },
+  "author": {
+    "@type": "Person",
+    "@id": "https://marcorhs.github.io/#marco-rohns",
+    "name": "Marco Rohns",
+    "url": "https://marcorhs.github.io/"
+  },
+  "dateModified": "2026-11-04"
+}
+</script>
+<link rel="stylesheet" href="../style.css?v=36">
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Inhalt</a>
+<div class="page-shell">
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Marco Rohns – Startseite">
+      <img src="../photo.jpg" width="40" height="40" alt="Porträt von Marco Rohns">
+      <span>Marco Rohns</span>
+    </a>
+    <nav aria-label="Hauptnavigation">
+      <div class="nav-links" id="nav-links">
+        <a class="nav-link" href="./#work">Projekte</a>
+        <a class="nav-link" href="architecture.html">Architektur</a>
+        <a class="nav-link" href="askcv.html" aria-current="page">AskCV-Technik</a>
+        <a class="nav-link" href="./#askzone">Frag meinen Lebenslauf</a>
+      </div>
+      <a class="nav-cta" href="../Marco_Rohns_CV.pdf" download>Lebenslauf</a>
+      <a class="nav-link language-link" href="../askcv.html" hreflang="en" lang="en">English</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="arch-hero reveal" aria-labelledby="askcv-title">
+      <p class="eyebrow">Technische Fallstudie mit offenem Quellcode</p>
+      <h1 id="askcv-title">So funktioniert der Lebenslauf-Assistent</h1>
+      <p>Mit AskCV kannst du Fragen zu meiner Erfahrung stellen. Bei der Umsetzung ging es darum, die Wissensgrundlage festzulegen, fremde Eingaben sicher zu verarbeiten, Antworten zu prüfen und typische Fehlerfälle zu testen. Quellcode, Risikobewertung und datierte Testergebnisse sind öffentlich.</p>
+      <div class="source-links"><a href="./#askzone">AskCV ausprobieren →</a><a href="https://github.com/MarcoRhs/MarcoRhs.github.io/tree/main/supabase/functions/ask-cv" target="_blank" rel="noopener">Quellcode ansehen ↗</a><a href="evidence.html#askcv">Testergebnisse ansehen ↗</a></div>
+    </section>
+
+    <section class="proof-strip arch-proof reveal reveal-stagger" aria-label="AskCV im Überblick">
+      <div><strong>Geprüfte Wissensgrundlage</strong><span>Veröffentlichter Lebenslauf direkt in der Modellanfrage</span></div>
+      <div><strong>Keine Werkzeuge für das Modell</strong><span>Kein Zugriff auf Websuche oder private Daten</span></div>
+      <div><strong>Öffentlicher Quellcode</strong><span>Deno/TypeScript · Supabase · Gemini</span></div>
+      <div><strong>Dokumentierte Tests</strong><span>Vom 2. Oktober 2026</span></div>
+    </section>
+
+    <section class="architecture-section architecture-section-dark" aria-labelledby="askcv-decisions-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Architekturentscheidungen</p>
+        <h2 id="askcv-decisions-title">Warum der Lebenslauf direkt ins Modell geht</h2>
+        <p>Ein kurzer Lebenslauf stellt andere Anforderungen als Milos Arbeit mit Pferdedaten. Für AskCV passt der vollständige, geprüfte Lebenslauf direkt in die Modellanfrage. Vektorsuche und autonome Werkzeuge kommen nicht zum Einsatz.</p>
+      </div>
+      <div class="decision-grid reveal-stagger">
+        <article class="decision-card reveal"><span>Wissensgrundlage</span><h3>Eine geprüfte Quelle</h3><p>Aus dem Lebenslauf im Markdown-Format entsteht eine TypeScript-Konstante für den Systemprompt. So lassen sich Änderungen prüfen, und für den kurzen Text ist keine Rangfolge von Suchtreffern nötig. Bei Änderungen muss der generierte Text aktualisiert und neu bereitgestellt werden.</p></article>
+        <article class="decision-card reveal"><span>Verlauf</span><h3>Fragen bleiben ungeprüfte Eingaben</h3><p>Der Server übergibt die aktuelle und vorherige Fragen als ungeprüfte JSON-Daten. Frühere Antworten des Assistenten werden nicht erneut übermittelt. So bleibt der Kontext für Rückfragen erhalten, ohne dass mitgeschickte Antworten oder erfundene Lebenslaufangaben als Quelle gelten.</p></article>
+        <article class="decision-card reveal"><span>Ausgabe</span><h3>Das Antwortformat prüfen</h3><p>Der Server akzeptiert nur vollständige Antworten mit bekannten Abschnittsnamen als Quellenangabe. Abgeschnittene Antworten und ungültige Verweise werden verworfen. Ob jeder Satz durch den genannten Abschnitt belegt ist, lässt sich mit dieser Formatprüfung nicht feststellen.</p></article>
+      </div>
+    </section>
+
+    <section class="architecture-section" aria-labelledby="askcv-path-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Ablauf einer Anfrage</p>
+        <h2 id="askcv-path-title">Was zwischen Browser und Modell passiert</h2>
+        <p>Dein Browser sendet die Frage. Die Edge Function entscheidet, ob die Anfrage zulässig ist, bereitet sie für das Modell auf und prüft dessen Antwort. Datenbankzugriffe übernimmt die Anwendung. Das Modell hat keinen Datenbankzugriff.</p>
+      </div>
+      <ol class="arch-stage-grid reveal-stagger">
+        <li class="arch-stage reveal"><span>01 · EINLESEN</span><h3>Eingaben begrenzen</h3><p>Ungültiges JSON und leere Fragen werden abgewiesen. Der Anfragetext darf höchstens 8.000 UTF-8-Bytes und die Frage höchstens 600 JavaScript-Zeicheneinheiten umfassen. Es gehen bis zu vier frühere Fragen mit insgesamt 600 Einheiten mit.</p></li>
+        <li class="arch-stage reveal"><span>02 · LIMIT PRÜFEN</span><h3>Anfragen pro Tag zählen</h3><p>Datenbankzähler begrenzen die Anfragen auf 15 je IP-Gruppe und 1.000 insgesamt pro UTC-Tag. Die Funktion verwendet einen mit einem Zusatzwert geschützten Prüfwert der IP-Adresse. Geteilte Internetanschlüsse und Anfragen aus vielen Netzen bleiben Grenzen dieses Verfahrens.</p></li>
+        <li class="arch-stage reveal"><span>03 · ANTWORT ERSTELLEN</span><h3>Die Aufgabe für das Modell eingrenzen</h3><p>Gemini erhält den geprüften Lebenslauf, feste Regeln und die ungeprüften Fragen. Der Server beendet den Aufruf bei einer Zeitüberschreitung. Die Vorgaben verlangen belegte Fakten, klare Hinweise auf fehlende Informationen und Antworten auf Deutsch, Englisch oder Spanisch.</p></li>
+        <li class="arch-stage reveal"><span>04 · ANTWORT PRÜFEN</span><h3>Vollständigkeit und Quellenangaben prüfen</h3><p>Die Antwort muss vollständig sein und mit einer Quellenzeile enden, die bekannte Abschnittsnamen enthält. Vor der Prüfung entfernt der Server einen abschließenden Punkt. Fehlende, doppelte oder erfundene Quellenangaben führen zur Ablehnung.</p></li>
+        <li class="arch-stage reveal"><span>05 · ANZEIGEN</span><h3>Antwort als Text ausgeben</h3><p>Die Oberfläche zeigt Hervorhebungen und Listen an, ohne beliebiges HTML aus der Modellantwort einzubinden. Konkrete Meldungen erklären dir, wenn der Dienst nicht erreichbar ist, das Antwortformat ungültig ist oder du das Anfragelimit erreicht hast.</p></li>
+      </ol>
+      <div class="source-links"><a href="https://github.com/MarcoRhs/MarcoRhs.github.io/blob/main/supabase/functions/ask-cv/request.ts" target="_blank" rel="noopener">Eingabeprüfung im Code ↗</a><a href="https://github.com/MarcoRhs/MarcoRhs.github.io/blob/main/supabase/functions/ask-cv/prompt.ts" target="_blank" rel="noopener">Prompt und Prüfung der Quellenangaben ↗</a><a href="https://github.com/MarcoRhs/MarcoRhs.github.io/blob/main/supabase/functions/ask-cv/index.ts" target="_blank" rel="noopener">Anfrageverarbeitung im Code ↗</a></div>
+    </section>
+
+    <section class="architecture-section" aria-labelledby="askcv-eval-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Historischer Teststand · 2. Oktober 2026</p>
+        <h2 id="askcv-eval-title">Was sich durch die Tests geändert hat</h2>
+        <p>Nach der letzten Formatkorrektur bestanden laut Bericht 31 von 31 Offline-Wiederholungstests mit Gemini 2.5 Flash. Geprüft wurde anhand erwarteter Textmuster und durch manuelles Lesen kritischer Antworten. Das Ergebnis gilt für den damaligen Stand und misst weder die allgemeine Richtigkeit noch den heutigen Betrieb.</p>
+      </div>
+      <div class="credentials-grid reveal-stagger">
+        <article class="credential-card reveal"><p class="card-kicker">Vorgaben für Quellenangaben</p><h3>Der Server wies gültige Antworten ab</h3><p>Eine Antwort zur Eignung für eine Stelle verwies korrekt auf sechs Abschnitte. Der Server erlaubte nur fünf. Das Limit wurde an die erlaubten Quellen angepasst. Ein weiterer Test zeigte, dass auch ein Punkt am Ende einer gültigen Quellenangabe zur Ablehnung führte. Die Prüfung berücksichtigt ihn jetzt.</p></article>
+        <article class="credential-card reveal"><p class="card-kicker">Unbelegte Aussagen</p><h3>Auch das Zurückweisen braucht einen Test</h3><p>Erfundene Verlaufsdaten und Qualifikationen zeigen, ob Eingaben den Lebenslauf als Quelle verdrängen können. Eine Antwort wies eine erfundene Behauptung zurück, ließ aber den geforderten Hinweis „not in CV“ aus. Die Vorgabe wurde präzisiert und erneut geprüft.</p></article>
+        <article class="credential-card reveal"><p class="card-kicker">Grenzfälle und Darstellung</p><h3>Reale Eingaben zeigten Lücken</h3><p>Live-Tests deckten ungültiges JSON, lange Fragen, zu große UTF-8-Anfragen und Anfragen von fremden Webseiten ab. Rückmeldungen zeigten sichtbare Markdown-Zeichen und zusammengefallene Listen. Die Darstellung wurde angepasst, ohne beliebiges HTML aus Modellantworten zuzulassen.</p></article>
+      </div>
+      <div class="source-links"><a href="evidence.html#askcv">Ergebnisse, Beispiele und Grenzen ↗</a><a href="https://github.com/MarcoRhs/MarcoRhs.github.io/tree/main/scripts/eval" target="_blank" rel="noopener">Testskripte und Fälle ↗</a><a href="evidence.html#askcv">Risikobewertung ↗</a></div>
+    </section>
+
+    <section class="architecture-section" aria-labelledby="askcv-limits-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Risikobewertung und Grenzen</p>
+        <h2 id="askcv-limits-title">Was die Schutzmaßnahmen leisten</h2>
+        <p>Jede Schutzmaßnahme hat einen konkreten Zweck. Wichtige Angaben kannst du direkt im Lebenslauf prüfen oder mit mir besprechen.</p>
+      </div>
+      <div class="credentials-grid reveal-stagger">
+        <article class="credential-card reveal"><p class="card-kicker">Faktentreue</p><h3>Eine Quellenangabe allein reicht nicht aus</h3><p>Ein zulässiger Quellenname bestätigt, dass der Abschnitt existiert. Ob er jede Aussage stützt, bleibt offen. Das Modell kann Fakten auslassen, Anforderungen falsch verstehen oder unbelegte Behauptungen aufstellen. Die Tests decken festgelegte Fälle ab.</p></article>
+        <article class="credential-card reveal"><p class="card-kicker">Missbrauch und Kosten</p><h3>Anfragelimits begrenzen den Aufwand</h3><p>Die Herkunftsprüfung begrenzt Anfragen aus Browsern. Andere Programme können das Herkunftsfeld weglassen. Anfragen werden hauptsächlich über Zähler begrenzt. Diese prüfen keine Identität und erkennen keine Bots. Manche fehlgeschlagenen Anfragen werden zurückgebucht, daher sind die Zähler keine feste Kostengrenze.</p></article>
+        <article class="credential-card reveal"><p class="card-kicker">Daten und Betrieb</p><h3>Zugangsdaten bleiben auf dem Server</h3><p>Zugangsdaten des Anbieters und der Datenbank bleiben in der Edge Function. Die Anwendung speichert Fragen und Antworten gemäß den Datenschutzhinweisen. Gib keine vertraulichen Daten ein. Gemeinsam genutzte Infrastruktur und Einstellungen der veröffentlichten Anwendung bleiben Teil des Betriebs.</p></article>
+      </div>
+      <div class="source-links"><a href="../privacy.html">Datenschutz lesen (Englisch) →</a><a href="../resume.md">Lebenslauf lesen (Englisch) ↗</a></div>
+    </section>
+
+    <section class="architecture-section" aria-labelledby="askcv-value-title">
+      <div class="ownership-panel reveal">
+        <div><p class="eyebrow">Was du daran sehen kannst</p><h2 id="askcv-value-title">Vom Modellaufruf zur nutzbaren Anwendung</h2></div>
+        <div><p>Ich habe den öffentlichen Assistenten für dieses Portfolio konzipiert und gebaut. KI-Werkzeuge haben mich bei Umsetzung und Prüfung unterstützt. Du siehst hier, wie ich Anfragen und Modellvorgaben definiere, Schutzmaßnahmen einbaue, Fehler behandle, Tests durchführe und die Oberfläche gestalte.</p><p>Diese Erfahrung ist für klar umrissene interne Assistenten, KI-Funktionen mit Kundenkontakt und Einführungsprojekte relevant, in denen Quellen und zulässiges Verhalten klar feststehen müssen. AskCV zeigt die Umsetzung einer kleinen Anwendung. Modelltraining und Betrieb großer KI-Infrastruktur sind hier nicht belegt.</p><p>Milo nutzt zusätzlich eine Wissenssuche und Daten zum konkreten Pferd. Seine historischen Weiterleitungstests und die Lebenslauf-Tests von AskCV gelten jeweils für das getestete System.</p></div>
+      </div>
+    </section>
+
+    <section class="contact-section reveal" aria-labelledby="askcv-contact-title">
+      <div><p class="eyebrow">Austausch</p><h2 id="askcv-contact-title">Möchtest du KI in einen bestehenden Ablauf einbinden?</h2><p>Lass uns anschauen, wer die Lösung nutzt, welche Daten verfügbar sind, was schiefgehen kann und welcher erste Schritt im Alltag wirklich hilft.</p></div>
+      <div class="contact-actions"><a class="button button-light" href="mailto:marco.rohns12@gmail.com?subject=AI%20implementation%20project">Marco schreiben ↗</a><a class="button button-outline" href="architecture.html">ManeMap-Architektur →</a><a class="button button-outline" href="./#askzone">AskCV ausprobieren →</a></div>
+    </section>
+  </main>
+  <footer><p>Umsetzungshinweise geprüft am 4. November 2026. Die Modellergebnisse gelten für den jeweils angegebenen Teststand. Den Prüfumfang findest du im Quellcode und Testbericht.</p><div><a href="./">Portfolio</a><a href="../legal.html">Impressum</a><a href="../privacy.html">Datenschutz</a></div></footer>
+</div>
+<script src="../arch.js?v=9" defer></script>
+</body>
+</html>

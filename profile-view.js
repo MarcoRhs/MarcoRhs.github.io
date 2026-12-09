@@ -7,6 +7,16 @@ function initProfileView({ document, window, history, navigator }) {
   const status = document.getElementById('agentCopyStatus');
   if (!toggle || !human || !agent) return;
   const title = document.title;
+  const isGerman = document.documentElement?.lang === 'de';
+  const copyText = isGerman ? {
+    open: 'Öffne das Vollprofil unten, um den Text zu kopieren.',
+    success: 'Das englische Vollprofil mit Nachweisen und deren Grenzen ist kopiert.',
+    failure: 'Das Kopieren klappt in diesem Browser nicht. Öffne das Vollprofil unten und kopiere den Text von dort.'
+  } : {
+    open: 'Open the full AI profile below to copy it.',
+    success: 'Full profile copied, including evidence links and scope.',
+    failure: 'Copy is unavailable in this browser. Open the full AI profile below and copy its text.'
+  };
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function setMode(mode, updateUrl = true) {
@@ -15,8 +25,11 @@ function initProfileView({ document, window, history, navigator }) {
     agent.hidden = !isAgent;
     document.body.classList.toggle('agent-mode', isAgent);
     toggle.setAttribute('aria-checked', String(isAgent));
-    toggle.setAttribute('aria-label', isAgent ? 'Switch to the people view' : 'Switch to the AI agent view');
-    document.title = isAgent ? 'Marco Rohns — AI Agent Profile' : title;
+    const switchLabel = isGerman
+      ? (isAgent ? 'Zur Portfolioansicht wechseln' : 'Zur Ansicht für KI-Agenten wechseln')
+      : (isAgent ? 'Switch to the people view' : 'Switch to the AI agent view');
+    toggle.setAttribute('aria-label', switchLabel);
+    document.title = isAgent ? (isGerman ? 'Marco Rohns – Profil für KI-Agenten' : 'Marco Rohns — AI Agent Profile') : title;
     if (updateUrl) {
       const url = new URL(window.location.href);
       if (isAgent) {
@@ -62,15 +75,15 @@ function initProfileView({ document, window, history, navigator }) {
   copy?.addEventListener('click', async () => {
     const text = window.MARCO_PROFILE_TEXT;
     if (!text || !status) {
-      if (status) status.textContent = 'Open the full AI profile below to copy it.';
+      if (status) status.textContent = copyText.open;
       return;
     }
     try {
       await navigator.clipboard.writeText(text);
-      status.textContent = 'Full profile copied, including evidence links and scope.';
+      status.textContent = copyText.success;
     } catch {
       // Keep an honest failure state if clipboard access is blocked.
-      status.textContent = 'Copy is unavailable in this browser. Open the full AI profile below and copy its text.';
+      status.textContent = copyText.failure;
     }
   });
   return { setMode };

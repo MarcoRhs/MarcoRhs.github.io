@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ManeMap und Milo: Architektur – Marco Rohns</title>
+<meta name="description" content="So ist ManeMap aufgebaut: Kotlin-App, Supabase, zweisprachige Wissenssuche, Fehlerbehandlung und dokumentierte Tests für Milo.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ManeMap und Milo: Architektur – Marco Rohns">
+<meta property="og:description" content="Wie die Pferdepflege-App Wissen abruft, Kontext zusammenstellt und Milos Antworten prüft.">
+<meta property="og:url" content="https://marcorhs.github.io/de/architecture.html">
+<meta property="og:image" content="https://marcorhs.github.io/assets/manemap-fg10-milo.webp">
+<link rel="icon" href="../assets/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="canonical" href="https://marcorhs.github.io/de/architecture.html">
+<link rel="alternate" hreflang="en" href="https://marcorhs.github.io/architecture.html">
+<link rel="alternate" hreflang="de" href="https://marcorhs.github.io/de/architecture.html">
+<link rel="alternate" type="text/plain" href="../llms-full.txt" title="Ausführliches Profil für KI-Agenten (Englisch)">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "@id": "https://marcorhs.github.io/de/architecture.html#article",
+  "headline": "So sind ManeMap und Milo aufgebaut",
+  "description": "Ein technischer Rundgang durch die App, den KI-Assistenten Milo, die Sicherheitsprüfungen und die veröffentlichten Testergebnisse.",
+  "inLanguage": "de",
+  "mainEntityOfPage": "https://marcorhs.github.io/de/architecture.html",
+  "isPartOf": {
+    "@id": "https://marcorhs.github.io/#website"
+  },
+  "author": {
+    "@type": "Person",
+    "@id": "https://marcorhs.github.io/#marco-rohns",
+    "name": "Marco Rohns",
+    "url": "https://marcorhs.github.io/"
+  },
+  "about": {
+    "@type": "MobileApplication",
+    "@id": "https://www.manemap.app/#app",
+    "name": "ManeMap",
+    "url": "https://www.manemap.app/"
+  }
+}
+</script>
+<link rel="stylesheet" href="../style.css?v=36">
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Inhalt</a>
+<div class="page-shell">
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Marco Rohns – Startseite">
+      <img src="../photo.jpg" width="40" height="40" alt="Porträt von Marco Rohns">
+      <span>Marco Rohns</span>
+    </a>
+    <nav aria-label="Hauptnavigation">
+      <div class="nav-links" id="nav-links">
+        <a class="nav-link" href="./#work">Projekte</a>
+        <a class="nav-link" href="architecture.html" aria-current="page">Architektur</a>
+        <a class="nav-link" href="askcv.html">AskCV-Technik</a>
+        <a class="nav-link" href="./#askzone">Frag meinen Lebenslauf</a>
+      </div>
+      <a class="nav-cta" href="../Marco_Rohns_CV.pdf" download>Lebenslauf</a>
+      <a class="nav-link language-link" href="../architecture.html" hreflang="en" lang="en">English</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menü öffnen">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="arch-hero reveal" aria-labelledby="arch-title">
+      <p class="eyebrow">Technische Fallstudie</p>
+      <h1 id="arch-title">So sind ManeMap und Milo aufgebaut</h1>
+      <p>Bei ManeMap greifen App, Nutzerdaten, Wissenssuche und Sprachmodell ineinander. Hier siehst du, wie ich diese Teile verbunden habe, warum ich mich so entschieden habe und welche Tests du nachlesen kannst.</p>
+      <a class="arch-back" href="./">← Zurück zum Portfolio</a>
+      <div class="source-links"><a href="#system-boundaries">Aufbau des Systems ↓</a><a href="#verification-title">Dokumentierte Tests ↓</a><a href="../llms-full.txt">Vollprofil für KI-Agenten (Englisch) ↗</a></div>
+    </section>
+
+    <section class="proof-strip arch-proof reveal reveal-stagger" aria-label="Architektur im Überblick">
+      <div><strong>1 gemeinsame Codebasis</strong><span>Kotlin · iOS und Android</span></div>
+      <div><strong>768 Dimensionen</strong><span>Gemini-Vektoren in pgvector</span></div>
+      <div><strong>2 Wege zur Notfallerkennung</strong><span>Feste Regeln und Modellklassifikation</span></div>
+      <div><strong>Testbericht zu v117</strong><span>Weiterleitungstests mit Datum und Grenzen</span></div>
+    </section>
+
+    <section class="architecture-section" id="system-boundaries" aria-labelledby="boundaries-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Aufbau des Systems</p>
+        <h2 id="boundaries-title">Was App, Backend und Modell übernehmen</h2>
+        <p>Eine Frage zu einem konkreten Pferd soll eine hilfreiche Antwort mit dem passenden Kontext bekommen. App und Backend steuern dabei Datenzugriff und Prüfungen unabhängig vom Sprachmodell.</p>
+      </div>
+      <div class="credentials-grid reveal-stagger">
+        <article class="credential-card reveal"><p class="card-kicker">App</p><h3>Eine App für zwei Plattformen</h3><p>Die heutige App für iOS und Android basiert auf Kotlin und Compose Multiplatform. Sie erfasst die Frage und das ausgewählte Pferd, zeigt die Antwort an und verbindet das Gespräch mit Pflege, Training und Tagesplanung.</p></article>
+        <article class="credential-card reveal"><p class="card-kicker">Anwendung und Daten</p><h3>Supabase koordiniert die Anfrage</h3><p>PostgreSQL speichert die App-Daten. Anmeldung und Zugriffsregeln für einzelne Datenbankzeilen regeln, wer was sehen darf. Edge Functions in Deno und TypeScript stellen den Kontext zusammen, rufen Suche und Modell auf, prüfen die Ausgabe und liefern die Antwort zurück.</p></article>
+        <article class="credential-card reveal"><p class="card-kicker">Aufgabe des Sprachmodells</p><h3>Das Modell formuliert die Antwort</h3><p>Gemini erhält die vorbereitete Anfrage mit dem ausgewählten Kontext. Vorgaben im Prompt lenken die Antwort. Suche, Aufbereitung und Auslieferung bleiben Aufgabe der Anwendung. Zugriffsregeln und Ausgabekontrollen greifen unabhängig vom Prompt.</p></article>
+      </div>
+    </section>
+
+    <section class="architecture-section" aria-labelledby="request-path-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Ablauf einer Anfrage</p>
+        <h2 id="request-path-title">Von deiner Frage zur geprüften Antwort</h2>
+        <p>Bei bekannten Notfallsignalen kann das System vorab eine vorbereitete Antwort ausgeben. Im normalen Ablauf folgen Suche und Antworterstellung. Welche Informationen dafür vorliegen, hängt auch von optionalen Daten und der Verfügbarkeit externer Dienste ab.</p>
+      </div>
+      <ol class="arch-stage-grid reveal-stagger">
+        <li class="arch-stage reveal">
+          <span>01 · EINORDNEN</span>
+          <h3>Zuerst das Risiko prüfen</h3>
+          <p>Feste Muster erkennen bekannte Notfallformulierungen. Ein separater Modellaufruf bewertet auch umschriebene Symptome. Beide Prüfungen ergänzen sich, weil sie unterschiedliche Fälle übersehen können.</p>
+        </li>
+        <li class="arch-stage reveal">
+          <span>02 · SUCHEN</span>
+          <h3>Passendes Fachwissen finden</h3>
+          <p>Das System prüft, ob der Zahlenvektor der Frage die vorgesehenen 768 Dimensionen hat. Eine Datenbankfunktion sucht anhand des Vektors und der Sprache nach fünf Treffern in der zweisprachigen Wissensbasis.</p>
+        </li>
+        <li class="arch-stage reveal">
+          <span>03 · ERGÄNZEN</span>
+          <h3>Daten zum Pferd ergänzen</h3>
+          <p>Die gefundenen Textstellen werden mit dem Pferdeprofil, Gesundheits- und Pflegedaten, den letzten Trainingseinheiten und, sofern verfügbar, dem aktuellen Wetter zusammengeführt.</p>
+        </li>
+        <li class="arch-stage reveal">
+          <span>04 · ANTWORTEN</span>
+          <h3>Antwort mit klaren Vorgaben erstellen</h3>
+          <p>Gemini erhält den Kontext und die Antwortregeln. Dazu gehört, keine Diagnose zu stellen, keine Medikationsanweisungen zu geben und keine persönlichen Daten zu erfinden.</p>
+        </li>
+        <li class="arch-stage reveal">
+          <span>05 · AUSGABE PRÜFEN</span>
+          <h3>Die Antwort vor dem Anzeigen prüfen</h3>
+          <p>Der Server filtert interne Kennzeichnungen und bedenkliche Angaben zu Medikamenten. Bei Bedarf verweist die Antwort auf tierärztliche Hilfe. Die Filter reduzieren bestimmte Risiken, können aber medizinische Aussagen nicht umfassend prüfen.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="architecture-section architecture-section-dark" aria-labelledby="decisions-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Architekturentscheidungen</p>
+        <h2 id="decisions-title">Warum ich diese Werkzeuge gewählt habe</h2>
+        <p>Die Entscheidungen vereinfachen den Betrieb oder helfen, ein konkretes Risiko für die Nutzer besser zu kontrollieren.</p>
+      </div>
+      <div class="decision-grid reveal-stagger">
+        <article class="decision-card reveal">
+          <span>App</span>
+          <h3>Kotlin / Compose Multiplatform</h3>
+          <p>Nach der ersten React-Native-Version mit einem externen Team baute ich die heutige gemeinsame Kotlin-Codebasis auf. So verantworte ich Umsetzung und Veröffentlichungen in beiden Stores selbst. Plattformspezifische Anbindungen und Store-Tests prüfe ich weiterhin getrennt.</p>
+        </article>
+        <article class="decision-card reveal">
+          <span>Daten und Wissenssuche</span>
+          <h3>Supabase + pgvector</h3>
+          <p>Relationale Daten, Anmeldung, Zugriffsregeln, Edge Functions und Vektorsuche bleiben in einem Backend. Für ein kleines Produkt vereinfacht das die Abstimmung zwischen Diensten. Dafür konzentriert sich der Betrieb auf eine Plattform.</p>
+        </article>
+        <article class="decision-card reveal">
+          <span>Sprachmodell</span>
+          <h3>Gemini mit klaren Vorgaben</h3>
+          <p>Das Modell formuliert Antworten und ordnet Eingaben ein. Feste Regeln für die Weiterleitung, ausgewählter Kontext und Ausgabekontrollen setzen darüber hinaus konkrete Anforderungen durch. Änderungen beim Anbieter und schwankende Modellantworten müssen weiter getestet werden.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="architecture-section" aria-labelledby="retrieval-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Wissenssuche und Fehlerfälle</p>
+        <h2 id="retrieval-title">Was passiert, wenn etwas ausfällt?</h2>
+        <p>Die folgenden Hinweise beschreiben geprüften Quellcode. Daraus lassen sich weder Leistungswerte noch ein identischer Ablauf für jede Antwort im Betrieb ableiten.</p>
+      </div>
+      <div class="credentials-grid reveal-stagger">
+        <article class="credential-card reveal"><p class="card-kicker">Auswahl des Kontexts</p><h3>Auf das jeweilige Pferd bezogen</h3><p>Gefundene Textstellen werden mit Profil-, Gesundheits-, Fütterungs-, Pflege- und Trainingsdaten kombiniert. Soweit möglich, ruft die Anwendung die Daten parallel ab und ergänzt das Wetter. Weil die Eingaben getrennt erfasst werden, lässt sich leichter feststellen, was fehlt oder nicht zur Frage passt.</p></article>
+        <article class="credential-card reveal"><p class="card-kicker">Ausfall der Wissenssuche</p><h3>Ohne Treffer fehlt die Wissensgrundlage</h3><p>Wenn keine Vektoren verfügbar sind, kann die Anwendung ohne abgerufene Textstellen fortfahren. Die Antwort stützt sich dann auf den übrigen Kontext. Die öffentlichen Tests messen weder die Relevanz der Suchtreffer noch die Übereinstimmung der Antwort mit dem Quellenmaterial.</p></article>
+        <article class="credential-card reveal"><p class="card-kicker">Ausfälle beim Anbieter</p><h3>Wartezeiten begrenzen und messen</h3><p>Die Modellanbindung behandelt Zeitüberschreitungen und Abbrüche, begrenzt Wiederholungsversuche und unterscheidet Fehlerarten. Sie misst die Dauer von Vektorerstellung, Suche und Modellaufruf einzeln. Die Messungen helfen bei der Fehlersuche. Veröffentlichte Zusagen zu Antwortzeit oder Verfügbarkeit gibt es daraus nicht.</p></article>
+      </div>
+    </section>
+
+    <section class="architecture-section" aria-labelledby="safety-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Sicherheitskonzept</p>
+        <h2 id="safety-title">Sicherheitsprüfungen an drei Stellen</h2>
+        <p>Eine Antwort kann übersehen, dass es eilt, eine bedenkliche Empfehlung ausgeben oder interne Angaben offenlegen. Deshalb greifen die Prüfungen an unterschiedlichen Stellen.</p>
+      </div>
+      <div class="safety-flow reveal-stagger">
+        <article class="safety-step reveal">
+          <span>Vor der Antwort</span>
+          <h3>Notfälle erkennen</h3>
+          <p>Feste Regeln decken bekannte Signale ab. Die zusätzliche Modellprüfung bewertet Umschreibungen und Symptombeschreibungen. Ob es um allgemeines Wissen oder einen akuten Vorfall geht, ist Teil der Weiterleitungslogik und wird in Wiederholungstests geprüft.</p>
+        </article>
+        <div class="safety-arrow" aria-hidden="true">→</div>
+        <article class="safety-step reveal">
+          <span>Bei der Antworterstellung</span>
+          <h3>Antwortregeln</h3>
+          <p>Die Anfrage an das Modell legt den Antwortmodus fest. Bei Gesundheitsfragen soll das Modell eindeutige Diagnosen, Angaben zu verschreibungspflichtigen Medikamenten und sachfremde Finanzdaten vermeiden. Ob es diese Vorgaben einhält, muss getestet werden.</p>
+        </article>
+        <div class="safety-arrow" aria-hidden="true">→</div>
+        <article class="safety-step reveal">
+          <span>Nach der Antworterstellung</span>
+          <h3>Antwort filtern</h3>
+          <p>Der Server filtert vor dem Anzeigen interne Kennzeichnungen und benannte Medikamente. Die App verweist bei Bedarf auf tierärztliche Hilfe. Milo ersetzt keine tierärztliche Untersuchung.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="architecture-section" aria-labelledby="verification-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Tests</p>
+        <h2 id="verification-title">Was die Tests zu v117 geprüft haben</h2>
+        <p>Der veröffentlichte Bericht zur Milo-Version v117 vom 21. August 2026 vergleicht die regelbasierte Notfallweiterleitung mit v116. Er dokumentiert Verbesserungen und einen offenen Fehler.</p>
+      </div>
+      <div class="credentials-grid reveal-stagger">
+        <article class="credential-card reveal">
+          <p class="card-kicker">Weiterleitung im Offline-Test</p>
+          <h3>103 definierte Fälle</h3>
+          <p>Keine unbeabsichtigten Verschlechterungen, 27 neu erkannte Fälle und fünf gezielt vermiedene Fehlalarme. Ein bereits bekannter Fehler bei einer deutschen Wortform blieb offen. Damit war nicht jeder der 103 Fälle bestanden.</p>
+        </article>
+        <article class="credential-card reveal">
+          <p class="card-kicker">Kurzprüfungen im Live-System</p>
+          <h3>12 von 12 Kurzprüfungen bestanden</h3>
+          <p>Die Stichprobe prüfte für bestimmte Sprachen und Weiterleitungsfälle, ob die Schutzprüfung griff, welche Kategorie gewählt wurde und ob Medikamentennamen in der Antwort auftauchten. Sie deckt nur einen kleinen Teil der möglichen Antworten ab.</p>
+        </article>
+        <article class="credential-card reveal">
+          <p class="card-kicker">Änderungen aus den Tests</p>
+          <h3>Regeln anpassen und erneut prüfen</h3>
+          <p>Die Tests zeigten Lücken bei spanischen Formulierungen, Fehlalarme durch Wortteile und ein Problem bei der Reihenfolge der Kategorien. Die Version erweiterte die Spracherkennung, berücksichtigte Wortgrenzen und änderte die Priorität der Regeln. Im Bericht kannst du Änderungen und offene Punkte nachlesen.</p>
+        </article>
+      </div>
+      <div class="source-links"><a href="evidence.html#milo">Zu den Nachweisen für v117 ↗</a><a href="askcv.html">AskCV als separates System ansehen →</a></div>
+
+      <div class="ownership-panel reveal">
+        <div><p class="eyebrow">Grenzen der Nachweise</p><h2>Was sich aus den Ergebnissen ableiten lässt</h2></div>
+        <div><p>Der v117-Bericht ist eine selbst veröffentlichte Zusammenfassung. Er prüft die regelbasierte Notfallweiterleitung dieser Version. Klinische Richtigkeit, Qualität der Wissenssuche, sämtliche Antworten und spätere Versionen liegen außerhalb des Prüfumfangs. Rohdaten und Milo-Quellcode sind nicht öffentlich.</p><p>Am öffentlichen AskCV-Quellcode und dem datierten Testbericht kannst du separat nachvollziehen, wie ich mit Modellgrenzen und Fehlerfällen arbeite. Diese Ergebnisse gelten für AskCV.</p></div>
+      </div>
+
+      <div class="ownership-panel reveal">
+        <div>
+          <p class="eyebrow">Verantwortung</p>
+          <h2>Was ich selbst verantworte und wo mir Werkzeuge helfen</h2>
+        </div>
+        <div>
+          <p>Ich bestimme die Ausrichtung von ManeMap und verantworte Architektur, Datenmodell, Sicherheitslogik, Teststrategie und Veröffentlichungen. Nach der ersten React-Native-Version mit einem externen Team entwickelte ich die heutige App in Kotlin und Compose Multiplatform sowie das Supabase-Backend. Die Produktarbeit begann im August 2025, der Aufbau der heutigen Kotlin-App im April 2026.</p>
+          <p>Claude Code und MCP-Anbindungen helfen mir bei der Entwicklung, Qualitätssicherung und Veröffentlichung in den Stores. Die Entscheidungen, die Prüfung und das Verhalten der veröffentlichten App verantworte ich selbst.</p>
+          <p>Diese Erfahrung hilft mir in der Zusammenarbeit mit Kunden und Entwicklungsteams. Ich kann Anforderungen an Schnittstellen besprechen, Fehler eingrenzen, Verhalten testen und technische Entscheidungen erklären. Diese Kombination möchte ich in einer Festanstellung in der Implementierung, Lösungsberatung oder technischen Kundenbetreuung einsetzen.</p>
+          <p>Zuvor konfigurierte ich bei e-bot7 Gesprächsabläufe, Trainingsdaten für die Sprachverarbeitung, Ausweich- und Eskalationsregeln, Übergaben an den Kundenservice und Anbindungen an Kundenschnittstellen. Am Flughafen Wien wurden unbeantwortete Reisefragen als Zendesk-Tickets weitergegeben. Ich arbeitete den Bot-Manager ein, damit er die Inhalte nach dem Start selbst pflegen konnte. Das Beispiel zeigt die Einführung eines Chatbots im Unternehmen. Der Einsatz von RAG ist hier für ManeMap dokumentiert.</p>
+          <p><a href="evidence.html">Nachweise und technische Entscheidungen ansehen →</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section reveal" aria-labelledby="arch-contact-title">
+      <div>
+        <p class="eyebrow">Austausch</p>
+        <h2 id="arch-contact-title">Hast du eine technische Frage?</h2>
+        <p>Frag mich, wie ich dein Team bei der Einführung für Kunden unterstützen kann. Gerne können wir auch über eine konkrete Architekturentscheidung sprechen.</p>
+      </div>
+      <div class="contact-actions">
+        <a class="button button-light" href="./#askzone">Frag meinen Lebenslauf</a>
+        <a class="button button-outline" href="askcv.html">Technik hinter AskCV →</a>
+        <a class="button button-outline contact-cv" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=marco.rohns12@gmail.com&amp;su=ManeMap%20architecture" target="_blank" rel="noopener">Marco schreiben ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Umsetzungshinweise geprüft am 4. November 2026. Die Testergebnisse gelten für die jeweils angegebene Version und den dokumentierten Prüfumfang. Die Seite enthält keine privaten Nutzerdaten oder Zugangsdaten.</p>
+    <div><a href="./">Portfolio</a><a href="../legal.html">Impressum</a><a href="../privacy.html">Datenschutz</a></div>
+  </footer>
+</div>
+
+<script src="../arch.js?v=9" defer></script>
+</body>
+</html>

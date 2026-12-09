@@ -23,9 +23,12 @@ if (!reduceMotion && "IntersectionObserver" in window) {
 const navToggle = byId("navToggle");
 const navLinks = byId("nav-links");
 if (navToggle && navLinks) {
+  const navLabels = document.documentElement.lang === "de"
+    ? ["Menü öffnen", "Menü schließen"]
+    : ["Open navigation menu", "Close navigation menu"];
   const setNav = (open) => {
     navToggle.setAttribute("aria-expanded", String(open));
-    navToggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+    navToggle.setAttribute("aria-label", navLabels[Number(open)]);
     navLinks.classList.toggle("is-open", open);
   };
   navToggle.addEventListener("click", () => setNav(navToggle.getAttribute("aria-expanded") !== "true"));

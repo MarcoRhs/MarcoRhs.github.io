@@ -1,7 +1,15 @@
 document.documentElement.classList.add("js");
 
 const ENDPOINT = "https://ulkqedfxgogayealzqpv.supabase.co/functions/v1/ask-cv";
-const SUGGESTIONS = [
+const isGerman = document.documentElement.lang === "de";
+const SUGGESTIONS = isGerman ? [
+  {label: "KI-Einführung", question: "Was hat Marco bei der Einführung von KI-Lösungen für Kunden konkret übernommen?"},
+  {label: "Kundenverantwortung", question: "Welche Kundenverantwortung hatte Marco bei Ryte und was hat er dort erreicht?"},
+  {label: "Eigene Entwicklung", question: "Was hat Marco bei ManeMap selbst entwickelt und wo kamen ein externes Team oder KI-Tools zum Einsatz?"},
+  {label: "Nutzung im Alltag", question: "Wie hat Marco Unternehmen dabei geholfen, KI-Lösungen im Alltag zu nutzen?"},
+  {label: "Projektumsetzung", question: "Wie hat Marco Kundenanforderungen, Schnittstellen und den Start mit technischen Teams abgestimmt?"},
+  {label: "Passende Rollen", question: "Welche Rollen passen zu Marcos Erfahrung laut Lebenslauf?"}
+] : [
   {label: "AI implementation", question: "What experience supports Marco’s fit for customer-facing AI implementation roles?"},
   {label: "Customer ownership", question: "What customer responsibilities and outcomes did Marco own at Ryte?"},
   {label: "Hands-on experience", question: "What did Marco personally develop at ManeMap, and where did external developers and AI tools contribute?"},
@@ -9,7 +17,20 @@ const SUGGESTIONS = [
   {label: "Project delivery", question: "How has Marco coordinated integrations, customer requirements and go-live with technical teams?"},
   {label: "Role fit", question: "Which roles best match Marco's experience, based on his CV?"}
 ];
-const COPY = {
+const COPY = isGerman ? {
+  rate_limited: "Du hast das Tageslimit erreicht. Frag morgen wieder oder schreib Marco direkt.",
+  refused: "Das kann der Assistent hier nicht beantworten. Frag nach Marcos Arbeit oder Erfahrung.",
+  too_long: "Kürze deine Frage auf höchstens 600 Zeichen.",
+  bad_request: "Die Frage ließ sich nicht verarbeiten. Formuliere sie bitte neu.",
+  unavailable: "Der Assistent ist gerade nicht verfügbar. Versuch es in einer Minute wieder.",
+  not_configured: "Der Assistent ist gerade nicht eingerichtet. Schreib Marco stattdessen direkt.",
+  upstream_error: "Der Antwortdienst hat nicht reagiert. Versuch es in einer Minute wieder.",
+  empty: "Es kam keine Antwort zurück. Formuliere deine Frage bitte neu.",
+  invalid_answer: "Die Antwort war unvollständig. Stell deine Frage noch einmal.",
+  timeout: "Die Antwort hat zu lange gedauert. Versuch es erneut.",
+  network: "Der Assistent ist nicht erreichbar. Prüfe deine Verbindung und versuch es erneut.",
+  default: "Die Antwort ist nicht angekommen. Stell deine Frage noch einmal."
+} : {
   rate_limited: "The question limit for today is reached. Email Marco directly, or ask again tomorrow.",
   refused: "That question can't be answered here. Ask about Marco's work instead.",
   too_long: "That question is too long. Keep it under 600 characters.",
@@ -78,7 +99,11 @@ function formatSourceLine(sourceLine){
   const labels = sourceLine.replace(/^source:\s*/i, "").split("; ");
   const hasGap = labels.includes("not in CV");
   const evidence = labels.filter(label => label !== "not in CV");
-  if (!evidence.length) return "CV source: Not stated in the CV";
+  if (!evidence.length) return isGerman ? "Im Lebenslauf nicht angegeben" : "CV source: Not stated in the CV";
+  if (isGerman) {
+    const prefix = hasGap ? "Abschnitte im Lebenslauf (mit Hinweis auf eine Lücke, Englisch): " : "Abschnitte im Lebenslauf (Englisch): ";
+    return `${prefix}${evidence.join(" · ")}`;
+  }
   const prefix = hasGap ? "CV evidence (with a gap noted): " : "CV evidence: ";
   return `${prefix}${evidence.join(" · ")}`;
 }
@@ -120,7 +145,7 @@ function renderAnswer(el, text){
       el.append(p);
     }
   }
-  if (src){ const s = document.createElement("a"); s.href = "resume.md"; s.className = "src"; s.textContent = formatSourceLine(src); el.append(s); }
+  if (src){ const s = document.createElement("a"); s.href = isGerman ? "../resume.md" : "resume.md"; s.className = "src"; s.textContent = formatSourceLine(src); el.append(s); }
 }
 
 async function ask(question = q.value){
@@ -131,7 +156,7 @@ async function ask(question = q.value){
   const item = document.createElement("div");
   const qe = document.createElement("div"); qe.className = "q"; qe.textContent = text;
   const ae = document.createElement("div"); ae.className = "a";
-  const st = document.createElement("span"); st.className = "status"; st.textContent = "Thinking...";
+  const st = document.createElement("span"); st.className = "status"; st.textContent = isGerman ? "Suche im Lebenslauf …" : "Thinking...";
   ae.append(st); item.append(qe, ae); thread.prepend(item);
   item.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
   if (fromInput) q.value = "";
@@ -150,7 +175,7 @@ async function ask(question = q.value){
     renderAnswer(ae, data.text);
   } catch (e) {
     asked.pop();
-    if (e && e.name === "AbortError" && !timedOut){ ae.textContent = "Stopped."; }
+    if (e && e.name === "AbortError" && !timedOut){ ae.textContent = isGerman ? "Abgebrochen." : "Stopped."; }
     else {
       const code = timedOut ? "timeout" : (e && e.code) || (e instanceof TypeError ? "network" : "default");
       ae.textContent = "";
@@ -268,9 +293,10 @@ updateScrollUI();
 const navToggle = $("navToggle");
 const navLinks = $("nav-links");
 if (navToggle && navLinks) {
+  const navLabels = isGerman ? ["Menü öffnen", "Menü schließen"] : ["Open navigation menu", "Close navigation menu"];
   const setNav = (open) => {
     navToggle.setAttribute("aria-expanded", String(open));
-    navToggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+    navToggle.setAttribute("aria-label", navLabels[Number(open)]);
     navLinks.classList.toggle("is-open", open);
   };
   navToggle.addEventListener("click", () => setNav(navToggle.getAttribute("aria-expanded") !== "true"));

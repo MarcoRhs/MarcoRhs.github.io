@@ -25,7 +25,7 @@
 <link rel="alternate" type="text/markdown" href="../resume.md" title="Lebenslauf als Markdown (Englisch)">
 <link rel="alternate" type="text/plain" href="../llms.txt" title="Quellenübersicht für KI-Assistenten">
 <link rel="preload" href="../assets/marco-hero.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="../style.css?v=35">
+<link rel="stylesheet" href="../style.css?v=36">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -55,74 +55,136 @@
 }
 </script>
 </head>
-<body class="home-page german-profile">
+<body class="home-page">
 <a class="skip-link" href="#main">Zum Inhalt</a>
 <div class="page-shell">
   <header class="site-header">
     <a class="brand" href="#top" aria-label="Marco Rohns – zum Seitenanfang">
-      <img src="../photo.jpg" width="40" height="40" alt="">
+      <img src="../photo.jpg" width="40" height="40" alt="Porträt von Marco Rohns">
       <span>Marco Rohns</span>
     </a>
-    <nav aria-label="Seitennavigation">
+    <nav aria-label="Hauptnavigation">
+      <div class="nav-links" id="nav-links">
+        <a class="nav-link" href="#adoption">Erfahrung</a>
+        <a class="nav-link" href="#work">ManeMap</a>
+        <a class="nav-link" href="architecture.html">Architektur</a>
+        <a class="nav-link" href="evidence.html">Nachweise</a>
+        <a class="nav-link" href="#askzone">AskCV</a>
+      </div>
       <a class="nav-link language-link" href="../" hreflang="en" lang="en" data-lang="en">English</a>
-      <a class="nav-cta" href="../Marco_Rohns_CV.pdf" download>Lebenslauf</a>
+      <a class="nav-cta" href="../Marco_Rohns_CV.pdf?v=20261127-green" download>Lebenslauf</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menü öffnen">
+        <span></span><span></span><span></span>
+      </button>
     </nav>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
   </header>
 
+
+  <div class="view-switch-wrap" aria-label="Ansicht wählen">
+    <div class="view-switch">
+      <span id="humanViewLabel">Für Menschen</span>
+      <button class="view-switch-control" id="agentViewToggle" type="button" role="switch" aria-checked="false" aria-labelledby="humanViewLabel agentViewLabel" aria-controls="agent-profile">
+        <span aria-hidden="true"></span>
+      </button>
+      <span id="agentViewLabel">Für KI-Agenten</span>
+    </div>
+  </div>
+
   <main id="main" tabindex="-1">
+    <div id="human-profile">
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero-grid" aria-hidden="true"></div>
-      <div class="hero-copy">
+      <div class="hero-copy reveal">
         <p class="eyebrow">Marco Rohns / KI-Implementierung und Customer Success</p>
-        <h1 id="hero-title">KI erfolgreich einführen. <em>Menschen dabei mitnehmen.</em></h1>
-        <p class="intro">Von der ersten Anforderung bis zur Nutzung im Arbeitsalltag: Mit Erfahrung aus dem Customer Success bei Ryte, der Einführung von KI-Lösungen bei e-bot7 und der Entwicklung von ManeMap verbinde ich Kundenbedürfnisse mit technischer Umsetzung.</p>
+        <h1 id="hero-title">KI, die Teams<br><em>im Alltag nutzen.</em></h1>
+        <p class="intro">Seit 2011 arbeite ich in der Projektumsetzung, Beratung und Kundenbetreuung. Bei Ryte, e-bot7 und mit meiner App ManeMap habe ich erlebt, was es braucht, damit Technik im Arbeitsalltag ankommt. Dazu gehören klare Anforderungen, funktionierende Schnittstellen und eine gute Einführung.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#adoption">Berufserfahrung <span aria-hidden="true">↘</span></a>
-          <a class="button button-secondary" href="#askzone">Lebenslauf befragen ↗</a>
-          <a class="button button-secondary" href="#arbeitsproben">Arbeitsproben <span aria-hidden="true">↘</span></a>
+          <a class="button button-primary" href="#adoption">Berufserfahrung ansehen <span aria-hidden="true">↘</span></a>
+          <a class="button button-secondary" href="#askzone">Frag meinen Lebenslauf <span aria-hidden="true">↗</span></a>
+          <a class="button button-cv" href="../Marco_Rohns_CV.pdf?v=20261127-green" download>Lebenslauf laden <span aria-hidden="true">↓</span></a>
         </div>
       </div>
-      <div class="hero-portrait">
-        <span class="portrait-halo" aria-hidden="true"><i class="portrait-ring portrait-ring-outer"></i><i class="portrait-ring portrait-ring-middle"></i><i class="portrait-ring portrait-ring-inner"></i></span>
+      <div class="hero-portrait reveal">
+        <span class="portrait-halo" aria-hidden="true">
+          <i class="portrait-ring portrait-ring-outer"></i>
+          <i class="portrait-ring portrait-ring-middle"></i>
+          <i class="portrait-ring portrait-ring-inner"></i>
+        </span>
         <span class="portrait-wordmark" aria-hidden="true"><b>MARCO</b><b>ROHNS</b></span>
-        <picture>
-          <source srcset="../assets/marco-hero.webp" type="image/webp">
-          <img src="../assets/marco-hero.png" width="851" height="1847" fetchpriority="high" alt="Marco Rohns mit Laptop und Kaffee">
-        </picture>
-        <a class="hero-proof hero-proof-product rotating-border" href="#arbeitsproben"><span>Im Einsatz</span><strong>ManeMap</strong><small>iOS + Android ↗</small></a>
+        <picture><source srcset="../assets/marco-hero.webp" type="image/webp"><img src="../assets/marco-hero.png" width="851" height="1847" fetchpriority="high" alt="Marco Rohns mit Laptop und Kaffee"></picture>
+        <a class="hero-proof hero-proof-product rotating-border" href="#manemap"><span>Im Einsatz</span><strong>ManeMap</strong><small>iOS + Android ↗</small></a>
         <div class="hero-proof hero-proof-adoption"><span>Berufserfahrung</span><strong>Seit 2011</strong><small>Projekte &amp; Kundenbetreuung</small></div>
       </div>
-      <div class="hero-bottom"><span>Uplengen · Suche eine unbefristete Remote-Stelle</span><a href="#adoption">Erfahrung ansehen ↓</a></div>
+      <div class="hero-bottom"><span>Uplengen · Suche eine unbefristete Remote-Stelle</span><a href="#directions">Arbeitsproben <span aria-hidden="true">↓</span></a></div>
+    </section>
+
+    <section class="directions-section" id="directions" aria-labelledby="directions-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Ausgewählte Projekte</p>
+        <h2 id="directions-title">Software einführen.<br class="direction-heading-break"> KI selbst entwickeln.</h2>
+      </div>
+      <div class="direction-grid reveal-stagger">
+        <a class="direction-card direction-adoption reveal" href="#adoption" aria-labelledby="direction-adoption-title">
+          <span class="direction-index">Einführung bei Unternehmen</span>
+          <h3 id="direction-adoption-title">Damit neue Software im Alltag ankommt.</h3>
+          <p>Bei e-bot7 begleitete ich den Start von KI-Chatbots für Unternehmen, unter anderem am Flughafen Wien. Bei Ryte betreute ich Kunden von der Einführung bis zur Vertragsverlängerung.</p>
+          <dl class="direction-metrics" aria-label="Kundenportfolio bei Ryte">
+            <div><dt>Betreuter Jahresumsatz aus laufenden Verträgen</dt><dd>ca. 3 Mio. €</dd></div>
+            <div><dt>Kundenkonten bei Ryte</dt><dd>ca. 90</dd></div>
+          </dl>
+          <span class="direction-link">Zur Berufserfahrung <span class="direction-arrow" aria-hidden="true">↘</span></span>
+        </a>
+        <a class="direction-card direction-product reveal" href="#manemap" aria-labelledby="direction-product-title">
+          <div class="direction-copy">
+            <span class="direction-index">Für iOS und Android</span>
+            <h3 id="direction-product-title">ManeMap</h3>
+            <p>Eine Pferdepflege-App mit KI-Assistent und zahlenden Abonnenten.</p>
+            <span class="direction-link">App ansehen <span class="direction-arrow" aria-hidden="true">↘</span></span>
+          </div>
+          <div class="direction-art-phone" aria-hidden="true">
+            <img src="../assets/manemap-fg10-home.webp" width="1170" height="2532" loading="lazy" alt="">
+          </div>
+        </a>
+        <a class="direction-card direction-systems reveal" href="architecture.html" aria-labelledby="direction-systems-title">
+          <div>
+            <span class="direction-index">Technische Fallstudie</span>
+            <h3 id="direction-systems-title">So funktioniert Milo</h3>
+            <p>Wie der Assistent Pferdedaten und Fachwissen für seine Antworten nutzt und Risiken abfängt.</p>
+          </div>
+          <span class="direction-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
     </section>
 
     <section class="adoption-section" id="adoption" aria-labelledby="adoption-title">
-      <div class="section-heading">
+      <div class="section-heading reveal">
         <p class="eyebrow">Berufserfahrung seit 2011</p>
-        <h2 id="adoption-title">Von der Einführung bis zur Verlängerung.</h2>
+        <h2 id="adoption-title">Von der Einführung bis zur Vertragsverlängerung</h2>
       </div>
       <div class="career-cases reveal-stagger">
-        <article class="career-case">
+        <article class="career-case reveal">
           <div class="career-meta"><span>Ryte</span><span>2022–2025</span></div>
           <h3>Senior Customer Success Manager</h3>
-          <p>Bei Ryte betreute ich rund 90 Kundenkonten mit etwa 3 Mio. € wiederkehrendem Jahresumsatz. Zu meinen Aufgaben gehörten die Einarbeitung neuer Kunden, die Einführung neuer Funktionen und Vertragsverlängerungen.</p>
+          <p>Bei Ryte betreute ich rund 90 Kundenkonten mit etwa 3 Mio. € wiederkehrendem Jahresumsatz. Ich plante die Einführung, vereinbarte Ziele mit den Kunden und kümmerte mich um die Nutzung und Vertragsverlängerungen. Technische Probleme klärte ich mit Produkt und Entwicklung.</p>
           <div class="career-outcome">
             <span>Vertragsverlängerung</span>
             <strong>Einen gefährdeten Vertrag über 10.000 € pro Monat verlängert.</strong>
             <p>Im September 2023 zum Senior befördert.</p>
           </div>
         </article>
-        <article class="career-case career-case-secondary">
+        <article class="career-case career-case-secondary reveal">
           <div class="career-meta"><span>e-bot7</span><span>2021–2022</span></div>
           <h3>Customer Adoption Manager</h3>
-          <p>Bei e-bot7 begleitete ich Unternehmen bei der Einführung von KI-Chatbots: von den Anforderungen über Konfiguration und Anbindung bis zur Übergabe.</p>
+          <p>Bei e-bot7 begleitete ich Unternehmen bei der Einführung von KI-Chatbots. Das reichte von den ersten Anforderungen über Konfiguration und Anbindung bis zum Start und zur Übergabe.</p>
           <div class="career-outcome">
             <span>Flughafen Wien</span>
             <strong>Anbindung von Live-Flugdaten und Übergabe an Zendesk koordiniert.</strong>
-            <p>Die Umsetzung stimmte ich mit den beteiligten Teams ab. Anschließend schulte ich den zuständigen Bot-Manager des Kunden.</p>
+            <p>Die Einführung stimmte ich mit der Entwicklung und den Teams am Flughafen ab. Anschließend schulte ich den zuständigen Bot-Manager des Kunden.</p>
           </div>
         </article>
       </div>
-      <div class="career-earlier">
+      <div class="career-earlier reveal">
         <h3>Frühere Stationen</h3>
         <div class="career-cases">
           <article class="career-case">
@@ -144,56 +206,228 @@
       </div>
     </section>
 
-    <section class="work-section" id="arbeitsproben" aria-labelledby="work-title">
-      <div class="section-heading">
-        <p class="eyebrow">Arbeitsproben</p>
-        <h2 id="work-title">ManeMap: vom Konzept bis zur fertigen App.</h2>
-        <p>ManeMap ist eine Pferdepflege-App für iOS und Android. Nach der ersten Umsetzung mit einem externen Team habe ich die heutige Kotlin-App und das Supabase-Backend aufgebaut. Ich verantworte Architektur, Datenmodell, Antwortregeln, Tests und Releases.</p>
+    <section class="work-section" id="work" aria-labelledby="work-title">
+      <div class="section-heading reveal" id="arbeitsproben">
+        <p class="eyebrow">Eigene Produktentwicklung</p>
+        <h2 id="work-title">Eine KI-App im laufenden Betrieb</h2>
+        <p>Mit ManeMap erlebe ich direkt, was im Betrieb zählt. Ich entscheide, welche Funktionen Pferdehaltern helfen, binde Dienste an und gehe Fehlern in der veröffentlichten App auf den Grund.</p>
       </div>
-      <div class="credential-grid">
-        <article class="credential-card">
-          <p class="card-kicker">Systemarchitektur</p>
-          <h3>Wie Milo Antworten vorbereitet.</h3>
-          <p>App, Wissensquellen, Antwortprüfung und Sicherheitsgrenzen im Überblick.</p>
-          <p><a href="../architecture.html" hreflang="en">ManeMap-Architektur (Englisch) ↗</a></p>
-        </article>
-        <article class="credential-card">
-          <p class="card-kicker">KI-Implementierung</p>
-          <h3>AskCV im Detail.</h3>
-          <p>Wie der Assistent den veröffentlichten Lebenslauf nutzt, Quellen benennt und mit fehlenden Informationen umgeht.</p>
-          <p><a href="../askcv.html" hreflang="en">AskCV-Fallstudie (Englisch) ↗</a></p>
-        </article>
-        <article class="credential-card">
-          <p class="card-kicker">Technische Nachweise</p>
-          <h3>Tests und Entscheidungen.</h3>
-          <p>Öffentliche Quelltexte, dokumentierte Tests und Entscheidungen zu ManeMap und AskCV.</p>
-          <p><a href="../evidence.html" hreflang="en">Nachweise (Englisch) ↗</a></p>
-        </article>
-      </div>
+
+      <article class="case-card product-case rotating-border panel-border reveal" id="manemap" aria-labelledby="manemap-title">
+        <div class="case-narrative">
+          <div class="case-topline"><span>Gründer · Produktentwicklung und technische Umsetzung · seit 2025</span><span class="live-badge"><i></i>Im Einsatz</span></div>
+          <h3 id="manemap-title">ManeMap</h3>
+          <p class="case-lead">ManeMap ist eine KI-gestützte Pferdepflege-App mit zahlenden Abonnenten. Die erste Version in React Native entstand mit einem externen Team, dessen Arbeit ich koordinierte. Die heutige Kotlin-App und das Supabase-Backend habe ich selbst aufgebaut und verantworte ihre Veröffentlichung.</p>
+          <div class="case-proof">
+            <div><b>Mai 2026</b><span>Erste Veröffentlichung</span></div>
+            <div><b>iOS + Android</b><span>Gemeinsamer Kotlin-Code</span></div>
+          </div>
+          <div class="case-decisions" aria-label="Drei Entscheidungen zur Umsetzung">
+            <div><span>01 / Kontext</span><p>Pferdeprofil, Wetter sowie Pflege- und Trainingsdaten fließen in die täglichen Hinweise ein.</p></div>
+            <div><span>02 / Wissensbasis</span><p>Milo greift auf ausgewähltes Fachwissen auf Deutsch und Englisch und auf die passenden Daten zum Pferd zurück.</p></div>
+            <div><span>03 / Sicherheit</span><p>Vor der Antwort prüft das System auf Risiken. Weitere Kontrollen sollen bedenkliche Inhalte abfangen und bei Bedarf auf tierärztliche Hilfe hinweisen.</p></div>
+          </div>
+          <div class="case-cta-row">
+            <a class="case-link" href="architecture.html">Architektur ansehen <span aria-hidden="true">→</span></a>
+            <a class="case-link" href="evidence.html#milo">Tests zur Veröffentlichung ansehen <span aria-hidden="true">→</span></a>
+            <a class="case-link" href="https://manemap.app" target="_blank" rel="noopener">ManeMap-Website öffnen <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="product-visual">
+          <p class="product-visual-label">Designvorschau „Forest Glass“ <span>01 / 02</span></p>
+          <div class="screen-selector" role="group" aria-label="Ansicht der ManeMap-App auswählen">
+            <button type="button" data-screen-target="daily" aria-controls="product-shots screen-annotation" aria-pressed="true">Tagesübersicht</button>
+            <button type="button" data-screen-target="milo" aria-controls="product-shots screen-annotation" aria-pressed="false">Milo-Assistent</button>
+          </div>
+          <div class="product-shots" id="product-shots" data-active="daily" aria-label="Ansichten der ManeMap-App">
+            <img data-screen="daily" src="../assets/manemap-fg10-home.webp" width="1170" height="2532" loading="lazy" alt="ManeMap-Startseite im Forest-Glass-Design mit Pferdeprofil und Milos Pflegetipp">
+            <img data-screen="milo" src="../assets/manemap-fg10-milo.webp" width="1170" height="2532" loading="lazy" alt="Vorschau des Milo-Assistenten im Forest-Glass-Design mit Beispielfragen">
+          </div>
+          <div class="screen-annotation" id="screen-annotation" aria-live="polite">
+            <p class="screen-preview-disclaimer">Designvorschau. Die veröffentlichte App kann anders aussehen.</p>
+            <p data-screen-note="daily"><strong>Tagesübersicht.</strong> Auf der Startseite siehst du das Pferdeprofil und einen passenden Pflegetipp auf einen Blick. So bekommst du direkt einen Hinweis für dein Pferd.</p>
+            <p data-screen-note="milo" hidden><strong>Milo-Assistent.</strong> Mit den Beispielfragen kannst du das Gespräch beginnen. Milo bezieht dabei ausgewähltes Fachwissen und die Daten zu deinem Pferd ein.</p>
+          </div>
+          <div class="store-links" aria-label="ManeMap in den App-Stores">
+            <a href="https://apps.apple.com/app/id6758726376?platform=iphone" target="_blank" rel="noopener">App Store <span aria-hidden="true">↗</span></a>
+            <a href="https://play.google.com/store/apps/details?id=com.manemap.app" target="_blank" rel="noopener">Google Play <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+      <p class="case-ownership reveal"><strong>Meine Rolle.</strong> Seit August 2025 bestimme ich die Ausrichtung des Produkts, seit April 2026 entwickle ich die heutige Kotlin-App. Architektur, Datenmodell, Antwortprüfungen, Tests und Veröffentlichungen liegen bei mir. Claude Code und MCP-Anbindungen helfen bei der Umsetzung und Qualitätssicherung. Die Entscheidungen und die Prüfung übernehme ich.</p>
     </section>
 
     <section class="ask-section" id="askzone" aria-labelledby="ask-title">
-      <div class="ask-intro"><p class="eyebrow">Fragen zum Lebenslauf</p><h2 id="ask-title"><span>Fragen Sie direkt nach.</span><picture><source srcset="../assets/gpt-pet.webp" type="image/webp"><img class="ask-pet" src="../assets/gpt-pet-transparent.png" width="70" height="84" alt=""></picture></h2><p>Fragen zu meiner Erfahrung, technischen Entscheidungen oder passenden Rollen. Die Antworten basieren auf meinem veröffentlichten Lebenslauf und können Fehler enthalten.</p><div class="source-links"><a href="../Marco_Rohns_CV.pdf" download>Lebenslauf als PDF ↓</a><a href="../resume.md" hreflang="en">Lebenslauf lesen (Englisch) ↗</a></div></div>
-      <div class="ask-panel panel-border" aria-label="Lebenslauf-Assistent"><div class="ask-panel-head"><div><p class="panel-eyebrow">Lebenslauf-Assistent</p><h3>Was möchten Sie wissen?</h3></div><span class="availability">DE · EN · ES</span></div><div class="askbox"><label for="q">Ihre Frage</label><textarea id="q" rows="3" maxlength="600" placeholder="Welche Erfahrung hat Marco mit der Einführung von KI?"></textarea><div class="askrow"><span class="hint">Mit Enter absenden. Bis zu 15 Fragen pro Tag.</span><span><button class="primary" id="askBtn" type="button">Fragen</button><button class="ghost stop" id="stopBtn" type="button" hidden>Stoppen</button></span></div></div><p class="chips-label">Frage auswählen</p><div class="chips" id="chips" aria-label="Vorgeschlagene Fragen"></div><p class="panel-note">Bitte prüfen Sie wichtige Angaben anhand der Quelle.</p><p class="ask-privacy">AskCV übermittelt Ihre Frage an Supabase und Google Gemini. Fragen und Antworten werden bis zu 90 Tage gespeichert. <a href="../privacy.html#askcv">Datenschutzhinweise (Englisch)</a></p><div class="thread" id="thread" aria-live="polite"></div></div>
-    </section>
-    <section class="contact-section panel-border" id="kontakt" aria-labelledby="contact-title">
-      <div><p class="eyebrow">Kontakt</p>
-      <h2 id="contact-title">Lassen Sie uns ins Gespräch kommen.</h2>
-      <p>Ich suche eine unbefristete Remote-Stelle in der KI-Implementierung, Lösungsberatung, im technischen Customer Success oder im Technical Account Management. Vollzeit oder passende Teilzeit sind möglich.</p><p><a href="../resume.md" hreflang="en">Lebenslauf als Text (Englisch)</a></p></div>
-      <div class="contact-actions">
-        <a class="button button-light" href="mailto:marco.rohns12@gmail.com">E-Mail schreiben</a>
-        <a class="button button-outline" href="../Marco_Rohns_CV.pdf" download>Lebenslauf (Englisch) ↓</a>
-        <a class="button button-outline" href="https://www.linkedin.com/in/marco-rohns" rel="noopener">LinkedIn ↗</a>
+      <div class="ask-intro reveal">
+        <p class="eyebrow">Fragen zum Lebenslauf</p>
+        <h2 id="ask-title"><span>Frag meinen Lebenslauf.</span><picture><source srcset="../assets/gpt-pet.webp" type="image/webp"><img class="ask-pet" src="../assets/gpt-pet-transparent.png" width="70" height="84" alt=""></picture></h2>
+        <p>Was bringe ich für deine offene Stelle mit? Frag nach meiner Erfahrung oder nach technischen Entscheidungen. Der Assistent antwortet anhand meines veröffentlichten Lebenslaufs und nennt die passenden Abschnitte. Antworten können unvollständig oder fehlerhaft sein.</p>
+        <div class="source-links"><a href="../Marco_Rohns_CV.pdf?v=20261127-green" download>Lebenslauf als PDF (Englisch) ↓</a><a href="../resume.md" hreflang="en">Lebenslauf lesen (Englisch) ↗</a><a href="askcv.html">So funktioniert AskCV →</a></div>
+      </div>
+
+      <div class="ask-panel rotating-border panel-border reveal" aria-label="Assistent für Fragen zum Lebenslauf">
+        <div class="ask-panel-head">
+          <div>
+            <p class="panel-eyebrow">Lebenslauf-Assistent</p>
+            <h3>Was möchtest du wissen?</h3>
+          </div>
+          <span class="availability">EN · DE · ES</span>
+        </div>
+        <div class="askbox">
+          <label for="q">Deine Frage</label>
+          <textarea id="q" rows="3" maxlength="600" placeholder="Wie hat Marco Kunden bei der KI-Einführung unterstützt?"></textarea>
+          <div class="askrow">
+            <span class="hint" id="costnote">Mit Enter absenden. Bis zu 15 Fragen pro Tag.</span>
+            <span><button class="primary" id="askBtn">Fragen</button><button class="ghost stop" id="stopBtn" hidden>Abbrechen</button></span>
+          </div>
+        </div>
+        <p class="chips-label">Wähle eine Beispielfrage</p>
+        <div class="chips" id="chips" aria-label="Beispielfragen"></div>
+        <p class="panel-note">Wenn zu einer Frage Erfahrung fehlt, soll der Assistent das offen sagen. Prüfe wichtige Angaben im Lebenslauf.</p>
+        <p class="ask-privacy">AskCV sendet deine Frage an Supabase und Google Gemini. Fragen und Antworten bleiben bis zu 90 Tage gespeichert. <a href="../privacy.html#askcv">Zum Datenschutz (Englisch)</a></p>
+        <div class="thread" id="thread" aria-live="polite"></div>
       </div>
     </section>
+
+    <div class="unavailable" id="unavailable" hidden>
+      Der Assistent ist gerade nicht erreichbar. Marco antwortet dir direkt unter <a href="mailto:marco.rohns12@gmail.com">marco.rohns12@gmail.com</a>.
+    </div>
+    <section class="credentials-section" id="credentials" aria-labelledby="credentials-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Welche Rolle zu mir passt</p>
+        <h2 id="credentials-title">Was ich in dein Team mitbringe</h2>
+        <p>Ich suche eine Festanstellung, in der ich Kunden betreue, KI-Lösungen einführe und bei der technischen Umsetzung mitarbeite. Am liebsten arbeite ich mit den Menschen zusammen, die die Lösung später im Alltag nutzen.</p>
+      </div>
+      <div class="credentials-grid reveal-stagger">
+        <article class="credential-card reveal">
+          <p class="card-kicker">KI-Implementierung</p>
+          <h3>Anforderungen in eine nutzbare Lösung übersetzen</h3>
+          <p>Ich schaue mir die Abläufe beim Kunden an, konfiguriere die Lösung und koordiniere die Anbindung. Aus ManeMap bringe ich praktische Erfahrung mit Wissenssuche, Schnittstellen und Tests mit. <a href="architecture.html">Milos Umsetzung ansehen →</a></p>
+        </article>
+        <article class="credential-card reveal">
+          <p class="card-kicker">Zusammenarbeit mit der Entwicklung</p>
+          <h3>Technische Probleme gemeinsam lösen</h3>
+          <p>Mit Produkt und Entwicklung kläre ich Anforderungen und Abhängigkeiten, grenze Fehler ein und prüfe Lösungen. Meine eigene Arbeit an App und Backend hilft mir, technische Entscheidungen nachvollziehbar zu machen. <a href="askcv.html">AskCV im Detail ansehen →</a></p>
+        </article>
+        <article class="credential-card reveal">
+          <p class="card-kicker">Einführung</p>
+          <h3>Teams auf den Start vorbereiten</h3>
+          <p>Aus Kundenanforderungen leite ich ab, was wir einrichten und anbinden müssen. Bei der Einarbeitung geht es darum, dass das Team die Lösung nach dem Start selbst betreuen kann. <a href="#adoption">Erfahrung aus Kundenprojekten ansehen →</a></p>
+        </article>
+      </div>
+      <div class="role-fit reveal" aria-label="Passende Rollen">
+        <span>Passende Rollen</span>
+        <div><b>KI-Implementierung / Lösungsberatung</b><b>Senior / Technical Customer Success</b><b>Technical Account Manager</b></div>
+        <p>Gesucht ist eine unbefristete Stelle an der Schnittstelle zwischen Kunden und technischen Teams. Vollzeit oder ein passendes Teilzeitmodell kommen für mich infrage.</p>
+      </div>
+      <div class="fit-panel reveal">
+        <div><span>Rahmenbedingungen</span><b>Remote aus Uplengen · Keine regelmäßigen Bürotage · Bis zu eine Dienstreise pro Quartal</b></div>
+        <div><span>Sprachen</span><b>Deutsch und Spanisch auf Muttersprachenniveau · Englisch fließend</b></div>
+        <div><span>Ausgewählte KI-Weiterbildungen</span><b>AI Agent Bootcamp · Foundations of AI · PMI Generative AI</b></div>
+      </div>
+    </section>
+
+    <section class="contact-section rotating-border panel-border reveal" id="contact" aria-labelledby="contact-title">
+      <div id="kontakt">
+        <p class="eyebrow">Kontakt</p>
+        <h2 id="contact-title">Suchst du jemanden, der Kunden und Entwicklung zusammenbringt?</h2>
+        <p>Erzähl mir von deinem Team, der Stelle und den Kunden, die ich betreuen würde. Dann schauen wir gemeinsam, wo ich euch mit meiner Erfahrung in Kundenprojekten und der KI-Entwicklung unterstützen kann.</p>
+      </div>
+      <div class="contact-actions">
+        <a class="button button-light" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=marco.rohns12@gmail.com&amp;su=KI-Implementierung%20oder%20Customer%20Success" target="_blank" rel="noopener" aria-label="Marco per Gmail schreiben (öffnet einen neuen Tab)">Über Gmail schreiben ↗</a>
+        <a class="button button-outline" href="https://www.linkedin.com/in/marco-rohns" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="button button-outline contact-cv" href="../Marco_Rohns_CV.pdf?v=20261127-green" download>Lebenslauf ↓</a>
+        <div class="contact-direct"><span>Direkt per E-Mail</span> <a href="mailto:marco.rohns12@gmail.com">marco.rohns12@gmail.com</a></div>
+      </div>
+    </section>
+    </div>
+
+  <section class="agent-profile" id="agent-profile" hidden aria-labelledby="agent-profile-title" tabindex="-1">
+    <div class="agent-profile-shell">
+      <div class="agent-profile-intro">
+        <p class="eyebrow">Strukturiertes Profil für KI-Agenten</p>
+        <h1 id="agent-profile-title">Marco Rohns</h1>
+        <p>KI-Implementierung mit Kundenkontakt, Enterprise Customer Success und technische Umsetzung. Marco sucht eine Festanstellung und bringt praktische Erfahrung aus der Entwicklung von ManeMap mit.</p>
+        <div class="agent-profile-actions">
+          <button class="agent-copy" id="copyAgentProfile" type="button">Vollprofil kopieren (Englisch) <span aria-hidden="true">↗</span></button>
+          <a href="../llms-full.txt" hreflang="en">Vollprofil öffnen (Englisch) <span aria-hidden="true">↗</span></a>
+          <a href="../Marco_Rohns_CV.pdf?v=20261127-green" download>Lebenslauf laden (Englisch) <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="agent-copy-status" id="agentCopyStatus" role="status" aria-live="polite"></p>
+      </div>
+      <div class="agent-detail-grid">
+        <section class="agent-detail agent-detail-lead">
+          <p>Einordnung</p><h2>KI einführen, Kunden betreuen und Projekte umsetzen</h2>
+          <dl>
+            <div><dt>Passende Rollen</dt><dd>KI-Implementierung / Lösungsberatung · Senior oder Technical Customer Success · Technical Account Management</dd></div>
+            <div><dt>Verfügbarkeit</dt><dd>Unbefristet und remote aus Uplengen, in Vollzeit oder passender Teilzeit. Keine regelmäßigen Bürotage, bis zu eine Dienstreise pro Quartal.</dd></div>
+            <div><dt>Sprachen</dt><dd>Deutsch und Spanisch auf Muttersprachenniveau, Englisch fließend.</dd></div>
+          </dl>
+        </section>
+        <section class="agent-detail">
+          <p>Aktuelles Produkt</p><h2>ManeMap · Gründer</h2>
+          <ul>
+            <li>Koordinierte die erste React-Native-Version mit einem externen Team. Entwickelte die heutige App mit Kotlin und Compose Multiplatform sowie das Supabase-Backend. In beiden Stores verfügbar, mit zahlenden Abonnenten.</li>
+            <li>Verantwortet Produktentwicklung, Architektur, Datenmodell, Sicherheitslogik, Tests und Veröffentlichungen.</li>
+            <li>Setzt Kotlin, Compose Multiplatform, Supabase, PostgreSQL, Edge Functions, pgvector, Gemini, RAG und RevenueCat ein.</li>
+          </ul>
+        </section>
+        <section class="agent-detail">
+          <p>Nachweise zum KI-System</p><h2>Ein Assistent mit Fachwissen und Sicherheitsprüfungen</h2>
+          <ul>
+            <li>Milo verbindet ausgewähltes tiermedizinisches Fachwissen auf Deutsch und Englisch mit Pferdeprofil, Wetter und Trainingsverlauf.</li>
+            <li>Das System ordnet gesundheitliche Risiken vor der Antwort ein und entfernt danach bedenkliche Angaben zu Medikamenten.</li>
+            <li>Historischer Stand v117 vom 21. August 2026 mit 103 Offline-Fällen, darunter ein bekannter Fehler, keine unbeabsichtigten Verschlechterungen und 12 bestandene Kurzprüfungen im Live-System. Die Tests erlauben keine Aussage zur klinischen Sicherheit, zur Qualität der Wissenssuche oder zum heutigen Betrieb.</li>
+          </ul>
+        </section>
+        <section class="agent-detail">
+          <p>KI-Einführung bei Unternehmen</p><h2>e-bot7 · Customer Adoption Manager · 2021–2022</h2>
+          <ul>
+            <li>Begleitete Einarbeitung, Konfiguration, Anbindung und Einführung von KI-Chatbots in Zusammenarbeit mit Kunden und Entwicklungsteams.</li>
+            <li>Konfigurierte Gesprächsabläufe, Trainingsdaten für die Sprachverarbeitung, Ausweichregeln, Eskalation und Übergaben an den Kundenservice.</li>
+            <li>Koordinierte am Flughafen Wien die Übergabe unbeantworteter Reisefragen an Zendesk und arbeitete den Bot-Manager ein.</li>
+          </ul>
+        </section>
+        <section class="agent-detail">
+          <p>Betreuung von Unternehmenskunden</p><h2>Ryte · Senior Customer Success Manager · 2022–2025</h2>
+          <ul>
+            <li>Betreute rund 90 Kundenkonten mit etwa 3 Mio. € wiederkehrendem Jahresumsatz. Zuständig für Einführung, regelmäßige Kundengespräche, Verlängerungen und Ausbau.</li>
+            <li>Im September 2023 zum Senior Customer Success Manager befördert.</li>
+            <li>Verlängerte einen gefährdeten Vertrag über 10.000 € pro Monat und führte KI-gestützte SEO-Funktionen bei Kunden ein.</li>
+          </ul>
+        </section>
+        <section class="agent-detail">
+          <p>Projektumsetzung</p><h2>Move-Ment.net · Project Manager · 2011–2020</h2>
+          <ul>
+            <li>Plante und realisierte Kunden- und Veranstaltungsprojekte mit Teams aus mehreren Fachbereichen.</li>
+            <li>Vereinfachte Abläufe mit Lean-Methoden.</li>
+            <li>Über acht Jahre Projektmanagement vor den Rollen in der KI-Einführung und Kundenbetreuung.</li>
+          </ul>
+        </section>
+        <section class="agent-detail">
+          <p>Aufgabenschwerpunkt</p><h2>Anforderungen klären und Lösungen einführen</h2>
+          <p>Kundenanforderungen ermitteln, Lösungen konfigurieren, Schnittstellen koordinieren und Teams bei der KI-Einführung begleiten. Dazu kommt praktische Produktentwicklung. Das Portfolio belegt keine Spezialisierung auf Modelltraining, Forschung zu maschinellem Lernen oder den Betrieb großer Plattformen.</p>
+        </section>
+        <section class="agent-detail agent-detail-source">
+          <p>Quellen</p><h2>Hier findest du weitere Belege</h2>
+          <p>Im Lebenslauf findest du die einzelnen Stationen. Das KI-Vollprofil verlinkt auf Nachweise und erklärt deren Grenzen. AskCV nutzt den Lebenslauf als Grundlage. Eine Quellenangabe bestätigt für sich genommen keine einzelne Aussage der Antwort.</p>
+          <div><a href="../resume.md" hreflang="en">Lebenslauf als Text (Englisch) ↗</a><a href="../llms-full.txt" hreflang="en">KI-Vollprofil (Englisch) ↗</a><a href="architecture.html">Architektur im Detail ↗</a><a href="askcv.html">AskCV-Fallstudie ↗</a><a href="evidence.html">Nachweise und Entscheidungen ↗</a><a href="#askzone" data-return-to-human>AskCV ↗</a></div>
+        </section>
+      </div>
+    </div>
+  </section>
+
   </main>
 
   <footer>
-    <p>Marco Rohns · KI-Implementierung und Customer Success</p>
-    <div><a href="../legal.html">Impressum</a><a href="../privacy.html">Datenschutz</a><a href="../" hreflang="en" lang="en">English</a></div>
+    <p>AskCV nutzt Google Gemini und kann unvollständig antworten. Fragen und Antworten werden bis zu 90 Tage gespeichert. Für das Anfragelimit bleibt ein mit einem Zusatzwert geschützter Prüfwert deiner IP-Adresse bis zu drei Tage gespeichert.</p>
+    <div><a href="mailto:marco.rohns12@gmail.com">marco.rohns12@gmail.com</a><a href="../legal.html">Impressum</a><a href="../privacy.html">Datenschutz</a></div>
   </footer>
 </div>
-<script src="askcv-de.js?v=1" defer></script>
+
+<script src="../profile-data.js?v=20261127" defer></script>
+<script src="../profile-view.js?v=2" defer></script>
+<script src="../app.js?v=17" defer></script>
 <script src="../career-illustration.js" defer></script>
 </body>
 </html>

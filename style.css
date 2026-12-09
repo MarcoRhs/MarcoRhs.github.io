@@ -54,6 +54,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 html, body { min-height: 100%; margin: 0; }
 body {
   overflow-x: hidden;
+  overflow-x: clip;
   background:
     radial-gradient(circle at 88% 6%, rgba(35, 83, 71, .08), transparent 24rem),
     var(--canvas);
@@ -970,7 +971,7 @@ footer a { color: var(--ink); }
   .decision-grid { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 880px) {
   .js .nav-toggle { display: block; flex: 0 0 auto; }
   .nav-links {
     position: absolute;
@@ -990,6 +991,9 @@ footer a { color: var(--ink); }
   }
   .js .nav-links:not(.is-open) { display: none; }
   .site-header nav .nav-links .nav-link { display: flex; min-height: 44px; align-items: center; padding: 10px 13px; color: var(--ink); font-size: 15px; }
+}
+
+@media (max-width: 760px) {
   .product-evidence { gap: 30px; padding: 30px 24px 0; border-radius: 27px; }
   .product-evidence h3 { font-size: 40px; }
   .screen-selector { width: 100%; max-width: 320px; }
@@ -1707,20 +1711,7 @@ footer a { color: var(--ink); }
   .nav-cta { padding-inline: 8px; }
 }
 
-/* German page: case study links and grouped contact content. */
-.german-profile .credential-card { grid-template-columns: 185px minmax(180px, .8fr) minmax(0, 1.2fr); }
-.german-profile .credential-card > p:last-child { grid-column: 3; }
-.german-profile .contact-section > div:first-child p:last-child { margin-top: 20px; }
-@media (max-width: 760px) {
-  .german-profile .credential-card { grid-template-columns: 1fr; }
-  .german-profile .credential-card > p:last-child { grid-column: auto; }
-}
-@media (max-width: 1040px) {
-  .german-profile .hero { min-height: 0; padding-bottom: 24px; }
-  .german-profile .hero-portrait { position: relative; inset: auto; height: clamp(450px, 130vw, 540px); margin-top: 24px; }
-  .german-profile .hero-portrait img { right: 4%; bottom: -8%; height: 106%; }
-  .german-profile .hero-bottom { position: relative; inset: auto; margin-top: 10px; }
-}
-@media (max-width: 760px) {
-  .german-profile .hero-proof span { overflow-wrap: anywhere; }
+:lang(de) :is(h1, h2, h3, .card-kicker, .hero-proof span) {
+  hyphens: auto;
+  overflow-wrap: anywhere;
 }
