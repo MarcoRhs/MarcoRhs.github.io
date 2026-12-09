@@ -1368,6 +1368,7 @@ footer a { color: var(--ink); }
   letter-spacing: -.063em;
 }
 .home-page .hero h1 em { color: #daf1de; font-style: normal; }
+.home-page:lang(de) .hero h1 { font-size: clamp(44px, 4.25vw, 56px); }
 .home-page .hero .intro { max-width: 550px; color: #d2e1d5; font-size: 19px; line-height: 1.53; }
 .hero-ryte {
   display: flex;
@@ -1564,6 +1565,7 @@ footer a { color: var(--ink); }
   .home-page .hero { min-height: 0; padding: 61px 6% 80px; }
   .home-page .hero-copy { width: min(100%, 690px); }
   .home-page .hero h1 { max-width: 720px; font-size: clamp(58px, 7vw, 78px); }
+  .home-page:lang(de) .hero h1 { font-size: clamp(42px, 7.4vw, 60px); }
   .hero-portrait { position: relative; inset: auto; height: clamp(510px, 61vw, 610px); margin: 18px -6% 0 25%; }
   .hero-portrait img { right: 12%; bottom: -45%; height: 130%; }
   .portrait-halo { top: 2%; right: 13%; width: 62%; }
