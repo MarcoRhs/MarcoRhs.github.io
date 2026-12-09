@@ -1353,14 +1353,38 @@ footer a { color: var(--ink); }
 }
 .home-page .hero h1 em { color: #daf1de; font-style: normal; }
 .home-page .hero .intro { max-width: 550px; color: #d2e1d5; font-size: 19px; line-height: 1.53; }
-.home-page .hero-actions { gap: 10px; margin: 33px 0 18px; }
-.home-page .hero .button-primary { background: #daf1de; color: #051f20; box-shadow: 0 8px 25px rgba(0,0,0,.15); }
-.home-page .hero .button-primary { background: #fff; }
+.hero-ryte {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 490px;
+  margin: 0 0 20px;
+  padding-inline-start: 13px;
+  border-inline-start: 2px solid #a9d6b3;
+  color: #d2e1d5;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.hero-ryte > strong { flex: 0 0 auto; color: #f7fff7; font: 700 clamp(20px, 2.5vw, 29px)/1.1 var(--font-display); letter-spacing: -.035em; white-space: nowrap; }
+.hero-ryte > span { min-width: 0; overflow-wrap: anywhere; }
+.hero-ryte b { color: #f7fff7; }
+.home-page .hero-actions { align-items: center; gap: 8px 20px; margin: 25px 0 0; }
+.home-page .hero .button-primary { background: #fff; color: #051f20; box-shadow: 0 8px 25px rgba(0,0,0,.15); }
 .home-page .hero .button-primary:hover { background: #edf8ef; }
-.home-page .hero .button-secondary { border-color: rgba(218,241,222,.42); background: rgba(218,241,222,.08); box-shadow: none; color: #f8fff9; }
-.home-page .hero .button-secondary:hover { background: rgba(218,241,222,.17); }
-.home-page .hero .button-cv { border: 1px solid rgba(218,241,222,.42); background: rgba(5,31,32,.38); color: #f8fff9; }
-.home-page .hero .button-cv:hover { background: rgba(218,241,222,.17); }
+.hero-secondary-actions { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.hero-secondary-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  color: #d2e1d5;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(218,241,222,.45);
+  text-underline-offset: 4px;
+}
+.hero-secondary-actions a:hover { color: #fff; text-decoration-color: currentColor; }
 .hero-portrait { position: absolute; z-index: 2; inset: 0 0 0 48%; pointer-events: none; }
 .hero-portrait img {
   position: absolute;
@@ -1521,10 +1545,10 @@ footer a { color: var(--ink); }
 .home-page .hero:hover .hero-portrait img { transform: translateY(-6px); }
 
 @media (max-width: 1040px) {
-  .home-page .hero { min-height: 1050px; padding: 61px 6% 80px; }
+  .home-page .hero { min-height: 0; padding: 61px 6% 80px; }
   .home-page .hero-copy { width: min(100%, 690px); }
   .home-page .hero h1 { max-width: 720px; font-size: clamp(58px, 7vw, 78px); }
-  .hero-portrait { inset: 42% 0 0 30%; }
+  .hero-portrait { position: relative; inset: auto; height: clamp(510px, 61vw, 610px); margin: 18px -6% 0 25%; }
   .hero-portrait img { right: 12%; bottom: -45%; height: 130%; }
   .portrait-halo { top: 2%; right: 13%; width: 62%; }
   .hero-proof-adoption { top: 52%; bottom: auto; left: 1%; }
@@ -1532,13 +1556,15 @@ footer a { color: var(--ink); }
 }
 
 @media (max-width: 760px) {
-  .home-page .hero { min-height: 1020px; margin-top: 12px; padding: 34px 24px 64px; border-radius: 26px; }
+  .home-page .hero { margin-top: 12px; padding: 34px 24px 76px; border-radius: 26px; }
   .home-page .hero h1 { margin: 18px 0 18px; font-size: clamp(46px, 10.6vw, 69px); }
   .home-page .hero .intro { max-width: 580px; font-size: 16px; }
-  .home-page .hero-actions { display: grid; grid-template-columns: 1fr 1fr; margin: 25px 0 13px; }
-  .home-page .hero .button { min-height: 43px; padding-inline: 15px; font-size: 14px; }
-  .home-page .hero .button-cv { grid-column: 1 / -1; }
-  .hero-portrait { inset: 49% 0 0 0; }
+  .hero-ryte { gap: 10px; margin-bottom: 16px; font-size: 13px; }
+  .home-page .hero-actions { gap: 2px; margin-top: 21px; }
+  .home-page .hero-actions .button-primary { width: 100%; min-height: 47px; padding-inline: 15px; font-size: 15px; text-align: center; }
+  .hero-secondary-actions { width: 100%; justify-content: center; gap: 0 14px; }
+  .hero-secondary-actions a { font-size: 13px; }
+  .hero-portrait { height: clamp(420px, 122vw, 550px); margin-inline: -24px; }
   .hero-portrait img { right: 12%; bottom: -43%; height: 130%; }
   .portrait-halo { top: 9%; right: 8%; width: 80%; }
   .portrait-wordmark { top: 2%; right: 3%; font-size: clamp(64px, 19vw, 120px); }
@@ -1555,10 +1581,10 @@ footer a { color: var(--ink); }
 }
 
 @media (max-width: 450px) {
-  .home-page .hero { min-height: 1020px; padding: 31px 19px 62px; }
+  .home-page .hero { padding: 31px 19px 76px; }
   .home-page .hero h1 { font-size: clamp(43px, 11vw, 50px); }
   .home-page .hero .intro { font-size: 15px; }
-  .hero-portrait { inset: 49% 0 0 0; }
+  .hero-portrait { margin-inline: -19px; }
   .hero-portrait img { right: 1%; bottom: -43%; height: 130%; }
   .hero-proof { padding: 10px 11px; border-radius: 13px; }
   .hero-proof strong { font-size: 15px; }
@@ -1566,8 +1592,6 @@ footer a { color: var(--ink); }
   .hero-proof-adoption { top: 48%; bottom: auto; left: 5%; }
   .hero-proof-product { right: 5%; bottom: 27%; min-width: 140px; }
   .hero-bottom { right: 15px; left: 15px; gap: 6px; padding-inline: 8px; }
-  .home-page .hero-actions { grid-template-columns: 1fr; }
-  .home-page .hero .button-cv { grid-column: auto; }
   .home-page .product-shots { display: grid; height: min(390px, 112vw); place-items: end center; }
   .home-page .product-shots img { width: auto; max-width: none; height: min(378px, 110vw); margin-top: 0; }
   .home-page .product-shots img:nth-child(2) { margin-top: 0; }
@@ -1698,8 +1722,6 @@ footer a { color: var(--ink); }
 
 /* Keep mobile controls and proof cards readable across both languages. */
 @media (max-width: 760px) {
-  .home-page .hero-actions { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .home-page .hero-actions .button { grid-column: auto; width: 100%; min-width: 0; white-space: normal; text-align: center; }
   .hero-proof { width: min(185px, 43%); min-width: 0; }
   .hero-proof span { white-space: normal; }
   .hero-proof-adoption { left: 4%; right: auto; top: 48%; }
