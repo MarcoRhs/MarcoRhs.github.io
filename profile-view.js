@@ -6,6 +6,10 @@ function initProfileView({ document, window, history, navigator }) {
   const copy = document.getElementById('copyAgentProfile');
   const status = document.getElementById('agentCopyStatus');
   if (!toggle || !human || !agent) return;
+  const switchWrap = document.getElementById('view-switch');
+  const desktopSlot = document.getElementById('desktop-view-switch');
+  const mobileSlot = document.getElementById('mobile-view-switch');
+  const mobileLayout = window.matchMedia('(max-width: 760px)');
   const title = document.title;
   const isGerman = document.documentElement?.lang === 'de';
   const copyText = isGerman ? {
@@ -19,8 +23,16 @@ function initProfileView({ document, window, history, navigator }) {
   };
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  function placeSwitch(restoreFocus = document.activeElement === toggle) {
+    const slot = mobileLayout.matches && !human.hidden ? mobileSlot : desktopSlot;
+    if (!switchWrap || !slot || switchWrap.parentElement === slot) return;
+    slot.append(switchWrap);
+    if (restoreFocus) toggle.focus({ preventScroll: true });
+  }
+
   function setMode(mode, updateUrl = true) {
     const isAgent = mode === 'agent';
+    const restoreFocus = document.activeElement === toggle;
     human.hidden = isAgent;
     agent.hidden = !isAgent;
     document.body.classList.toggle('agent-mode', isAgent);
@@ -29,6 +41,7 @@ function initProfileView({ document, window, history, navigator }) {
       ? (isAgent ? 'Zur Portfolioansicht wechseln' : 'Zur Ansicht für KI-Agenten wechseln')
       : (isAgent ? 'Switch to the people view' : 'Switch to the AI agent view');
     toggle.setAttribute('aria-label', switchLabel);
+    placeSwitch(restoreFocus);
     document.title = isAgent ? (isGerman ? 'Marco Rohns – Profil für KI-Agenten' : 'Marco Rohns — AI Agent Profile') : title;
     if (updateUrl) {
       const url = new URL(window.location.href);
@@ -55,7 +68,12 @@ function initProfileView({ document, window, history, navigator }) {
   toggle.addEventListener('click', () => {
     const mode = toggle.getAttribute('aria-checked') === 'true' ? 'human' : 'agent';
     setMode(mode);
-    window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+    const behavior = reducedMotion ? 'auto' : 'smooth';
+    if (mode === 'human' && mobileLayout.matches && mobileSlot) {
+      mobileSlot.scrollIntoView({ behavior, block: 'start' });
+    } else {
+      window.scrollTo({ top: 0, behavior });
+    }
   });
   // Capture before the browser follows a fragment into a hidden panel.
   document.addEventListener('click', event => {
@@ -70,6 +88,7 @@ function initProfileView({ document, window, history, navigator }) {
   }, true);
   window.addEventListener('popstate', syncFromUrl);
   window.addEventListener('hashchange', syncFromUrl);
+  mobileLayout.addEventListener('change', () => placeSwitch());
   syncFromUrl();
 
   copy?.addEventListener('click', async () => {

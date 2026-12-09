@@ -32,7 +32,7 @@
 <link rel="alternate" type="text/markdown" href="lebenslauf.md" title="Lebenslauf als Markdown">
 <link rel="alternate" type="text/plain" href="../llms.txt" title="Quellenübersicht für KI-Assistenten">
 <link rel="preload" href="../assets/marco-hero.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="../style.css?v=38">
+<link rel="stylesheet" href="../style.css?v=39">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -77,8 +77,9 @@
         <a class="nav-link" href="architecture.html">Architektur</a>
         <a class="nav-link" href="evidence.html">Nachweise</a>
         <a class="nav-link" href="#askzone">AskCV</a>
+        <a class="nav-link" href="#contact">Kontakt</a>
+        <a class="nav-link language-link" href="../" hreflang="en" lang="en" data-lang="en">English</a>
       </div>
-      <a class="nav-link language-link" href="../" hreflang="en" lang="en" data-lang="en">English</a>
       <a class="nav-cta" href="Marco_Rohns_Lebenslauf.pdf" download>Lebenslauf</a>
       <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menü öffnen">
         <span></span><span></span><span></span>
@@ -88,13 +89,15 @@
   </header>
 
 
-  <div class="view-switch-wrap" aria-label="Ansicht wählen">
-    <div class="view-switch">
-      <span id="humanViewLabel">Für Menschen</span>
-      <button class="view-switch-control" id="agentViewToggle" type="button" role="switch" aria-checked="false" aria-labelledby="humanViewLabel agentViewLabel" aria-controls="agent-profile">
-        <span aria-hidden="true"></span>
-      </button>
-      <span id="agentViewLabel">Für KI-Agenten</span>
+  <div id="desktop-view-switch">
+    <div class="view-switch-wrap" id="view-switch" aria-label="Ansicht wählen">
+      <div class="view-switch">
+        <span id="humanViewLabel">Für Menschen</span>
+        <button class="view-switch-control" id="agentViewToggle" type="button" role="switch" aria-checked="false" aria-labelledby="humanViewLabel agentViewLabel" aria-controls="agent-profile">
+          <span aria-hidden="true"></span>
+        </button>
+        <span id="agentViewLabel">Für KI-Agenten</span>
+      </div>
     </div>
   </div>
 
@@ -128,6 +131,8 @@
       </div>
       <div class="hero-bottom"><span>Uplengen · Suche eine unbefristete Remote-Stelle</span><a href="#directions">Arbeitsproben <span aria-hidden="true">↓</span></a></div>
     </section>
+
+    <div id="mobile-view-switch"></div>
 
     <section class="directions-section" id="directions" aria-labelledby="directions-title">
       <div class="section-heading reveal">
@@ -436,7 +441,7 @@
 </div>
 
 <script src="../profile-data.js?v=20261127" defer></script>
-<script src="../profile-view.js?v=2" defer></script>
+<script src="../profile-view.js?v=3" defer></script>
 <script src="../app.js?v=17" defer></script>
 <script src="../career-illustration.js" defer></script>
 </body>

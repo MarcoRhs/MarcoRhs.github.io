@@ -40,6 +40,7 @@ function setup({
   profile = '# Marco\nEvidence: https://marcorhs.github.io/docs/milo-evaluation.md\nHistorical v117 routing only; one known failure.',
   writeText,
   reducedMotion = false,
+  mobile = false,
 } = {}) {
   const document = new Events();
   document.title = 'Marco Rohns — AI Engineer & Product Builder';
@@ -52,16 +53,27 @@ function setup({
   const agent = add('agent-profile', { hidden: true, parent: main });
   const work = add('work', { parent: human });
   const ask = add('askzone', { parent: human });
-  const toggle = add('agentViewToggle');
+  const desktopSlot = add('desktop-view-switch');
+  const mobileSlot = add('mobile-view-switch', { parent: human });
+  const switchWrap = add('view-switch', { parent: desktopSlot });
+  const toggle = add('agentViewToggle', { parent: switchWrap });
+  for (const slot of [desktopSlot, mobileSlot]) slot.append = node => { node.parent = slot; };
+  Object.defineProperty(switchWrap, 'parentElement', { get: () => switchWrap.parent });
+  const focusCalls = [];
+  toggle.focus = options => { document.activeElement = toggle; focusCalls.push(options); };
   const copy = add('copyAgentProfile', { parent: agent });
   const status = add('agentCopyStatus', { parent: agent });
   document.getElementById = id => nodes.get(id) ?? null;
   const window = new Events();
   window.location = { href: url };
-  window.matchMedia = () => ({ matches: reducedMotion });
+  const mobileLayout = new Events();
+  mobileLayout.matches = mobile;
+  window.matchMedia = query => query === '(max-width: 760px)' ? mobileLayout : { matches: reducedMotion };
   window.MARCO_PROFILE_TEXT = profile;
   const scrolls = [];
   window.scrollTo = options => scrolls.push(options);
+  const sectionScrolls = [];
+  mobileSlot.scrollIntoView = options => sectionScrolls.push(options);
   const replacements = [];
   const history = { replaceState: (_state, _title, value) => {
     window.location.href = String(value);
@@ -77,8 +89,24 @@ function setup({
     const icon = new Element('icon', { parent: link });
     await document.dispatch('click', { target: icon, button: 0, defaultPrevented: false, ...modifiers });
   };
-  return { document, window, navigator, main, human, agent, work, ask, toggle, copy, status, api, classes, scrolls, copied, replacements, clickLink };
+  return { document, window, navigator, main, human, agent, work, ask, toggle, copy, status, api, classes, scrolls, copied, replacements, clickLink,
+    desktopSlot, mobileSlot, switchWrap, mobileLayout, focusCalls, sectionScrolls };
 }
+
+test('moves the same control below the mobile hero and keeps it available in agent view', async () => {
+  const s = setup({ mobile: true, reducedMotion: true });
+  assert.equal(s.switchWrap.parentElement, s.mobileSlot);
+  s.document.activeElement = s.toggle;
+  await s.toggle.dispatch('click');
+  assert.equal(s.switchWrap.parentElement, s.desktopSlot);
+  await s.toggle.dispatch('click');
+  assert.equal(s.switchWrap.parentElement, s.mobileSlot);
+  assert.deepEqual(s.focusCalls, [{ preventScroll: true }, { preventScroll: true }]);
+  assert.deepEqual(s.sectionScrolls, [{ behavior: 'auto', block: 'start' }]);
+  s.mobileLayout.matches = false;
+  await s.mobileLayout.dispatch('change');
+  assert.equal(s.switchWrap.parentElement, s.desktopSlot);
+});
 
 test('switches panels, aria state and URL without hiding the main landmark', async () => {
   const s = setup({ url: 'https://marcorhs.github.io/?utm_source=linkedin#work' });
