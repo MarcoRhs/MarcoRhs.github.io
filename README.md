@@ -40,7 +40,7 @@ Supabase Edge Function  ask-cv  (Deno / TypeScript)
 | `scripts/check-profile-view.mjs` | Deterministic reading-mode, navigation and copy checks. |
 | `resume.md` | The CV as Markdown — single source of truth, also readable by AI agents. |
 | `Marco_Rohns_CV.pdf` | Printable CV. |
-| `scripts/build-cv.py` | Regenerates the public PDF from `resume.md` using ReportLab. |
+| `scripts/build-cv.py` | Regenerates the English PDF from `resume.md` or the German PDF from `de/lebenslauf.md` with `--lang de`. Uses ReportLab. |
 | `supabase/functions/ask-cv/` | `index.ts` (handler), `request.ts` (input checks), `prompt.ts` (rules and source labels), `cv.ts` (generated). |
 | `supabase/migration_ask_cv.sql` | Tables, rate-limit/refund/prune functions, grants, daily retention cron. |
 | `supabase/config.toml` | `verify_jwt = false` for `ask-cv` — the static page sends no token. |

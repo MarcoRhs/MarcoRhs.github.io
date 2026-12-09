@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Build the public PDF CV from resume.md, keeping the bot and download in sync."""
+"""Build the English or German public PDF CV from its Markdown source."""
 
+from argparse import ArgumentParser
 from html import escape
 from pathlib import Path
 import re
@@ -16,7 +17,26 @@ from reportlab.platypus import (
 )
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "Marco_Rohns_CV.pdf"
+CV_LAYOUT = {
+    "en": {
+        "source": "resume.md",
+        "output": "Marco_Rohns_CV.pdf",
+        "title": "Marco Rohns — CV",
+        "subject": "AI implementation, enterprise customer success and technical delivery",
+        "footer": "Marco Rohns · CV · page",
+        "sections": ("Summary", "Experience", "Technical architecture & decisions",
+                     "Skills", "Certifications & Education", "Languages"),
+    },
+    "de": {
+        "source": "de/lebenslauf.md",
+        "output": "de/Marco_Rohns_Lebenslauf.pdf",
+        "title": "Marco Rohns – Lebenslauf",
+        "subject": "KI-Implementierung, Enterprise Customer Success und technische Umsetzung",
+        "footer": "Marco Rohns · Lebenslauf · Seite",
+        "sections": ("Profil", "Berufserfahrung", "Technische Architektur und Entscheidungen",
+                     "Kenntnisse", "Weiterbildung und Zertifikate", "Sprachen"),
+    },
+}
 INK = colors.HexColor("#051f20")
 GREEN = colors.HexColor("#235347")
 MUTED = colors.HexColor("#52675e")
@@ -69,14 +89,18 @@ def split_sections(lines):
     return sections
 
 
-def build():
-    lines = (ROOT / "resume.md").read_text(encoding="utf-8").splitlines()
+def build(language="en"):
+    layout = CV_LAYOUT[language]
+    summary, experience, *other_sections = layout["sections"]
+    languages = other_sections[-1]
+    output = ROOT / layout["output"]
+    lines = (ROOT / layout["source"]).read_text(encoding="utf-8").splitlines()
     sections = split_sections(lines)
     doc = BaseDocTemplate(
-        str(OUT), pagesize=A4, leftMargin=17 * mm, rightMargin=17 * mm,
+        str(output), pagesize=A4, leftMargin=17 * mm, rightMargin=17 * mm,
         topMargin=12 * mm, bottomMargin=12 * mm,
-        title="Marco Rohns — CV", author="Marco Rohns",
-        subject="AI implementation, enterprise customer success and technical delivery",
+        title=layout["title"], author="Marco Rohns",
+        subject=layout["subject"],
         keywords="AI, RAG, customer success, enterprise adoption, Kotlin, Supabase",
     )
     frame = Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height,
@@ -87,11 +111,11 @@ def build():
         canvas.setFont("Helvetica", 7.4)
         canvas.setFillColor(MUTED)
         canvas.drawRightString(A4[0] - 17 * mm, 9 * mm,
-                               f"Marco Rohns · CV · page {current_doc.page}")
+                               f"{layout['footer']} {current_doc.page}")
         canvas.restoreState()
 
     doc.addPageTemplates(PageTemplate(id="main", frames=[frame], onPage=footer))
-    intro = [line for line in lines[:lines.index("## Summary")] if line.strip()]
+    intro = [line for line in lines[:lines.index(f"## {summary}")] if line.strip()]
     title = intro[1].strip("*")
     left = [Paragraph(escape(intro[0][2:]), NAME), Spacer(1, 2),
             Paragraph(escape(title), TITLE), Spacer(1, 5)]
@@ -108,12 +132,12 @@ def build():
     ]))
     story = [header]
 
-    story += section("Summary")
-    story.append(Paragraph(markup(" ".join(x for x in sections["Summary"] if x.strip())), BODY))
+    story += section(summary)
+    story.append(Paragraph(markup(" ".join(x for x in sections[summary] if x.strip())), BODY))
 
-    story += section("Experience")
+    story += section(experience)
     jobs = []
-    for line in sections["Experience"]:
+    for line in sections[experience]:
         if line.startswith("### "):
             jobs.append({"role": line[4:], "date": "", "detail": "", "bullets": []})
         elif jobs and line.startswith("- "):
@@ -138,18 +162,20 @@ def build():
             story.append(KeepTogether(block[:first_bullet + 1]))
             story.extend(block[first_bullet + 1:])
 
-    for key in ("Technical architecture & decisions", "Skills", "Certifications & Education", "Languages"):
+    for key in other_sections:
         items = [line[2:] if line.startswith("- ") else line
                  for line in sections[key] if line.strip()]
-        paras = [Paragraph(("–&nbsp;&nbsp;" if key != "Languages" else "") + markup(item),
-                           BULLET if key != "Languages" else BODY) for item in items]
+        paras = [Paragraph(("–&nbsp;&nbsp;" if key != languages else "") + markup(item),
+                           BULLET if key != languages else BODY) for item in items]
         if paras:
             story.append(KeepTogether(section(key) + paras[:1]))
             story.extend(paras[1:])
 
     doc.build(story)
-    print(f"wrote {OUT}")
+    print(f"wrote {output}")
 
 
 if __name__ == "__main__":
-    build()
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--lang", choices=CV_LAYOUT, default="en")
+    build(parser.parse_args().lang)

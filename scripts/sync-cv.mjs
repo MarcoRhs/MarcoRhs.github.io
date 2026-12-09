@@ -69,8 +69,8 @@ ${summary}
 - [Architektur von ManeMap und Milo](https://marcorhs.github.io/de/architecture.html)
 - [Technische Fallstudie zu AskCV](https://marcorhs.github.io/de/askcv.html)
 - [Technische Nachweise und Entscheidungen](https://marcorhs.github.io/de/evidence.html)
-- [Offizieller Lebenslauf auf Englisch](https://marcorhs.github.io/resume.md)
-- [Lebenslauf als PDF auf Englisch](https://marcorhs.github.io/Marco_Rohns_CV.pdf)
+- [Lebenslauf auf Deutsch](https://marcorhs.github.io/de/lebenslauf.md)
+- [Deutschen Lebenslauf als PDF herunterladen](https://marcorhs.github.io/de/Marco_Rohns_Lebenslauf.pdf)
 
 ## Optional
 

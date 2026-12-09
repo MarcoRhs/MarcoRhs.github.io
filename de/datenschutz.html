@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Datenschutzerklärung – Marco Rohns</title>
+<meta name="description" content="Datenschutzhinweise zum Portfolio von Marco Rohns und zum Lebenslauf-Assistenten AskCV.">
+<link rel="icon" href="../assets/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="canonical" href="https://marcorhs.github.io/de/datenschutz.html">
+<link rel="alternate" hreflang="de" href="https://marcorhs.github.io/de/datenschutz.html">
+<link rel="alternate" hreflang="en" href="https://marcorhs.github.io/privacy.html">
+<link rel="stylesheet" href="../style.css?v=38">
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Inhalt</a>
+<div class="page-shell">
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Marco Rohns – Startseite">
+      <img src="../photo.jpg" width="40" height="40" alt="">
+      <span>Marco Rohns</span>
+    </a>
+    <nav aria-label="Hauptnavigation">
+      <div class="nav-links" id="nav-links">
+        <a class="nav-link" href="./#adoption">Erfahrung</a>
+        <a class="nav-link" href="./#work">ManeMap</a>
+        <a class="nav-link" href="architecture.html">Architektur</a>
+        <a class="nav-link" href="evidence.html">Nachweise</a>
+        <a class="nav-link" href="./#askzone">AskCV</a>
+      </div>
+      <a class="nav-link language-link" href="../privacy.html" hreflang="en" lang="en">English</a>
+      <a class="nav-cta" href="Marco_Rohns_Lebenslauf.pdf" download>Lebenslauf</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menü öffnen">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="legal-hero" aria-labelledby="privacy-title">
+      <h1 id="privacy-title">Datenschutzerklärung</h1>
+      <p>So werden personenbezogene Daten auf marcorhs.github.io verarbeitet, einschließlich des Lebenslauf-Assistenten AskCV. Für die ManeMap-App und deren Produktwebsite gelten eigene Datenschutzhinweise.</p>
+      <span class="legal-updated">Deutsche Fassung vom <time datetime="2026-12-09">9. Dezember 2026</time></span>
+      <a class="arch-back" href="./">← Zurück zum Portfolio</a>
+    </section>
+
+    <div class="legal-layout">
+      <nav class="legal-toc" aria-label="Auf dieser Seite">
+        <strong>Auf dieser Seite</strong>
+        <a href="#controller">Verantwortliche Stelle</a>
+        <a href="#hosting">Hosting</a>
+        <a href="#askcv">AskCV</a>
+        <a href="#contact-data">Kontakt</a>
+        <a href="#cookies">Cookies und Reichweitenmessung</a>
+        <a href="#recipients">Empfänger und Übermittlungen</a>
+        <a href="#rights">Deine Rechte</a>
+      </nav>
+
+      <article class="legal-copy">
+        <section id="controller">
+          <h2>Verantwortliche Stelle</h2>
+          <div class="legal-card">
+            <address class="legal-address">
+              <strong>The Rohns UG (haftungsbeschränkt)</strong><br>
+              Bührener Straße 15B<br>
+              26670 Uplengen<br>
+              Deutschland
+            </address>
+            <p>Vertreten durch Marco Rohns und Laura Rohns<br>
+            E-Mail: <a href="mailto:marco.rohns12@gmail.com">marco.rohns12@gmail.com</a><br>
+            Telefon: <a href="tel:+491774957900">+49 177 4957900</a></p>
+          </div>
+        </section>
+
+        <section id="hosting">
+          <h2>Hosting der Website</h2>
+          <p>Dieses Portfolio wird über GitHub Pages bereitgestellt. Wenn du eine Seite aufrufst, verarbeitet GitHub die technischen Anfragedaten, die für die Auslieferung und den sicheren Betrieb erforderlich sind. Laut <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages</a> werden IP-Adressen zu Sicherheitszwecken protokolliert und gespeichert.</p>
+          <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt darin, das Portfolio zuverlässig und sicher bereitzustellen. Weitere Informationen zur eigenen Datenverarbeitung von GitHub findest du in der <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
+        </section>
+
+        <section id="askcv">
+          <h2>Lebenslauf-Assistent AskCV</h2>
+          <p>Die Nutzung von AskCV ist freiwillig. Wenn du eine Frage absendest, werden folgende Daten verarbeitet:</p>
+          <ul>
+            <li>Deine aktuelle Frage und bis zu vier frühere Fragen aus derselben geöffneten Seite.</li>
+            <li>Die erzeugte Antwort und der öffentliche Lebenslauf als Grundlage der Antwort.</li>
+            <li>Deine IP-Adresse beim Empfang der Anfrage sowie ein daraus gebildeter SHA-256-Prüfwert mit einem geheimen Zusatzwert, um die Anzahl der Anfragen zu begrenzen.</li>
+          </ul>
+          <h3>Ablauf der Verarbeitung</h3>
+          <p>Dein Browser sendet die Frage an eine Supabase Edge Function. Diese sendet die Frage, den begrenzten Fragenverlauf, feste Antwortregeln und Marcos öffentlichen Lebenslauf an die Google Gemini API. Die Funktion prüft das Format der generierten Antwort und liefert sie zur Anzeige an deinen Browser zurück.</p>
+          <h3>Zwecke und Rechtsgrundlage</h3>
+          <p>Die Verarbeitung dient der Beantwortung beruflicher Fragen, dem Schutz vor automatisiertem Missbrauch und übermäßigen Kosten sowie der Prüfung und Verbesserung der Antwortqualität. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unsere berechtigten Interessen sind die interaktive Darstellung der Berufserfahrung, der sichere Betrieb des öffentlichen Dienstes und die Korrektur unbelegter Antworten.</p>
+          <h3>Speicherdauer</h3>
+          <dl class="legal-facts">
+            <div><dt>Fragen und Antworten</dt><dd>Wir speichern sie ohne Benutzerkonto oder Besucherkennung und löschen sie im Rahmen der täglichen Bereinigung nach 90 Tagen.</dd></div>
+            <div><dt>IP-Prüfwert der Anwendung</dt><dd>Er wird nach drei Tagen im Rahmen der täglichen Bereinigung gelöscht. Die Anwendungsdatenbank speichert keine IP-Adressen im Klartext.</dd></div>
+            <div><dt>Verarbeitung durch Gemini</dt><dd>Google gibt an, Eingaben, Kontext und Ausgaben zur Missbrauchskontrolle für 55 Tage aufzubewahren. <a href="https://ai.google.dev/gemini-api/docs/usage-policies">Informationen von Google zur Missbrauchskontrolle</a></dd></div>
+          </dl>
+          <div class="legal-note"><p>Gib in deinen Fragen keine vertraulichen oder besonders sensiblen Informationen und keine personenbezogenen Daten anderer Personen an. Du kannst das gesamte Portfolio ansehen und den Lebenslauf herunterladen, ohne AskCV zu verwenden.</p></div>
+          <h3>Automatisierte Entscheidungen</h3>
+          <p>AskCV dient der Information. Seine Antworten werden nicht für Entscheidungen verwendet, die dir gegenüber rechtliche Wirkung entfalten oder dich in ähnlicher Weise erheblich beeinträchtigen.</p>
+        </section>
+
+        <section id="contact-data">
+          <h2>Kontakt per E-Mail</h2>
+          <p>Wenn du Marco per E-Mail kontaktierst, verarbeiten wir deine mitgeteilten Kontaktdaten und den Inhalt deiner Nachricht, um dein Anliegen zu beantworten. Bei Anfragen zu einem möglichen Vertrags- oder Arbeitsverhältnis ist Art. 6 Abs. 1 lit. b DSGVO die Rechtsgrundlage, soweit es um vorvertragliche Maßnahmen auf deine Anfrage hin geht. Bei anderen beruflichen Anfragen stützen wir die Verarbeitung auf Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse besteht darin, berufliche Anfragen zu bearbeiten.</p>
+          <p>Nachrichten werden nach Abschluss der Anfrage gelöscht, soweit keine vertraglichen oder gesetzlichen Aufbewahrungspflichten entgegenstehen. Über die Schaltfläche „Über Gmail schreiben“ öffnest du den E-Mail-Editor von Google. Für dessen Nutzung gelten die eigenen Datenschutzhinweise von Google.</p>
+        </section>
+
+        <section id="cookies">
+          <h2>Cookies und Reichweitenmessung</h2>
+          <p>Das Portfolio selbst setzt keine Cookies, nutzt keine Werbetracker und betreibt keine Reichweitenmessung. Es speichert auch keine Daten im lokalen Browserspeicher. Abgesehen vom Hosting über GitHub Pages und der beschriebenen Verarbeitung durch AskCV werden externe Dienste erst geöffnet, wenn du den jeweiligen Link auswählst.</p>
+        </section>
+
+        <section id="recipients">
+          <h2>Empfänger und Übermittlungen in Drittländer</h2>
+          <ul>
+            <li><strong>GitHub</strong> für das Hosting und die Sicherheit der Website.</li>
+            <li><strong>Supabase Pte. Ltd.</strong> für die AskCV Edge Function, die Datenbank und die Löschläufe.</li>
+            <li><strong>Google</strong> für die Antworterstellung über die Gemini API sowie für Gmail, falls du den E-Mail-Editor öffnest.</li>
+          </ul>
+          <p>Diese Anbieter oder deren Unterauftragnehmer können Daten außerhalb des Europäischen Wirtschaftsraums verarbeiten. Nach ihren veröffentlichten Bedingungen kommen je nach Übermittlung Angemessenheitsbeschlüsse, der EU-US-Datenschutzrahmen oder EU-Standardvertragsklauseln zum Einsatz. Weitere Informationen findest du in der <a href="https://supabase.com/legal/customer-resources/data-processing-addendum">Vereinbarung zur Datenverarbeitung von Supabase</a> und den <a href="https://ai.google.dev/gemini-api/terms">Nutzungsbedingungen der Gemini API</a>.</p>
+        </section>
+
+        <section id="rights">
+          <h2>Deine Rechte</h2>
+          <p>Unter den jeweiligen gesetzlichen Voraussetzungen hast du das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit. Einer Verarbeitung auf Grundlage berechtigter Interessen kannst du aus Gründen, die sich aus deiner besonderen Situation ergeben, widersprechen. Schreib dazu an <a href="mailto:marco.rohns12@gmail.com">marco.rohns12@gmail.com</a>. Die gespeicherten AskCV-Fragen und -Antworten lassen sich ohne Angaben, die zum gespeicherten Text passen, unter Umständen keiner Person zuordnen.</p>
+          <p>Du kannst dich auch bei einer Datenschutzaufsichtsbehörde beschweren, etwa über das <a href="https://www.lfd.niedersachsen.de/beschwerde">Beschwerdeformular des Landesbeauftragten für den Datenschutz Niedersachsen</a>.</p>
+          <p>Die Bereitstellung der Daten ist freiwillig. Du bist weder gesetzlich noch vertraglich verpflichtet, AskCV zu nutzen oder Marco zu kontaktieren.</p>
+        </section>
+
+        <section id="changes">
+          <h2>Änderungen</h2>
+          <p>Wenn sich die Dienste des Portfolios oder die Datenverarbeitung ändern, wird diese Datenschutzerklärung aktualisiert. Das Datum oben kennzeichnet den Stand der deutschen Fassung.</p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <p>Datenschutzhinweise für marcorhs.github.io und AskCV.</p>
+    <div><a href="./">Portfolio</a><a href="impressum.html">Impressum</a><a href="datenschutz.html" aria-current="page">Datenschutz</a></div>
+  </footer>
+</div>
+<script src="../arch.js?v=9" defer></script>
+</body>
+</html>
