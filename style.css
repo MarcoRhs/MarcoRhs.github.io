@@ -1599,6 +1599,7 @@ footer a { color: var(--ink); }
 @media (max-width: 450px) {
   .home-page .hero { padding: 31px 19px 76px; }
   .home-page .hero h1 { font-size: clamp(43px, 11vw, 50px); }
+  .home-page:lang(de) .hero h1 { font-size: clamp(36px, 9.8vw, 44px); }
   .home-page .hero .intro { font-size: 15px; }
   .hero-portrait { margin-inline: -19px; }
   .hero-portrait img { right: 1%; bottom: -43%; height: 130%; }
