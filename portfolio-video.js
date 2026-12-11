@@ -18,6 +18,12 @@
     player.poster = thumbnail.currentSrc || thumbnail.src;
     player.querySelectorAll("track[data-src]:not([src])").forEach((track) => {
       track.src = track.dataset.src;
+      if (track.default) {
+        // Safari selects tracks during media loading and can override the default.
+        player.addEventListener("playing", () => {
+          track.track.mode = "showing";
+        }, { once: true });
+      }
     });
     player.src = link.href;
     dialog.showModal();
