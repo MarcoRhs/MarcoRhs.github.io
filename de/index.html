@@ -32,7 +32,7 @@
 <link rel="alternate" type="text/markdown" href="lebenslauf.md" title="Lebenslauf als Markdown">
 <link rel="alternate" type="text/plain" href="../llms.txt" title="Quellenübersicht für KI-Assistenten">
 <link rel="preload" href="../assets/marco-hero.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="../style.css?v=41">
+<link rel="stylesheet" href="../style.css?v=42">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -139,6 +139,28 @@
         <p class="eyebrow">Ausgewählte Projekte</p>
         <h2 id="directions-title">Kundenprojekte und ein eigenes Produkt</h2>
       </div>
+      <a class="portfolio-video-preview" id="portfolio-video-link" href="../assets/portfolio-intro.mp4">
+        <span class="portfolio-video-thumbnail">
+          <img src="../assets/portfolio-intro-poster.webp" width="960" height="540" loading="lazy" decoding="async" alt="">
+          <span class="portfolio-video-play" aria-hidden="true"></span>
+        </span>
+        <span class="portfolio-video-summary">
+          <strong>Mein Portfolio in 35 Sekunden</strong>
+          <span>Englisch mit deutschen Untertiteln</span>
+        </span>
+      </a>
+      <dialog class="portfolio-video-dialog" id="portfolio-video-dialog" aria-labelledby="portfolio-video-title">
+        <div class="portfolio-video-header">
+          <h3 id="portfolio-video-title">Mein Portfolio im Video</h3>
+          <button type="button" class="portfolio-video-close" aria-label="Video schließen" autofocus>×</button>
+        </div>
+        <video controls playsinline preload="none" width="1920" height="1080" aria-labelledby="portfolio-video-title">
+          <track kind="captions" srclang="en" label="English" data-src="../assets/portfolio-intro.en.vtt">
+          <track kind="subtitles" srclang="de" label="Deutsch" data-src="../assets/portfolio-intro.de.vtt" default>
+        </video>
+        <p class="portfolio-video-fallback" hidden>Die Wiedergabe konnte nicht starten. <a href="../assets/portfolio-intro.mp4">Öffne das Video direkt</a>.</p>
+        <a class="portfolio-video-case" href="architecture.html">Zur ManeMap-Fallstudie <span aria-hidden="true">↗</span></a>
+      </dialog>
       <div class="direction-grid reveal-stagger">
         <a class="direction-card direction-adoption reveal" href="#adoption" aria-labelledby="direction-adoption-title">
           <span class="direction-index">Einführung bei Unternehmen</span>
@@ -444,5 +466,6 @@
 <script src="../profile-view.js?v=3" defer></script>
 <script src="../app.js?v=17" defer></script>
 <script src="../career-illustration.js" defer></script>
+<script src="../portfolio-video.js" defer></script>
 </body>
 </html>
