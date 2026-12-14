@@ -167,7 +167,26 @@ components:
     padding: "30px"
 ---
 
-> **Historical design snapshot.** This document describes the portfolio before the October 2026 product-led redesign. The current homepage leads with the real ManeMap app, combines its case study and screen evidence, and follows with enterprise adoption, AskCV and contact. Use `index.html` and the `.home-page` rules in `style.css` as the source of truth for current layout and behavior; this record remains for design history.
+## Interaction design for the current portfolio
+
+The work examples should be easy to scan and quick to open. Use forest green with cream and pale sage type for the opening screen. Below it, use cream for the page, forest green for type and sage for supporting content. Reserve orange for small highlights and pointer feedback. Keep labels and hit areas stable. Keep scrolling native.
+
+- Pair Marco’s real portrait with the illustrated “Marco” wordmark. Draw the lettering once. Behind the portrait, use three concentric rings of short sage arcs. The outer and inner rings turn clockwise in 34 and 58 seconds. The middle ring turns counterclockwise in 42 seconds. Keep the rings at fixed radii and let them follow a fine pointer gently. Pause them offscreen and show fixed circles when reduced motion is enabled. On phones, keep the illustration between the headline and introduction, with no light falling across the text.
+- Give the work link an ivory face and a folder marked MR. The papers open on hover or keyboard focus. A calendar check marks availability. Keep the 35-second video control visible over the portrait.
+- The subtitle explains that Marco wants to join a team and help its customers adopt AI. The first numbers link to the Ryte portfolio and one customer’s expansion. Keep that renewal separate from the portfolio total. Preserve the opening line in both languages and the approved German phrasing.
+- The header contracts from 84 to 66 px on desktop and from 68 to 58 px on phones. It stays opaque when reduced transparency is on. The orange line tracks reading progress. The return arrow moves into the header if the side margin cannot fit it.
+- The Experience link goes to the whole section. Hover over the link or its arrow to preview Ryte, e-bot7 and earlier roles. Clicking the arrow keeps the menu open. Keep the small-screen menu flat. Support Tab, Escape, visible focus and outside dismissal.
+- On a mouse or trackpad, let the main button face follow by up to 8 px horizontally and 5 px vertically. The portrait moves slightly against the rings. Keep the artwork responsive across the whole link, including the caption. The artwork can tilt up to 5 degrees with a soft orange edge light. Never tilt the labels or body text. The plus cursor is reserved for screenshots that open at a larger size.
+- Introduce below-the-fold content once over 460 ms with 15 px of travel and 55 ms between neighbouring items. Render focused content and direct destinations immediately. Keep everything legible without JavaScript and in print.
+- Respect reduced motion, reduced transparency and forced colours independently. Touch and keyboard users get the same destinations, screenshot controls and return action. Test all three languages and the AI profile after changing `interactions.js`.
+
+## Product imagery
+
+Use the same pair of ManeMap iPhone captures on the homepage, in the viewer, in the architecture illustration and in the architecture share cards. The current images show Johnny’s horse profile and Milo from the December 10 demo. Keep the original in-app language and localise the tabs, descriptions and controls. When the app changes, check the video and regenerate the share cards with the new images.
+
+## Historical design snapshot
+
+> The current portfolio uses a cream background, forest-green text, orange accents, system typography and Marco’s wordmark. Customer work leads all three homepages. See the localised HTML and shared style.css for the implemented design. The blue palette and font specifications below describe an earlier version.
 
 # Design System: Marco Rohns — Portfolio & Grounded CV
 

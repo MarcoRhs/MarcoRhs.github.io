@@ -12,20 +12,23 @@
 <meta property="og:site_name" content="Marco Rohns">
 <meta property="og:locale" content="de_DE">
 <meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
 <meta property="og:title" content="ManeMap und Milo: Architektur – Marco Rohns">
 <meta property="og:description" content="Wie die Pferdepflege-App Wissen abruft, Kontext zusammenstellt und Milos Antworten prüft.">
 <meta property="og:url" content="https://marcorhs.github.io/de/architecture.html">
-<meta property="og:image" content="https://marcorhs.github.io/assets/share-architecture-de.jpg">
+<meta property="og:image" content="https://marcorhs.github.io/assets/share-architecture-de.jpg?v=20261213b">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Systemarchitektur von ManeMap und Milo. Der Screenshot zeigt Milos Chat mit vorgeschlagenen Fragen.">
+<meta property="og:image:alt" content="ManeMap mit Johnnys Pferdeprofil und dem Chat mit Milo.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="canonical" href="https://marcorhs.github.io/de/architecture.html">
 <link rel="alternate" hreflang="en" href="https://marcorhs.github.io/architecture.html">
 <link rel="alternate" hreflang="de" href="https://marcorhs.github.io/de/architecture.html">
+<link rel="alternate" hreflang="es-ES" href="https://marcorhs.github.io/es/architecture.html">
+<link rel="alternate" hreflang="x-default" href="https://marcorhs.github.io/architecture.html">
 <link rel="alternate" type="text/plain" href="../llms-full.txt" title="Ausführliches Profil für KI-Agenten (Englisch)">
 <script type="application/ld+json">
 {
@@ -53,39 +56,50 @@
   }
 }
 </script>
-<link rel="stylesheet" href="../style.css?v=39">
+<link rel="stylesheet" href="../style.css?v=20261214es">
 </head>
-<body>
+<body class="detail-page architecture-page">
 <a class="skip-link" href="#main">Zum Inhalt</a>
 <div class="page-shell">
   <header class="site-header">
     <a class="brand" href="./" aria-label="Marco Rohns – Startseite">
-      <img src="../photo.jpg" width="40" height="40" alt="Porträt von Marco Rohns">
       <span>Marco Rohns</span>
     </a>
     <nav aria-label="Hauptnavigation">
       <div class="nav-links" id="nav-links">
-        <a class="nav-link" href="./#work">Projekte</a>
+        <a class="nav-link" href="./#adoption">Erfahrung</a>
+        <a class="nav-link" href="./#work">ManeMap</a>
         <a class="nav-link" href="architecture.html" aria-current="page">Architektur</a>
+        <a class="nav-link" href="evidence.html">Nachweise</a>
         <a class="nav-link" href="askcv.html">AskCV-Technik</a>
-        <a class="nav-link" href="./#askzone">AskCV ausprobieren</a>
+        <a class="nav-link" href="./#askzone">AskCV</a>
         <a class="nav-link" href="./#contact">Kontakt</a>
-        <a class="nav-link language-link" href="../architecture.html" hreflang="en" lang="en">English</a>
+        <div class="languages" role="group" aria-label="Sprachen">
+          <a class="nav-link language-link" href="../architecture.html" hreflang="en" lang="en" data-lang="en" aria-label="EN · English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+          <a class="nav-link language-link" href="../es/architecture.html" hreflang="es-ES" lang="es-ES" data-lang="es" aria-label="ES · Español">ES</a>
+        </div>
       </div>
-      <a class="nav-cta" href="Marco_Rohns_Lebenslauf.pdf" download>Lebenslauf</a>
+      <a class="nav-cta" href="Marco_Rohns_Lebenslauf.pdf?v=20261213b" download>Lebenslauf <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></a>
       <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menü öffnen">
         <span></span><span></span><span></span>
       </button>
     </nav>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="arch-hero reveal" aria-labelledby="arch-title">
-      <p class="eyebrow">Technische Fallstudie</p>
-      <h1 id="arch-title">So sind ManeMap und Milo aufgebaut</h1>
-      <p>Für Milos Antworten kommen die Daten zum Pferd, ausgewählte Fachtexte und ein Sprachmodell zusammen. Hier zeige ich dir, wie ich das System aufgebaut habe und was die veröffentlichten Tests abdecken.</p>
+      <div class="detail-copy">
+        <p class="eyebrow">Technische Fallstudie</p>
+      <h1 id="arch-title">So funktioniert <em>ManeMap.</em></h1>
+      <p>Wenn du Milo eine Frage zu deinem Pferd stellst, welche Informationen nutzt die App dafür? Hier kannst du den Weg von der Anfrage über die Wissenssuche bis zur Antwort und meinen Tests vor der Veröffentlichung verfolgen.</p>
       <a class="arch-back" href="./">← Zurück zum Portfolio</a>
       <div class="source-links"><a href="#system-boundaries">Aufbau des Systems ↓</a><a href="#verification-title">Dokumentierte Tests ↓</a><a href="../llms-full.txt">Vollprofil für KI-Agenten (Englisch) ↗</a></div>
+      </div>
+      <div class="detail-art devices" aria-hidden="true">
+          <img src="../assets/manemap-demo-profile.webp" alt="" width="1170" height="2532">
+          <img src="../assets/manemap-demo-milo.webp" alt="" width="1170" height="2532">
+        </div>
     </section>
 
     <section class="proof-strip arch-proof reveal reveal-stagger" aria-label="Architektur im Überblick">
@@ -247,7 +261,7 @@
           <p>Bei ManeMap bestimme ich die Ausrichtung des Produkts und verantworte Architektur, Datenmodell, Sicherheitslogik, Teststrategie und Veröffentlichungen. Die Produktarbeit begann im August 2025. Für die erste React-Native-Version koordinierte ich ein externes Team. Seit April 2026 entwickle ich die heutige App in Kotlin und Compose Multiplatform sowie das Supabase-Backend.</p>
           <p>Claude Code und MCP-Anbindungen helfen mir bei der Entwicklung, Qualitätssicherung und Veröffentlichung in den Stores. Die Entscheidungen, die Prüfung und das Verhalten der veröffentlichten App verantworte ich selbst.</p>
           <p>Aus dieser Arbeit weiß ich, worauf es ankommt, wenn ich Schnittstellen mit Kunden und Entwicklungsteams abstimme, Fehler eingrenze oder technische Entscheidungen erkläre. Diese Erfahrung möchte ich in einer Festanstellung in der Implementierung, Lösungsberatung oder technischen Kundenbetreuung einsetzen.</p>
-          <p>Bei e-bot7 konfigurierte ich Gesprächsabläufe, Trainingsdaten für die Sprachverarbeitung, Regeln für Rückfragen und Eskalationen sowie Übergaben an den Kundenservice. Dazu kam die Abstimmung von Kundenschnittstellen. Für den Flughafen Wien koordinierte ich die Übergabe unbeantworteter Reisefragen als Zendesk-Tickets und arbeitete den Bot-Manager ein. Den Einsatz von RAG dokumentiere ich hier am Beispiel von ManeMap.</p>
+          <p>Bei e-bot7 konfigurierte ich Dialoge und Eskalationsregeln, koordinierte Schnittstellen und schulte Kundenteams für den Betrieb nach dem Start. <a href="./#vienna">Ein Projektbeispiel</a> zeigt diese Arbeit. Die hier beschriebene Wissenssuche gehört zu ManeMap.</p>
           <p><a href="evidence.html">Nachweise und technische Entscheidungen ansehen →</a></p>
         </div>
       </div>
@@ -268,11 +282,13 @@
   </main>
 
   <footer>
+    <a class="footer-brand" href="./" aria-label="Marco Rohns · Zur Startseite">Marco Rohns</a>
+
     <p>Umsetzungshinweise geprüft am 4. November 2026. Die Testergebnisse gelten für die jeweils angegebene Version und den dokumentierten Prüfumfang. Die Seite enthält keine privaten Nutzerdaten oder Zugangsdaten.</p>
-    <div><a href="./">Portfolio</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
+    <div><a href="askcv.html">AskCV-Technik</a><a href="./">Portfolio</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
   </footer>
 </div>
 
-<script src="../arch.js?v=9" defer></script>
+<script src="../interactions.js?v=20261214es" defer></script>
 </body>
 </html>

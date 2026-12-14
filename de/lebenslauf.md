@@ -4,11 +4,11 @@
 
 Uplengen, Deutschland · marco.rohns12@gmail.com
 linkedin.com/in/marco-rohns · marcorhs.github.io/de/ · manemap.app
-Unbefristete Remote-Stelle gesucht · Vollzeit oder passende Teilzeit
+Ab sofort verfügbar · Unbefristet und remote aus Deutschland · Vollzeit oder passende Teilzeit
 
 ## Profil
 
-Erfahrung in der Einführung von KI-Lösungen, in der Betreuung von Unternehmenskunden und in der eigenen Produktentwicklung. Bei Ryte betreute ich rund 90 Kundenkonten mit etwa 3 Mio. € wiederkehrendem Jahresumsatz. Bei e-bot7 begleitete ich Unternehmen bei der Einführung von KI-Chatbots. Heute entwickle ich die Kotlin-App und das Supabase-Backend von ManeMap. Gesucht ist eine unbefristete Stelle in der KI-Implementierung, Lösungsberatung, im technischen Customer Success oder im Technical Account Management. Remote aus Uplengen, ohne regelmäßige Bürotage und mit bis zu einer Dienstreise pro Quartal.
+Bei Ryte verantwortete ich Onboarding und Verlängerungen für rund 90 Kundenkonten mit etwa 3 Mio. € wiederkehrendem Jahresumsatz. Bei e-bot7 begleitete ich Unternehmen beim Start ihrer KI-Chatbots. Heute entwickle ich die Kotlin-App und das Backend von ManeMap. Der tägliche Betrieb läuft automatisiert. Meine Mitgründerin Laura betreut die Pferdefachinhalte, ich pflege die App außerhalb meiner Arbeitszeit. Ich suche eine Rolle in KI-Implementierung, Lösungsberatung, technischem Customer Success oder Technical Account Management. Bis zu eine Dienstreise pro Quartal ist möglich.
 
 ## Berufserfahrung
 
@@ -20,18 +20,17 @@ Technologien: Kotlin · Compose Multiplatform · Supabase (PostgreSQL, Row Level
 - Seit April 2026 Entwicklung und Veröffentlichung der aktuellen Kotlin-App und des Supabase-Backends. Zuvor Koordination der ersten, extern entwickelten React-Native-Version. Seit Mai 2026 in beiden App-Stores verfügbar, mit zahlenden Monats- und Jahresabonnenten.
 - Konzipierte Milo, einen KI-Assistenten mit Vektorsuche in einer kuratierten tiermedizinischen Wissensbasis auf Deutsch und Englisch. Pferdeprofil, Wetter und Trainingsverlauf fließen in die täglichen Pflegehinweise ein.
 - Entwickelte Prüfungen für gesundheitliche Risiken. Feste Muster und eine zusätzliche Modellklassifikation erkennen Notfallsignale vor der Antwort. Serverseitige Filter entfernen interne Kennzeichnungen und bedenkliche Angaben zu Medikamenten.
-- Verantworte Produktentwicklung, Architektur, Datenmodell, Teststrategie und Veröffentlichungen. KI-Werkzeuge unterstützen die Umsetzung und Qualitätssicherung. Die technischen Entscheidungen und Freigaben liegen bei mir.
-- Entwickelte das Supabase-Backend einschließlich Zugriffsregeln, Edge Functions und Verarbeitung der Wissensinhalte. Zeitmessungen je Verarbeitungsschritt unterstützen die Fehlersuche.
+- Verantworte Architektur, Zugriffsregeln, Tests und Freigaben. KI-Werkzeuge unterstützen die Umsetzung und Qualitätssicherung. Zeitmessungen pro Verarbeitungsschritt helfen bei der Fehlersuche.
 - Entwickelte den öffentlichen Lebenslauf-Assistenten AskCV mit Eingabeprüfung, Anfragelimits, geprüften Quellenbezeichnungen und dokumentierten Tests.
 
-### Senior Customer Success Manager — Ryte GmbH (von Semrush übernommen)
+### Customer Success Manager · Senior ab September 2023 — Ryte GmbH (von Semrush übernommen)
 08.2022 – 09.2025 · Remote
 
 Werkzeuge: Ryte-Plattform für Website-Optimierung und SEO · Jira · Confluence
 
 - Betreute rund 90 Kundenkonten mit etwa 3 Mio. € wiederkehrendem Jahresumsatz. Zuständig für Einführung, Nutzung, technische Problemlösung und Vertragsverlängerungen.
 - Im September 2023 aufgrund der Ergebnisse im Kundenportfolio zum Senior Customer Success Manager befördert.
-- Einen gefährdeten Vertrag über 10.000 € pro Monat vollständig verlängert. Der Kunde hatte kurz nach Vertragsabschluss unter Einbindung seiner Rechtsberatung einen vorzeitigen Ausstieg angestrebt.
+- Die Geschäftsleitung wollte kurz nach der Unterschrift aussteigen. Noch vor dem Auftakt richtete ich Arbeitsabläufe für die Ziele des Kunden ein. So sah das Team in den ersten Wochen Ergebnisse. Ich vereinbarte einen Onboardingplan und zeigte in regelmäßigen Gesprächen, welche Ziele wir erreichten. Der Kunde verlängerte und erhöhte den Monatsvertrag von rund 10.000 auf 12.000 €.
 - Verantwortete Verlängerungen und Ausbau bei Unternehmenskunden in der DACH-Region und international. Begleitete Kunden von der Einführung und Zielplanung bis zu regelmäßigen Geschäftsgesprächen. Arbeitete mit nutzungs- und lizenzbasierten Abrechnungsmodellen.
 - Wirkte an der automatisierten Kundeneinführung mit und nutzte Produktdaten, um die Nutzung zu verbessern. Führte KI-gestützte SEO-Funktionen bei Kunden ein und entwickelte Leitfäden mit messbaren Zielen.
 - Koordinierte Produkt, Entwicklung und Vertrieb, um technische Probleme zu lösen und Kundenanforderungen in die Produktplanung einzubringen.
@@ -41,8 +40,8 @@ Werkzeuge: Ryte-Plattform für Website-Optimierung und SEO · Jira · Confluence
 
 Schwerpunkt: KI-Chatbots im Kundenservice von Unternehmen
 
-- Begleitete Kundenserviceteams von der Einarbeitung bis zum Start ihrer KI-Chatbots. Verantwortete die Einführung anhand von Kennzahlen zur Nutzung und Kundenzufriedenheit.
-- Koordinierte für den Flughafen Wien die Anbindung von Live-Flugdaten und die Übergabe an Zendesk. Arbeitete den Bot-Manager für die Pflege nach dem Start ein.
+- Begleitete Kundenserviceteams von der Einarbeitung bis zum Start ihrer KI-Chatbots. Verfolgte die Nutzung und Kundenzufriedenheit. Am Flughafen Wien begleitete ich als Teil des e-bot7-Teams die Einführung des Chatbots.
+- Koordinierte Übergaben an Zendesk und schulte Kundenteams in der Pflege der Chatbot-Inhalte.
 - Konfigurierte Gesprächsabläufe, Trainingsdaten für die Sprachverarbeitung, Ausweich- und Eskalationsregeln. Stimmte REST-Schnittstellen, Datenformate, Anfragelimits und die Übergabe an Servicemitarbeitende ab.
 - Wertete Nutzungsdaten aus, um Einstiegshürden zu erkennen und Produktverbesserungen abzuleiten. Arbeitete mit Produkt, Vertrieb und Entwicklung in internationalen Teams und passte eingebettete Chat-Oberflächen mit CSS an.
 

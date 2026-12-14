@@ -10,16 +10,17 @@
 <link rel="icon" href="../assets/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="canonical" href="https://marcorhs.github.io/de/datenschutz.html">
-<link rel="alternate" hreflang="de" href="https://marcorhs.github.io/de/datenschutz.html">
 <link rel="alternate" hreflang="en" href="https://marcorhs.github.io/privacy.html">
-<link rel="stylesheet" href="../style.css?v=39">
+<link rel="alternate" hreflang="de" href="https://marcorhs.github.io/de/datenschutz.html">
+<link rel="alternate" hreflang="es-ES" href="https://marcorhs.github.io/es/privacidad.html">
+<link rel="alternate" hreflang="x-default" href="https://marcorhs.github.io/privacy.html">
+<link rel="stylesheet" href="../style.css?v=20261214es">
 </head>
-<body>
+<body class="detail-page privacy-page">
 <a class="skip-link" href="#main">Zum Inhalt</a>
 <div class="page-shell">
   <header class="site-header">
     <a class="brand" href="./" aria-label="Marco Rohns – Startseite">
-      <img src="../photo.jpg" width="40" height="40" alt="">
       <span>Marco Rohns</span>
     </a>
     <nav aria-label="Hauptnavigation">
@@ -28,23 +29,42 @@
         <a class="nav-link" href="./#work">ManeMap</a>
         <a class="nav-link" href="architecture.html">Architektur</a>
         <a class="nav-link" href="evidence.html">Nachweise</a>
+        <a class="nav-link" href="askcv.html">AskCV-Technik</a>
         <a class="nav-link" href="./#askzone">AskCV</a>
         <a class="nav-link" href="./#contact">Kontakt</a>
-        <a class="nav-link language-link" href="../privacy.html" hreflang="en" lang="en">English</a>
+        <div class="languages" role="group" aria-label="Sprachen">
+          <a class="nav-link language-link" href="../privacy.html" hreflang="en" lang="en" data-lang="en" aria-label="EN · English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+          <a class="nav-link language-link" href="../es/privacidad.html" hreflang="es-ES" lang="es-ES" data-lang="es" aria-label="ES · Español">ES</a>
+        </div>
       </div>
-      <a class="nav-cta" href="Marco_Rohns_Lebenslauf.pdf" download>Lebenslauf</a>
+      <a class="nav-cta" href="Marco_Rohns_Lebenslauf.pdf?v=20261213b" download>Lebenslauf <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></a>
       <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menü öffnen">
         <span></span><span></span><span></span>
       </button>
     </nav>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="legal-hero" aria-labelledby="privacy-title">
-      <h1 id="privacy-title">Datenschutzerklärung</h1>
+      <div class="detail-copy">
+        <h1 id="privacy-title">Datenschutz&shy;erklärung</h1>
       <p>So werden personenbezogene Daten auf marcorhs.github.io verarbeitet, einschließlich des Lebenslauf-Assistenten AskCV. Für die ManeMap-App und deren Produktwebsite gelten eigene Datenschutzhinweise.</p>
       <span class="legal-updated">Deutsche Fassung vom <time datetime="2026-12-09">9. Dezember 2026</time></span>
       <a class="arch-back" href="./">← Zurück zum Portfolio</a>
+      </div>
+      <div class="detail-art" aria-hidden="true">
+          <svg viewBox="0 0 360 280" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <g class="paper-sheet" transform="rotate(-10 164 138)">
+              <rect x="83" y="46" width="147" height="193" rx="14" fill="#fffdf7"/>
+              <path d="M108 123h93m-93 18h75m-75 18h92m-92 18h59" opacity=".65" stroke-width="5"/>
+              <path d="M120 71v28m-14-14h28m-24-10 20 20m0-20-20 20" stroke="#f46224" stroke-width="5"/>
+            </g>
+            <g class="paper-mark"><path d="M206 163v-25a34 34 0 1 1 68 0v25" stroke-width="13"/><rect x="181" y="150" width="118" height="86" rx="14" fill="currentColor"/><circle cx="240" cy="186" r="10" fill="#fcfaf4"/><path d="M240 191v15" stroke="#fcfaf4" stroke-width="9"/></g>
+            <path d="M258 82l15-29m-3 40 33-15m-27 30 30 2" stroke-width="5"/>
+            <path d="M61 145q1 23 23 24-22 1-23 23-1-22-23-23 22-1 23-24Z" fill="currentColor"/>
+          </svg>
+        </div>
     </section>
 
     <div class="legal-layout">
@@ -107,7 +127,7 @@
         <section id="contact-data">
           <h2>Kontakt per E-Mail</h2>
           <p>Wenn du Marco per E-Mail kontaktierst, verarbeiten wir deine mitgeteilten Kontaktdaten und den Inhalt deiner Nachricht, um dein Anliegen zu beantworten. Bei Anfragen zu einem möglichen Vertrags- oder Arbeitsverhältnis ist Art. 6 Abs. 1 lit. b DSGVO die Rechtsgrundlage, soweit es um vorvertragliche Maßnahmen auf deine Anfrage hin geht. Bei anderen beruflichen Anfragen stützen wir die Verarbeitung auf Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse besteht darin, berufliche Anfragen zu bearbeiten.</p>
-          <p>Nachrichten werden nach Abschluss der Anfrage gelöscht, soweit keine vertraglichen oder gesetzlichen Aufbewahrungspflichten entgegenstehen. Über die Schaltfläche „Über Gmail schreiben“ öffnest du den E-Mail-Editor von Google. Für dessen Nutzung gelten die eigenen Datenschutzhinweise von Google.</p>
+          <p>Nachrichten werden nach Abschluss der Anfrage gelöscht, soweit keine vertraglichen oder gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
         </section>
 
         <section id="cookies">
@@ -120,7 +140,7 @@
           <ul>
             <li><strong>GitHub</strong> für das Hosting und die Sicherheit der Website.</li>
             <li><strong>Supabase Pte. Ltd.</strong> für die AskCV Edge Function, die Datenbank und die Löschläufe.</li>
-            <li><strong>Google</strong> für die Antworterstellung über die Gemini API sowie für Gmail, falls du den E-Mail-Editor öffnest.</li>
+            <li><strong>Google</strong> für die Antworterstellung über die Gemini API.</li>
           </ul>
           <p>Diese Anbieter oder deren Unterauftragnehmer können Daten außerhalb des Europäischen Wirtschaftsraums verarbeiten. Nach ihren veröffentlichten Bedingungen kommen je nach Übermittlung Angemessenheitsbeschlüsse, der EU-US-Datenschutzrahmen oder EU-Standardvertragsklauseln zum Einsatz. Weitere Informationen findest du in der <a href="https://supabase.com/legal/customer-resources/data-processing-addendum">Vereinbarung zur Datenverarbeitung von Supabase</a> und den <a href="https://ai.google.dev/gemini-api/terms">Nutzungsbedingungen der Gemini API</a>.</p>
         </section>
@@ -141,10 +161,12 @@
   </main>
 
   <footer>
+    <a class="footer-brand" href="./" aria-label="Marco Rohns · Zur Startseite">Marco Rohns</a>
+
     <p>Datenschutzhinweise für marcorhs.github.io und AskCV.</p>
-    <div><a href="./">Portfolio</a><a href="impressum.html">Impressum</a><a href="datenschutz.html" aria-current="page">Datenschutz</a></div>
+    <div><a href="askcv.html">AskCV-Technik</a><a href="./">Portfolio</a><a href="impressum.html">Impressum</a><a href="datenschutz.html" aria-current="page">Datenschutz</a></div>
   </footer>
 </div>
-<script src="../arch.js?v=9" defer></script>
+<script src="../interactions.js?v=20261214es" defer></script>
 </body>
 </html>

@@ -19,6 +19,8 @@ jobs:
         run: node scripts/eval/check.mjs
       - name: Check profile navigation and copying
         run: node scripts/check-profile-view.mjs
+      - name: Check language links and localised assets
+        run: python3 scripts/check-locales.py
       - name: Check evidence references
         run: node scripts/check-evidence.mjs
       - name: Check the text sitemap against the XML sitemap

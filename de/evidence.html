@@ -10,20 +10,23 @@
 <meta property="og:site_name" content="Marco Rohns">
 <meta property="og:locale" content="de_DE">
 <meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
 <meta property="og:title" content="Technische Nachweise – Marco Rohns">
 <meta property="og:description" content="Öffentlicher Quellcode und Testberichte zu AskCV, dokumentierte Release-Tests zu ManeMap und technische Entscheidungen zu beiden Projekten.">
 <meta property="og:url" content="https://marcorhs.github.io/de/evidence.html">
-<meta property="og:image" content="https://marcorhs.github.io/assets/share-evidence-de.jpg">
+<meta property="og:image" content="https://marcorhs.github.io/assets/share-evidence-de.jpg?v=20261213b">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Technische Nachweise von Marco Rohns mit zwei Karten für öffentlichen AskCV-Quellcode und Tests sowie dokumentierte ManeMap-Release-Tests.">
+<meta property="og:image:alt" content="Was kannst du selbst prüfen? Eine Lupe zeigt ein Häkchen auf einem Dokument.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://marcorhs.github.io/de/evidence.html">
 <link rel="alternate" hreflang="en" href="https://marcorhs.github.io/evidence.html">
 <link rel="alternate" hreflang="de" href="https://marcorhs.github.io/de/evidence.html">
+<link rel="alternate" hreflang="es-ES" href="https://marcorhs.github.io/es/evidence.html">
+<link rel="alternate" hreflang="x-default" href="https://marcorhs.github.io/evidence.html">
 <link rel="icon" href="../assets/favicon-64.png" type="image/png">
-<link rel="stylesheet" href="../style.css?v=39">
+<link rel="stylesheet" href="../style.css?v=20261214es">
 <link rel="stylesheet" href="../evidence.css?v=1">
 <script type="application/ld+json">
 {
@@ -54,28 +57,78 @@
 }
 </script>
 </head>
-<body><a class="skip-link" href="#main">Zum Inhalt</a><div class="page-shell">
+<body class="detail-page evidence-page"><a class="skip-link" href="#main">Zum Inhalt</a><div class="page-shell">
 <header class="site-header">
-  <a class="brand" href="./"><img src="../photo.jpg" width="40" height="40" alt=""><span>Marco Rohns</span></a>
-  <nav aria-label="Hauptnavigation">
-    <div class="nav-links" id="nav-links">
-      <a class="nav-link" href="./">Portfolio</a>
-      <a class="nav-link" href="architecture.html">ManeMap</a>
-      <a class="nav-link" href="askcv.html">AskCV</a>
-      <a class="nav-link" href="./#contact">Kontakt</a>
-      <a class="nav-link language-link" href="../evidence.html" hreflang="en" lang="en">English</a>
-    </div>
-    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
-  </nav>
-</header>
-<main id="main">
-<section class="arch-hero"><p class="eyebrow">Nachweise und Entscheidungen</p><h1>Was kannst du selbst prüfen?</h1><p>Hier findest du den öffentlichen Quellcode von AskCV, datierte Testberichte und die Entscheidungen hinter beiden Projekten. Angaben zur internen Umsetzung von ManeMap und zu Ergebnissen aus Kundenprojekten stammen von mir und wurden für diese Seite nicht unabhängig geprüft.</p><div class="source-links"><a href="#askcv">Nachweise zu AskCV ↓</a><a href="#milo">Nachweise zu ManeMap ↓</a><a href="#decisions">Technische Entscheidungen ↓</a></div></section>
+    <a class="brand" href="./" aria-label="Marco Rohns – Startseite">
+      <span>Marco Rohns</span>
+    </a>
+    <nav aria-label="Hauptnavigation">
+      <div class="nav-links" id="nav-links">
+        <a class="nav-link" href="./#adoption">Erfahrung</a>
+        <a class="nav-link" href="./#work">ManeMap</a>
+        <a class="nav-link" href="architecture.html">Architektur</a>
+        <a class="nav-link" href="evidence.html" aria-current="page">Nachweise</a>
+        <a class="nav-link" href="askcv.html">AskCV-Technik</a>
+        <a class="nav-link" href="./#askzone">AskCV</a>
+        <a class="nav-link" href="./#contact">Kontakt</a>
+        <div class="languages" role="group" aria-label="Sprachen">
+          <a class="nav-link language-link" href="../evidence.html" hreflang="en" lang="en" data-lang="en" aria-label="EN · English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+          <a class="nav-link language-link" href="../es/evidence.html" hreflang="es-ES" lang="es-ES" data-lang="es" aria-label="ES · Español">ES</a>
+        </div>
+      </div>
+      <a class="nav-cta" href="Marco_Rohns_Lebenslauf.pdf?v=20261213b" download>Lebenslauf <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menü öffnen">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  </header>
+<main id="main" tabindex="-1">
+<section class="arch-hero">
+      <div class="detail-copy">
+        <p class="eyebrow">Nachweise und Entscheidungen</p><h1>Was kannst du selbst <em>prüfen?</em></h1><p>Für AskCV kannst du den Quellcode und die Testberichte einsehen. Für ManeMap zeige ich die Ergebnisse einer bestimmten Version. Meine beruflichen Beispiele schildere ich aus eigener Erfahrung und kennzeichne, was öffentliche Quellen belegen.</p><div class="source-links"><a href="#askcv">Nachweise zu AskCV ↓</a><a href="#milo">Nachweise zu ManeMap ↓</a><a href="#decisions">Technische Entscheidungen ↓</a><a href="#career">Praxisbeispiele ↓</a></div>
+      </div>
+      <div class="detail-art" aria-hidden="true">
+          <svg viewBox="0 0 360 280" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <g class="paper-sheet" transform="rotate(-10 164 138)">
+              <rect x="83" y="46" width="147" height="193" rx="14" fill="#fffdf7"/>
+              <path d="M108 123h93m-93 18h75m-75 18h92m-92 18h59" opacity=".65" stroke-width="5"/>
+              <path d="M120 71v28m-14-14h28m-24-10 20 20m0-20-20 20" stroke="#f46224" stroke-width="5"/>
+            </g>
+            <g class="paper-mark"><path d="m263 195 50 49" stroke-width="24"/><circle cx="229" cy="161" r="55" fill="#fcfaf4" stroke-width="10"/><path d="m205 161 17 17 32-37" stroke="#db5120" stroke-width="9"/></g>
+            <path d="M258 82l15-29m-3 40 33-15m-27 30 30 2" stroke-width="5"/>
+            <path d="M61 145q1 23 23 24-22 1-23 23-1-22-23-23 22-1 23-24Z" fill="currentColor"/>
+          </svg>
+        </div>
+    </section>
 <section class="architecture-section" id="askcv"><div class="section-heading"><p class="eyebrow">Öffentlicher Quellcode</p><h2>AskCV: Quellcode, Grenzen und Tests</h2><p>Bei jeder Anfrage bekommt das Modell den vollständigen Lebenslauf. Der Server prüft anschließend das Antwortformat und die Quellenangaben. Ob ein Abschnitt die jeweilige Aussage tatsächlich stützt, prüft er dabei nicht.</p></div>
 <div class="credentials-grid"><article class="credential-card"><p class="card-kicker">Quellcode</p><h3>Die Umsetzung im Code nachvollziehen</h3><p>Im Repository findest du Eingabeprüfung, Aufbau der Modellanfrage, Prüfung der Quellenangaben, Anfragelimits und Fehlerbehandlung.</p><a href="https://github.com/MarcoRhs/MarcoRhs.github.io/tree/main/supabase/functions/ask-cv">Quellcode öffnen ↗</a></article>
 <article class="credential-card"><p class="card-kicker">Historischer Stand · 2. Oktober 2026</p><h3>31 von 31 Offline-Tests bestanden</h3><p>Der dokumentierte Test nach der letzten Korrektur lief mit Gemini 2.5 Flash, Musterprüfungen und manueller Sichtung. Er sagt nichts über den heutigen Betrieb oder die allgemeine Richtigkeit der Antworten aus.</p><a href="https://github.com/MarcoRhs/MarcoRhs.github.io/blob/main/docs/evaluation.md">Testbericht lesen (Englisch) ↗</a></article>
 <article class="credential-card"><p class="card-kicker">Methode und Risiken</p><h3>Was die Prüfungen abdecken</h3><p>Festgelegte Fragen überprüfen konkrete Fehlerfälle. Auch bestandene Wiederholungstests können keine Sicherheit bei unbekannten Eingaben oder gezielten Angriffen garantieren.</p><a href="https://github.com/MarcoRhs/MarcoRhs.github.io/blob/main/docs/threat-model.md">Risikobewertung lesen (Englisch) ↗</a></article></div><div class="source-links"><a href="askcv.html">Technische Fallstudie lesen →</a><a href="https://github.com/MarcoRhs/MarcoRhs.github.io/actions">Automatische Prüfläufe auf GitHub ansehen ↗</a></div></section>
 <section class="architecture-section architecture-section-dark" id="milo"><div class="section-heading"><p class="eyebrow">Nicht öffentlicher Quellcode · eigener Testbericht</p><h2>ManeMap: App und Notfallweiterleitung</h2><p>Die heutige Kotlin-App mit Compose folgte auf eine erste React-Native-Version, die mit einem externen Team entstand. Die App ist öffentlich verfügbar. Ihr Quellcode bleibt privat, daher lassen sich Angaben zur Umsetzung über diese Seite nicht unabhängig prüfen.</p></div><div class="credentials-grid"><article class="credential-card"><p class="card-kicker">Veröffentlicht · 21. August 2026</p><h3>Weiterleitungstests für v117</h3><p>Unter 103 regelbasierten Fällen war ein bekannter Fehler. Alle zwölf Kurzprüfungen im Live-System bestanden. Der Bericht deckt die Notfallweiterleitung dieser Version ab. Klinische Richtigkeit, Relevanz der Suche, Quellentreue der Antworten und heutige Leistung liegen außerhalb des Prüfumfangs.</p><a href="https://github.com/MarcoRhs/MarcoRhs.github.io/blob/main/docs/milo-evaluation.md">Testbericht zur Version lesen (Englisch) ↗</a></article><article class="credential-card"><p class="card-kicker">Architektur</p><h3>Vom Pferdeprofil zur Antwort</h3><p>Die Fallstudie beschreibt, wie Kontext zusammengestellt, Wissen abgerufen und Anfragen weitergeleitet werden. Du findest dort auch Fehlerfälle und erfährst, welche Vorkehrungen umgesetzt und welche Ergebnisse gemessen wurden.</p><a href="architecture.html">ManeMap-Architektur ansehen →</a></article></div></section>
 <section class="architecture-section" id="decisions"><div class="section-heading"><p class="eyebrow">Technische Abwägungen</p><h2>Warum ich mich so entschieden habe</h2></div><div class="credentials-grid"><article class="credential-card"><p class="card-kicker">AskCV · Wissensgrundlage</p><h3>Den vollständigen Lebenslauf nutzen</h3><p>Der kurze, geprüfte Lebenslauf passt vollständig in die Modellanfrage. Das spart eine Suchrangfolge und einen weiteren Dienst. Die Größe des Texts und die gemeinsame Bereitstellung von Code und Quelle bleiben zu beachten. Wenn die Quelle wächst oder gezielt durchsucht werden muss, lohnt es sich, die Wissenssuche neu zu prüfen.</p></article><article class="credential-card"><p class="card-kicker">AskCV · Antwortprüfung</p><h3>Erlaubte Quellenangaben aus dem Lebenslauf ableiten</h3><p>Ein Test zeigte, dass ein starres Limit eine Antwort mit sechs gültigen Abschnittsverweisen abwies. Das Limit richtet sich jetzt nach der erlaubten Quellenliste. Ein gültiger Verweis allein bestätigt den Inhalt der Antwort noch nicht.</p></article><article class="credential-card"><p class="card-kicker">ManeMap · Zuverlässigkeit</p><h3>Wartezeiten beim Modellaufruf begrenzen</h3><p>Die Architektur beschreibt feste Zeitlimits, begrenzte Wiederholungen und Abbrüche. Das sind Vorkehrungen im Code. Veröffentlichte Messwerte zu Verfügbarkeit und Antwortzeit liegen hier nicht vor.</p></article></div></section>
+<section class="architecture-section work-evidence" id="career" aria-labelledby="career-title">
+  <div class="section-heading">
+    <p class="eyebrow">Praxisbeispiele</p>
+    <h2 id="career-title">Was die Quellen bestätigen.</h2>
+  </div>
+  <div class="credentials-grid">
+    <article class="credential-card">
+      <p class="card-kicker">Öffentliche Meldung · 2. Juli 2021</p>
+      <h3>Ein Projekt bei e-bot7</h3>
+      <p>Der Flughafen Wien nennt e-bot7 als Anbieter des VIE-Bots. Die Pressemitteilung belegt den Start und den Anbieter. Meine Aufgaben im Projekt schildere ich aus eigener Erfahrung.</p>
+      <a href="https://viennaairport.com/unternehmen/presse__news/presseaussendungen__news_2?news_beitrag_id=1624898458680" hreflang="de" target="_blank" rel="noopener noreferrer">Zur Pressemitteilung des Flughafens ↗</a>
+    </article>
+    <article class="credential-card">
+      <p class="card-kicker">Aus meiner Berufserfahrung</p>
+      <h3>Eine Verlängerung bei Ryte</h3>
+      <p>Ein Unternehmenskunde verlängerte und erhöhte seinen Monatsvertrag von rund 10.000 auf 12.000 €. Das ist ein Beispiel aus meinem Portfolio mit rund 90 Kundenkonten. Die Angaben beruhen auf meiner eigenen Erfahrung. Der Kunde bleibt anonym und die Vertragsunterlagen vertraulich.</p>
+      <a href="./#ryte">Zu meinen Aufgaben bei Ryte →</a>
+    </article>
+  </div>
+</section>
 <section class="contact-section"><div><p class="eyebrow">Zusammenarbeit</p><h2>Was möchtest du für dein Team umsetzen?</h2><p>Schreib mir, wenn du über eine Stelle, eine Einführung oder ein KI-Projekt mit Kundenkontakt sprechen möchtest.</p></div><div class="contact-actions"><a class="button button-light" href="mailto:marco.rohns12@gmail.com">Marco schreiben ↗</a><a class="button button-outline" href="./">Portfolio →</a></div></section>
-</main><footer><p>Die historischen Ergebnisse tragen ein Datum. In den öffentlichen Prüfläufen findest du das Ausführungsdatum und den jeweiligen Prüfumfang.</p><div><a href="datenschutz.html">Datenschutz</a><a href="impressum.html">Impressum</a></div></footer></div><script src="../arch.js?v=9" defer></script>
+</main><footer>
+    <a class="footer-brand" href="./" aria-label="Marco Rohns · Zur Startseite">Marco Rohns</a>
+    <p>Die historischen Ergebnisse tragen ein Datum. In den öffentlichen Prüfläufen findest du das Ausführungsdatum und den jeweiligen Prüfumfang.</p><div><a href="askcv.html">AskCV-Technik</a><a href="datenschutz.html">Datenschutz</a><a href="impressum.html">Impressum</a></div></footer></div><script src="../interactions.js?v=20261214es" defer></script>
 </body></html>

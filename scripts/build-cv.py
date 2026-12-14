@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the English or German public PDF CV from its Markdown source."""
+"""Build the English, German or Spanish public PDF CV from its Markdown source."""
 
 from argparse import ArgumentParser
 from html import escape
@@ -27,6 +27,15 @@ CV_LAYOUT = {
         "sections": ("Summary", "Experience", "Technical architecture & decisions",
                      "Skills", "Certifications & Education", "Languages"),
     },
+    "es": {
+        "source": "es/cv.md",
+        "output": "es/Marco_Rohns_CV_ES.pdf",
+        "title": "Marco Rohns | Currículum",
+        "subject": "Implantación de IA, gestión de grandes cuentas y coordinación técnica",
+        "footer": "Marco Rohns · CV · Página",
+        "sections": ("Perfil profesional", "Experiencia profesional", "Arquitectura y decisiones técnicas",
+                     "Competencias", "Formación y certificaciones", "Idiomas"),
+    },
     "de": {
         "source": "de/lebenslauf.md",
         "output": "de/Marco_Rohns_Lebenslauf.pdf",
@@ -40,7 +49,7 @@ CV_LAYOUT = {
 INK = colors.HexColor("#051f20")
 GREEN = colors.HexColor("#235347")
 MUTED = colors.HexColor("#52675e")
-RULE = colors.HexColor("#cbdccc")
+RULE = colors.HexColor("#f39763")
 
 
 def style(name, **options):

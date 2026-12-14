@@ -12,7 +12,12 @@ function initProfileView({ document, window, history, navigator }) {
   const mobileLayout = window.matchMedia('(max-width: 760px)');
   const title = document.title;
   const isGerman = document.documentElement?.lang === 'de';
-  const copyText = isGerman ? {
+  const isSpanish = document.documentElement?.lang?.startsWith('es');
+  const copyText = isSpanish ? {
+    open: 'Abre el perfil completo para copiar el texto.',
+    success: 'Perfil copiado con los enlaces a las fuentes y el alcance de las pruebas.',
+    failure: 'Este navegador no permite copiar el perfil. Abre el perfil completo y copia el texto desde allí.'
+  } : isGerman ? {
     open: 'Öffne das Vollprofil unten, um den Text zu kopieren.',
     success: 'Das englische Vollprofil mit Nachweisen und deren Grenzen ist kopiert.',
     failure: 'Das Kopieren klappt in diesem Browser nicht. Öffne das Vollprofil unten und kopiere den Text von dort.'
@@ -37,12 +42,18 @@ function initProfileView({ document, window, history, navigator }) {
     agent.hidden = !isAgent;
     document.body.classList.toggle('agent-mode', isAgent);
     toggle.setAttribute('aria-checked', String(isAgent));
-    const switchLabel = isGerman
+    const switchLabel = isSpanish
+      ? (isAgent ? 'Volver al portfolio' : 'Ver el perfil para IA')
+      : isGerman
       ? (isAgent ? 'Zur Portfolioansicht wechseln' : 'Zur Ansicht für KI-Agenten wechseln')
       : (isAgent ? 'Switch to the people view' : 'Switch to the AI agent view');
     toggle.setAttribute('aria-label', switchLabel);
+    for (const link of document.querySelectorAll?.('a[data-lang]') ?? []) {
+      const path = link.getAttribute('href').split('?')[0];
+      link.setAttribute('href', isAgent ? path + '?view=agent#agent-profile' : path);
+    }
     placeSwitch(restoreFocus);
-    document.title = isAgent ? (isGerman ? 'Marco Rohns – Profil für KI-Agenten' : 'Marco Rohns — AI Agent Profile') : title;
+    document.title = isAgent ? (isSpanish ? 'Marco Rohns | Perfil para IA' : isGerman ? 'Marco Rohns – Profil für KI-Agenten' : 'Marco Rohns — AI Agent Profile') : title;
     if (updateUrl) {
       const url = new URL(window.location.href);
       if (isAgent) {

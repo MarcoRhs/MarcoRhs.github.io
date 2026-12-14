@@ -11,3 +11,9 @@ https://marcorhs.github.io/askcv.html
 https://marcorhs.github.io/de/askcv.html
 https://marcorhs.github.io/evidence.html
 https://marcorhs.github.io/de/evidence.html
+https://marcorhs.github.io/es/
+https://marcorhs.github.io/es/architecture.html
+https://marcorhs.github.io/es/askcv.html
+https://marcorhs.github.io/es/evidence.html
+https://marcorhs.github.io/es/aviso-legal.html
+https://marcorhs.github.io/es/privacidad.html

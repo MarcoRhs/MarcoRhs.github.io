@@ -2,7 +2,15 @@ document.documentElement.classList.add("js");
 
 const ENDPOINT = "https://ulkqedfxgogayealzqpv.supabase.co/functions/v1/ask-cv";
 const isGerman = document.documentElement.lang === "de";
-const SUGGESTIONS = isGerman ? [
+const isSpanish = document.documentElement.lang.startsWith("es");
+const SUGGESTIONS = isSpanish ? [
+  {label: "Implantación de IA", question: "¿Qué hizo Marco para que los equipos de atención al cliente pudieran gestionar sus propios chatbots?"},
+  {label: "Gestión de cuentas", question: "¿Qué cartera gestionaba Marco en Ryte y cómo consiguió que un cliente ampliara su contrato?"},
+  {label: "Desarrollo de ManeMap", question: "¿Qué partes de ManeMap desarrolló Marco y en cuáles contó con un equipo externo o con herramientas de IA?"},
+  {label: "Adopción del producto", question: "¿Cómo utilizaba Marco los datos de uso para ayudar a sus clientes?"},
+  {label: "Integraciones", question: "¿Cómo coordinó Marco las integraciones con los clientes y el equipo técnico de e-bot7?"},
+  {label: "Encaje profesional", question: "Según su trayectoria, ¿en qué puestos encajaría Marco?"}
+] : isGerman ? [
   {label: "KI-Einführung", question: "Was hat Marco bei der Einführung von KI-Lösungen für Kunden konkret übernommen?"},
   {label: "Kundenverantwortung", question: "Welche Kundenverantwortung hatte Marco bei Ryte und was hat er dort erreicht?"},
   {label: "Eigene Entwicklung", question: "Was hat Marco bei ManeMap selbst entwickelt und wo kamen ein externes Team oder KI-Tools zum Einsatz?"},
@@ -17,7 +25,20 @@ const SUGGESTIONS = isGerman ? [
   {label: "Project delivery", question: "How has Marco coordinated integrations, customer requirements and go-live with technical teams?"},
   {label: "Role fit", question: "Which roles best match Marco's experience, based on his CV?"}
 ];
-const COPY = isGerman ? {
+const COPY = isSpanish ? {
+  rate_limited: "Se ha alcanzado el límite de hoy. Vuelve mañana o escribe directamente a Marco.",
+  refused: "Prueba a preguntar por la experiencia profesional de Marco.",
+  too_long: "Acorta la pregunta a un máximo de 600 caracteres.",
+  bad_request: "No he podido leer la pregunta. Prueba a formularla de otra manera.",
+  unavailable: "El asistente no está disponible. Vuelve a intentarlo en un minuto.",
+  not_configured: "El asistente aún no está listo. Puedes escribir directamente a Marco.",
+  upstream_error: "El servicio no ha respondido. Vuelve a intentarlo en un minuto.",
+  empty: "No ha llegado ninguna respuesta. Prueba a reformular la pregunta.",
+  invalid_answer: "La respuesta ha llegado incompleta. Vuelve a enviar tu pregunta.",
+  timeout: "La respuesta ha tardado demasiado. Vuelve a intentarlo.",
+  network: "No se puede conectar con el asistente. Comprueba tu conexión e inténtalo de nuevo.",
+  default: "No se ha podido obtener una respuesta. Vuelve a intentarlo."
+} : isGerman ? {
   rate_limited: "Du hast das Tageslimit erreicht. Frag morgen wieder oder schreib Marco direkt.",
   refused: "Das kann der Assistent hier nicht beantworten. Frag nach Marcos Arbeit oder Erfahrung.",
   too_long: "Kürze deine Frage auf höchstens 600 Zeichen.",
@@ -99,6 +120,15 @@ function formatSourceLine(sourceLine){
   const labels = sourceLine.replace(/^source:\s*/i, "").split("; ");
   const hasGap = labels.includes("not in CV");
   const evidence = labels.filter(label => label !== "not in CV");
+  if (isSpanish) {
+    if (!evidence.length) return "El CV no recoge ese dato";
+    const sections = {
+      "Summary": "Perfil profesional", "Technical architecture & decisions": "Arquitectura y decisiones técnicas",
+      "Skills": "Competencias", "Certifications & Education": "Formación y certificaciones", "Languages": "Idiomas"
+    };
+    const names = evidence.map(label => sections[label] || label.replace(/^Experience — /, ""));
+    return "Ver en el CV · " + names.join(" · ") + (hasGap ? " · Faltan algunos datos" : "");
+  }
   if (!evidence.length) return isGerman ? "Im Lebenslauf nicht angegeben" : "CV source: Not stated in the CV";
   if (isGerman) {
     const prefix = hasGap ? "Abschnitte im Lebenslauf (mit Hinweis auf eine Lücke, Englisch): " : "Abschnitte im Lebenslauf (Englisch): ";
@@ -145,7 +175,7 @@ function renderAnswer(el, text){
       el.append(p);
     }
   }
-  if (src){ const s = document.createElement("a"); s.href = isGerman ? "../resume.md" : "resume.md"; s.className = "src"; s.textContent = formatSourceLine(src); el.append(s); }
+  if (src){ const s = document.createElement("a"); s.href = isSpanish ? "cv.md" : isGerman ? "lebenslauf.md" : "resume.md"; s.className = "src"; s.textContent = formatSourceLine(src); el.append(s); }
 }
 
 async function ask(question = q.value){
@@ -156,9 +186,9 @@ async function ask(question = q.value){
   const item = document.createElement("div");
   const qe = document.createElement("div"); qe.className = "q"; qe.textContent = text;
   const ae = document.createElement("div"); ae.className = "a";
-  const st = document.createElement("span"); st.className = "status"; st.textContent = isGerman ? "Suche im Lebenslauf …" : "Thinking...";
+  const st = document.createElement("span"); st.className = "status"; st.textContent = isSpanish ? "Consultando el CV…" : isGerman ? "Suche im Lebenslauf …" : "Thinking...";
   ae.append(st); item.append(qe, ae); thread.prepend(item);
-  item.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
+  item.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "nearest" });
   if (fromInput) q.value = "";
   const history = asked.slice(-4);
   asked.push(text);
@@ -175,7 +205,7 @@ async function ask(question = q.value){
     renderAnswer(ae, data.text);
   } catch (e) {
     asked.pop();
-    if (e && e.name === "AbortError" && !timedOut){ ae.textContent = isGerman ? "Abgebrochen." : "Stopped."; }
+    if (e && e.name === "AbortError" && !timedOut){ ae.textContent = isSpanish ? "Consulta cancelada." : isGerman ? "Abgebrochen." : "Stopped."; }
     else {
       const code = timedOut ? "timeout" : (e && e.code) || (e instanceof TypeError ? "network" : "default");
       ae.textContent = "";
@@ -190,26 +220,9 @@ askBtn.onclick = () => ask();
 stopBtn.onclick = () => ctl && ctl.abort();
 q.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey){ e.preventDefault(); ask(); } });
 
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-if (!reduceMotion && "IntersectionObserver" in window) {
-  const revealItems = [...document.querySelectorAll(".reveal")];
-  const revealObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add("is-visible");
-      revealObserver.unobserve(entry.target);
-    });
-  }, {rootMargin: "0px 0px -8%", threshold: .08});
-
-  revealItems.forEach(item => {
-    item.classList.add("reveal-ready");
-    if (item.getBoundingClientRect().top < window.innerHeight * .94) item.classList.add("is-visible");
-    else revealObserver.observe(item);
-  });
-}
-
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const rotatingBorders = [...document.querySelectorAll(".rotating-border")];
-if (rotatingBorders.length && !reduceMotion) {
+if (rotatingBorders.length && !reduceMotion.matches) {
   if ("IntersectionObserver" in window) {
     const glowObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -233,12 +246,12 @@ if (productShots && screenButtons.length) {
       productShots.dataset.active = target;
       screenButtons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
       screenNotes.forEach(note => { note.hidden = note.dataset.screenNote !== target; });
-      if (screenIndex) screenIndex.textContent = target === "daily" ? "01 / 02" : "02 / 02";
+      if (screenIndex) screenIndex.textContent = target === "profile" ? "01 / 02" : "02 / 02";
     });
   });
 }
 
-if (productShots && !reduceMotion) {
+if (productShots && !reduceMotion.matches) {
   productShots.classList.add("shots-ready");
   const revealShots = () => {
     if (productShots.classList.contains("shots-visible")) return;
@@ -257,62 +270,48 @@ if (productShots && !reduceMotion) {
   }
 }
 
-const progressFill = reduceMotion ? null : document.querySelector(".scroll-progress span");
-const sectionLinks = [...document.querySelectorAll('.nav-link[href^="#"]')]
-  .map(link => ({link, section: document.querySelector(link.getAttribute("href"))}))
-  .filter(item => item.section);
-let scrollFrame = 0;
-
-function updateScrollUI(){
-  scrollFrame = 0;
-  if (progressFill) {
-    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
-    progressFill.style.transform = `scaleX(${progress})`;
-  }
-  const marker = Math.min(180, window.innerHeight * .28);
-  let activeLink = null;
-  sectionLinks.forEach(({link, section}) => {
-    const bounds = section.getBoundingClientRect();
-    if (bounds.top <= marker && bounds.bottom > marker) activeLink = link;
-  });
-  sectionLinks.forEach(({link}) => {
-    if (link === activeLink) link.setAttribute("aria-current", "location");
-    else link.removeAttribute("aria-current");
-  });
-}
-
-function requestScrollUI(){
-  if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScrollUI);
-}
-
-window.addEventListener("scroll", requestScrollUI, {passive: true});
-window.addEventListener("resize", requestScrollUI, {passive: true});
-updateScrollUI();
-
-const navToggle = $("navToggle");
-const navLinks = $("nav-links");
-if (navToggle && navLinks) {
-  const navLabels = isGerman ? ["Menü öffnen", "Menü schließen"] : ["Open navigation menu", "Close navigation menu"];
-  const setNav = (open) => {
-    navToggle.setAttribute("aria-expanded", String(open));
-    navToggle.setAttribute("aria-label", navLabels[Number(open)]);
-    navLinks.classList.toggle("is-open", open);
-  };
-  navToggle.addEventListener("click", () => setNav(navToggle.getAttribute("aria-expanded") !== "true"));
-  navLinks.addEventListener("click", (event) => {
-    if (event.target.closest(".nav-link")) setNav(false);
-  });
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && navLinks.classList.contains("is-open")) {
-      setNav(false);
-      navToggle.focus();
-    }
-  });
-  document.addEventListener("click", (event) => {
-    if (!event.target.closest("#nav-links") && !event.target.closest("#navToggle")) setNav(false);
-  });
-}
-
-
 initProfileView({ document, window, history, navigator });
+
+// The original screenshot links still work when native dialogs are unavailable.
+const viewer = $("screen-viewer");
+if (productShots && typeof viewer?.showModal === "function") {
+  const links = [...productShots.querySelectorAll("a[data-screen]")];
+  const photo = new Image(1170, 2532);
+  let opener, index;
+  function showScreen(i) {
+    index = (i + links.length) % links.length;
+    const source = links[index].querySelector("img");
+    photo.src = source.currentSrc || source.src;
+    photo.alt = source.alt;
+    if (!photo.isConnected) viewer.querySelector(".viewer-toolbar").after(photo);
+    $("viewer-label").textContent = "ManeMap · " + screenButtons[index].textContent;
+    viewer.querySelector(".viewer-index").textContent = (index + 1) + " / " + links.length;
+  }
+  links.forEach((link, i) => {
+    link.setAttribute("aria-haspopup", "dialog");
+    link.addEventListener("click", event => {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      opener = link;
+      showScreen(i);
+      viewer.showModal();
+    });
+  });
+  viewer.querySelectorAll("[data-step]").forEach(button => {
+    button.addEventListener("click", () => showScreen(index + Number(button.dataset.step)));
+  });
+  viewer.addEventListener("keydown", event => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    showScreen(index + (event.key === "ArrowLeft" ? -1 : 1));
+  });
+  viewer.querySelector("[data-close]").addEventListener("click", () => viewer.close());
+  viewer.addEventListener("click", event => {
+    if (event.target !== viewer) return;
+    const box = viewer.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) viewer.close();
+  });
+  viewer.addEventListener("close", () => {
+    if (document.activeElement === document.body) opener?.focus({ preventScroll: true });
+  });
+}

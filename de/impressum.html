@@ -10,16 +10,17 @@
 <link rel="icon" href="../assets/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="canonical" href="https://marcorhs.github.io/de/impressum.html">
-<link rel="alternate" hreflang="de" href="https://marcorhs.github.io/de/impressum.html">
 <link rel="alternate" hreflang="en" href="https://marcorhs.github.io/legal.html">
-<link rel="stylesheet" href="../style.css?v=39">
+<link rel="alternate" hreflang="de" href="https://marcorhs.github.io/de/impressum.html">
+<link rel="alternate" hreflang="es-ES" href="https://marcorhs.github.io/es/aviso-legal.html">
+<link rel="alternate" hreflang="x-default" href="https://marcorhs.github.io/legal.html">
+<link rel="stylesheet" href="../style.css?v=20261214es">
 </head>
-<body>
+<body class="detail-page legal-page">
 <a class="skip-link" href="#main">Zum Inhalt</a>
 <div class="page-shell">
   <header class="site-header">
     <a class="brand" href="./" aria-label="Marco Rohns – Startseite">
-      <img src="../photo.jpg" width="40" height="40" alt="">
       <span>Marco Rohns</span>
     </a>
     <nav aria-label="Hauptnavigation">
@@ -28,22 +29,41 @@
         <a class="nav-link" href="./#work">ManeMap</a>
         <a class="nav-link" href="architecture.html">Architektur</a>
         <a class="nav-link" href="evidence.html">Nachweise</a>
+        <a class="nav-link" href="askcv.html">AskCV-Technik</a>
         <a class="nav-link" href="./#askzone">AskCV</a>
         <a class="nav-link" href="./#contact">Kontakt</a>
-        <a class="nav-link language-link" href="../legal.html" hreflang="en" lang="en">English</a>
+        <div class="languages" role="group" aria-label="Sprachen">
+          <a class="nav-link language-link" href="../legal.html" hreflang="en" lang="en" data-lang="en" aria-label="EN · English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+          <a class="nav-link language-link" href="../es/aviso-legal.html" hreflang="es-ES" lang="es-ES" data-lang="es" aria-label="ES · Español">ES</a>
+        </div>
       </div>
-      <a class="nav-cta" href="Marco_Rohns_Lebenslauf.pdf" download>Lebenslauf</a>
+      <a class="nav-cta" href="Marco_Rohns_Lebenslauf.pdf?v=20261213b" download>Lebenslauf <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></a>
       <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menü öffnen">
         <span></span><span></span><span></span>
       </button>
     </nav>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="legal-hero" aria-labelledby="legal-title">
-      <h1 id="legal-title">Impressum</h1>
+      <div class="detail-copy">
+        <h1 id="legal-title"><em>Impressum</em></h1>
       <p>Anbieter- und Kontaktangaben zum beruflichen Portfolio von Marco Rohns.</p>
       <a class="arch-back" href="./">← Zurück zum Portfolio</a>
+      </div>
+      <div class="detail-art" aria-hidden="true">
+          <svg viewBox="0 0 360 280" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <g class="paper-sheet" transform="rotate(-10 164 138)">
+              <rect x="83" y="46" width="147" height="193" rx="14" fill="#fffdf7"/>
+              <path d="M108 123h93m-93 18h75m-75 18h92m-92 18h59" opacity=".65" stroke-width="5"/>
+              <path d="M120 71v28m-14-14h28m-24-10 20 20m0-20-20 20" stroke="#f46224" stroke-width="5"/>
+            </g>
+            <g class="paper-mark"><rect x="168" y="127" width="143" height="96" rx="11" fill="currentColor" /><circle cx="205" cy="165" r="12" fill="#fcfaf4" stroke="none"/><path d="M182 199q3-20 23-20t23 20" fill="#fcfaf4" stroke="none"/><path d="M242 163h48m-48 21h32" stroke="#ffa053" stroke-width="6"/></g>
+            <path d="M258 82l15-29m-3 40 33-15m-27 30 30 2" stroke-width="5"/>
+            <path d="M61 145q1 23 23 24-22 1-23 23-1-22-23-23 22-1 23-24Z" fill="currentColor"/>
+          </svg>
+        </div>
     </section>
 
     <div class="legal-layout">
@@ -98,10 +118,12 @@
   </main>
 
   <footer>
+    <a class="footer-brand" href="./" aria-label="Marco Rohns · Zur Startseite">Marco Rohns</a>
+
     <p>Anbieterangaben für das Portfolio auf marcorhs.github.io.</p>
-    <div><a href="./">Portfolio</a><a href="impressum.html" aria-current="page">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
+    <div><a href="askcv.html">AskCV-Technik</a><a href="./">Portfolio</a><a href="impressum.html" aria-current="page">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
   </footer>
 </div>
-<script src="../arch.js?v=9" defer></script>
+<script src="../interactions.js?v=20261214es" defer></script>
 </body>
 </html>

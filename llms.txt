@@ -1,10 +1,10 @@
 # Marco Rohns
 
-> Marco Rohns works across customer-facing AI implementation, enterprise customer success, and technical delivery. This index links to his CV, case studies, and engineering evidence in English and German.
+> Marco Rohns works across customer-facing AI implementation, enterprise customer success, and technical delivery. This index links to his CV, case studies, and engineering evidence in English, German and Spanish.
 
 At Ryte, Marco managed approximately €3 million in annual recurring revenue across roughly 90 accounts. At e-bot7, he helped enterprise teams launch conversational AI. His work connects customer requirements with integrations and adoption plans, in coordination with Product, Engineering, and Sales. At ManeMap, he develops the current Kotlin app and Supabase backend with AI-assisted implementation and testing after managing the initial external build.
 
-Marco is looking for a permanent role in AI implementation, solutions consulting, senior or technical customer success, or technical account management. He is open to full-time or suitable part-time work, remote from Uplengen, Germany, with no recurring office days and travel up to once per quarter.
+Marco is looking for a permanent role in AI implementation, solutions consulting, senior or technical customer success, or technical account management. He can start immediately and is open to full-time or suitable part-time work, remote from Uplengen, Germany, with no recurring office days and travel up to once per quarter.
 
 The CV is the primary source for dates, responsibilities, and experience. The case studies and engineering evidence describe specific work and the scope of the published tests.
 
@@ -25,6 +25,16 @@ The CV is the primary source for dates, responsibilities, and experience. The ca
 - [Engineering evidence and decisions](https://marcorhs.github.io/de/evidence.html)
 - [German CV in plain text](https://marcorhs.github.io/de/lebenslauf.md)
 - [Download the German CV PDF](https://marcorhs.github.io/de/Marco_Rohns_Lebenslauf.pdf)
+
+## Spanish (Spain)
+
+- [Portfolio y contacto](https://marcorhs.github.io/es/)
+- [Currículum en texto](https://marcorhs.github.io/es/cv.md)
+- [Currículum en PDF](https://marcorhs.github.io/es/Marco_Rohns_CV_ES.pdf)
+- [Perfil completo para IA](https://marcorhs.github.io/es/llms-full.txt)
+- [Arquitectura de ManeMap y Milo](https://marcorhs.github.io/es/architecture.html)
+- [Caso técnico de AskCV](https://marcorhs.github.io/es/askcv.html)
+- [Evidencias y decisiones técnicas](https://marcorhs.github.io/es/evidence.html)
 
 ## Optional
 

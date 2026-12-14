@@ -6,7 +6,7 @@
  *
  * Guarantees:
  * - The model sees only the CV, the rules and the visitor's questions. It has no tools and no data access.
- * - Admission counters limit requests per visitor and globally; refunds mean these are not a strict spending cap.
+ * - Every admitted model request counts toward the daily visitor and global limits.
  * - IP addresses are never stored — only a salted SHA-256 hash, kept for at most 3 days.
  * - Questions and answers are logged for 90 days without any visitor identifier.
  *
@@ -161,11 +161,6 @@ async function handle(req: Request, origin: string | null): Promise<Response> {
 
   const result = await askGemini(parsed);
   if ("error" in result) {
-    if (result.error !== "refused") {
-      EdgeRuntime.waitUntil(db.rpc("ask_cv_refund", { p_ip_hash: ipHash }).then(({ error }) => {
-        if (error) console.error("ask-cv: refund failed:", error.message);
-      }));
-    }
     return reply(result, result.error === "refused" ? 422 : 502, origin);
   }
 

@@ -52,7 +52,7 @@ Other confirmed facts:
 - Shipped capabilities: static portfolio, CV in three synchronised forms, the grounded AskCV assistant (answers from the CV, names its source section, says "not in CV" when unsupported), the architecture deep dive, and legal/privacy pages.
 - Privacy posture is a product commitment, not an implementation detail: the application database stores a salted hash rather than raw IPs (scheduled retention cleanup), questions and answers are deleted after 90 days, and the page states this to the visitor.
 - `resume.md` remains the binding factual source for page claims. No invented metrics, employers, testimonials, dates or clients may appear anywhere on the site.
-- **Bilingual DE/EN is a committed direction for the page itself** (confirmed 2026-10-12), not just for the assistant. Future work should keep copy, navigation, layouts and components translation-ready, and should not assume English-only line lengths or labels. The assistant already answers in EN/DE/ES.
+- **English, German and Spanish for Spain.** Keep all six page families, language links, CVs, video subtitles and reading modes in sync. Address visitors as *du* in German and *tú* in Spanish. Write for the local audience and test longer labels on narrow screens.
 
 ## Brand Commitments
 
@@ -69,7 +69,7 @@ Real, present in the repository:
 - `resume.md` — full CV; `Marco_Rohns_CV.pdf` — printable version.
 - ManeMap: live on the App Store (`id6758726376`) and Google Play (`com.manemap.app`) since 05.2026, with paying subscribers on monthly and annual plans. Product screenshots: `assets/manemap-home.webp`, `assets/manemap-milo.webp`.
 - `docs/threat-model.md` — trust boundaries, abuse cases, controls and remaining risks for the public assistant.
-- `docs/evaluation.md` plus `scripts/eval/` — 35 current case definitions (historical published result: 31/31 on 2 October) covering CV facts, missing information, role fit, prompt injection, forged history, German and Spanish, and recruiter questions.
+- `docs/evaluation.md` plus `scripts/eval/` — 38 current case definitions (historical published result: 31/31 on 2 October) covering CV facts, missing information, role fit, prompt injection, forged history, German and Spanish, and recruiter questions.
 - `architecture.html` — the ManeMap/Milo technical walkthrough.
 - Career facts available for proof: approximately €3 million ARR across around 90 accounts at Ryte; 10+ years client-facing delivery; promoted CSM → Senior CSM in September 2023; recovered and renewed a €10k/month enterprise account at Ryte; Ryte acquired by Semrush, e-bot7 acquired by LivePerson.
 - `photo.jpg` — current portrait (replaceable).
