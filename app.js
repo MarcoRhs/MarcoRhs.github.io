@@ -87,13 +87,13 @@ function setBusy(nextBusy){
 }
 
 function appendInline(el, text){
-  const bold = /\*\*([^*\n]+)\*\*/g;
+  const emphasis = /(\*{1,2})(?!\s)([^*\n]+?)\1/g;
   let end = 0;
-  for (const match of text.matchAll(bold)) {
+  for (const match of text.matchAll(emphasis)) {
     el.append(document.createTextNode(text.slice(end, match.index)));
-    const strong = document.createElement("strong");
-    strong.textContent = match[1];
-    el.append(strong);
+    const span = document.createElement(match[1] === "**" ? "strong" : "em");
+    span.textContent = match[2];
+    el.append(span);
     end = match.index + match[0].length;
   }
   el.append(document.createTextNode(text.slice(end)));
@@ -158,8 +158,8 @@ function renderAnswer(el, text){
     if (hasCategories && category) {
       if (!details) { details = document.createElement("dl"); details.className = "answer-details"; el.append(details); }
       const row = document.createElement("div");
-      const label = document.createElement("dt"); label.textContent = category[1];
-      const value = document.createElement("dd"); value.textContent = category[2];
+      const label = document.createElement("dt"); appendInline(label, category[1]);
+      const value = document.createElement("dd"); appendInline(value, category[2]);
       row.append(label, value); details.append(row);
       list = null;
     } else if (bullet) {
