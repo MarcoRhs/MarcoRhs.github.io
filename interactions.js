@@ -166,26 +166,7 @@
   if ("ResizeObserver" in window) new ResizeObserver(scheduleReading).observe(document.body);
   updateReading();
 
-  // Reveal once. Already-visible content, direct links and focused items stay readable.
-  if (motion.matches && "IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      }
-    }, { rootMargin: "0px 0px -24px" });
-    const blocks = document.querySelectorAll(".reveal, .detail-page .section-heading, .detail-page .credential-card, .legal-copy > section");
-    for (const block of blocks) {
-      if (block.getBoundingClientRect().top < innerHeight || block.matches(":target")) continue;
-      block.classList.add("reveal", "reveal-ready");
-      observer.observe(block);
-    }
-    motion.addEventListener("change", () => {
-      observer.disconnect();
-      blocks.forEach(block => block.classList.add("is-visible"));
-    }, { once: true });
-  }
+
 })();
 
 // Work against stable hit areas. Only the artwork and button face move.

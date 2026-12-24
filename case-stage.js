@@ -146,31 +146,13 @@
     if (focus) panels[index].focus({preventScroll:true});
   }
   // Let visitors jump to the section they chose without flying past the rest.
-  const motion = matchMedia('(prefers-reduced-motion: no-preference) and (forced-colors: none)');
-  const entrances = {
-    directions: ['.direction-card', {transform:'translateY(14px)'}],
-    earlier: ['.career-case', {transform:'translateX(-20px)'}],
-    work: ['.section-heading, .case-narrative, .product-visual', {transform:'translateY(24px) scale(.98)'}],
-    manemap: ['.case-narrative, .product-visual', {transform:'translateY(24px) scale(.98)'}],
-    askzone: ['.askbox, .chips > button', {transform:'translateY(12px) scale(.96)'}],
-    contact: ['.contact-actions > *', {transform:'translateX(26px)'}]
-  };
-  let running = [];
+  const destinations = new Set(['directions','earlier','credentials','work','manemap','askzone','contact']);
   function openSection(target) {
     if (target.id === 'directions') show(0);
     target.scrollIntoView({block:'start',behavior:'instant'});
     if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
     target.focus({preventScroll:true});
-    running.forEach(animation => animation.cancel());
-    running = [];
-    if (!motion.matches || !target.animate) return;
-    const [selector,start] = entrances[target.id];
-    const surface = target.id === 'directions' ? grid : target;
-    surface.querySelectorAll(selector).forEach((el,i) => {
-      running.push(el.animate([{...start,opacity:.35},{transform:'none',opacity:1}],{
-        duration:480,delay:Math.min(i*65,320),fill:'backwards',easing:'cubic-bezier(.16,1,.3,1)'
-      }));
-    });
+    target.dispatchEvent(new Event('portfolio:open', {bubbles:true}));
   }
   document.addEventListener('click', event => {
     const link = event.target.closest('a[href^="#"]');
@@ -180,11 +162,14 @@
     const target = document.getElementById(id);
     if (!target || !human.contains(target)) return;
     const i = getIndex(link.hash);
-    const isSection = Object.hasOwn(entrances,id);
+    const isSection = destinations.has(id);
     if (i < 0 && !isSection) return;
     event.preventDefault();
     if (location.hash !== link.hash) history.pushState(null,'',link.hash);
-    if (isSection) openSection(target);
+    if (isSection && document.startViewTransition &&
+        matchMedia('(prefers-reduced-motion:no-preference) and (forced-colors:none)').matches) {
+      document.startViewTransition(() => openSection(target));
+    } else if (isSection) openSection(target);
     else arrive(i,!nav.contains(link));
   });
   nav.addEventListener('keydown', event => {
@@ -202,7 +187,7 @@
     const id = location.hash.slice(1);
     const target = document.getElementById(id);
     if (!id || id === 'directions') show(0);
-    if (target && Object.hasOwn(entrances,id)) {
+    if (target && destinations.has(id)) {
       target.scrollIntoView({block:'start',behavior:'instant'});
     } else if (i >= 0) {
       arrive(i,false);
