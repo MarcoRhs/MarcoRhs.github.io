@@ -834,13 +834,6 @@ footer a { color: var(--ink); }
 .product-shots[data-active="milo"] > [data-screen="milo"] { --shot-lift: -10px; --shot-opacity: 1; --shot-scale: 1; }
 .product-shots > [data-screen]:nth-child(2) { margin-top: 58px; }
 
-@media (prefers-reduced-motion: no-preference) {
-  .product-shots.shots-ready:not(.shots-visible) > [data-screen] { opacity: 0; transform: translateY(34px) scale(.96); }
-  .product-shots.shots-ready.shots-visible > [data-screen] { transition-duration: var(--motion-enter); transition-timing-function: var(--ease-out); }
-  .product-shots.shots-ready.shots-visible > [data-screen]:nth-child(2) { transition-delay: 100ms; }
-  .product-shots.shots-ready.shots-visible.shots-entered > [data-screen] { transition-duration: var(--motion-fast); transition-delay: 0ms; transition-timing-function: var(--ease-standard); }
-}
-
 /* AskCV results */
 .ask-panel .thread { max-width: none; margin: 0; }
 .ask-panel .thread:not(:empty) { margin-top: 24px; margin-bottom: 0; padding-top: 22px; border-top: 1px solid rgba(113, 135, 158, .18); }
@@ -1134,16 +1127,6 @@ footer a { color: var(--ink); }
   .career-meta span:nth-child(2) { white-space: nowrap; font-size: 13px; }
   .career-case h3 { font-size: 27px; }
   .career-outcome { padding-left: 16px; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .career-illustration.is-popping-in {
-    animation: career-illustration-pop 1.15s var(--ease-standard) both;
-  }
-  @keyframes career-illustration-pop {
-    from { opacity: .35; transform: translateY(14px) scale(.82); }
-    76% { opacity: 1; transform: translateY(-2px) scale(1.04); }
-    to { opacity: 1; transform: none; }
-  }
 }
 
 .home-page .ask-section { padding: 108px 0; }
@@ -2220,7 +2203,7 @@ footer div a { overflow-wrap: anywhere; }
     transform-origin: top;
     animation: open-menu .22s var(--ease-out);
   }
-  .reveal.reveal-ready:is(:focus-within, :target), :target .reveal-ready, .product-shots.shots-ready:not(.shots-visible):focus-within > [data-screen] {
+  .reveal.reveal-ready:is(:focus-within, :target), :target .reveal-ready {
     opacity: 1 !important; transform: none !important; transition: none !important;
   }
 }
@@ -2340,7 +2323,7 @@ html:has(.screen-viewer[open]) { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce), (forced-colors: active) {
   html { scroll-behavior: auto; }
-  .reveal.reveal-ready, .product-shots.shots-ready > [data-screen] { transform: none !important; opacity: 1 !important; transition: none !important; }
+  .reveal.reveal-ready { transform: none !important; opacity: 1 !important; transition: none !important; }
   .back-top circle, .scroll-progress { display: none; }
   .nav-toggle span, .button, .portrait-rings { transition: none; }
 }

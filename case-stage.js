@@ -146,13 +146,21 @@
     if (focus) panels[index].focus({preventScroll:true});
   }
   // Let visitors jump to the section they chose without flying past the rest.
-  const destinations = new Set(['directions','earlier','credentials','work','manemap','askzone','contact']);
+  const destinations = new Set(['top','directions','earlier','credentials','work','manemap','askzone','contact']);
   function openSection(target) {
     if (target.id === 'directions') show(0);
     target.scrollIntoView({block:'start',behavior:'instant'});
     if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
     target.focus({preventScroll:true});
     target.dispatchEvent(new Event('portfolio:open', {bubbles:true}));
+  }
+  function openMenuCase(index) {
+    arrive(index,true);
+    // The page turn replaces the tab entrance only for a menu shortcut.
+    for (const animation of panels[index].getAnimations?.({subtree:true}) || []) {
+      if (animation.animationName?.startsWith('case-')) animation.cancel();
+    }
+    panels[index].dispatchEvent(new Event('portfolio:open', {bubbles:true}));
   }
   document.addEventListener('click', event => {
     const link = event.target.closest('a[href^="#"]');
@@ -166,11 +174,15 @@
     if (i < 0 && !isSection) return;
     event.preventDefault();
     if (location.hash !== link.hash) history.pushState(null,'',link.hash);
-    if (isSection && document.startViewTransition &&
+    if (!isSection && !link.closest('#nav-links')) {
+      arrive(i,!nav.contains(link));
+      return;
+    }
+    const jump = () => isSection ? openSection(target) : openMenuCase(i);
+    if (document.startViewTransition &&
         matchMedia('(prefers-reduced-motion:no-preference) and (forced-colors:none)').matches) {
-      document.startViewTransition(() => openSection(target));
-    } else if (isSection) openSection(target);
-    else arrive(i,!nav.contains(link));
+      document.startViewTransition(jump).ready.catch(() => {});
+    } else jump();
   });
   nav.addEventListener('keydown', event => {
     if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;

@@ -251,25 +251,6 @@ if (productShots && screenButtons.length) {
   });
 }
 
-if (productShots && !reduceMotion.matches) {
-  productShots.classList.add("shots-ready");
-  const revealShots = () => {
-    if (productShots.classList.contains("shots-visible")) return;
-    productShots.classList.add("shots-visible");
-    window.setTimeout(() => productShots.classList.add("shots-entered"), 850);
-  };
-  if ("IntersectionObserver" in window) {
-    const shotsObserver = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      revealShots();
-      shotsObserver.disconnect();
-    }, {rootMargin: "0px 0px -7%", threshold: .08});
-    shotsObserver.observe(productShots);
-  } else {
-    requestAnimationFrame(revealShots);
-  }
-}
-
 initProfileView({ document, window, history, navigator });
 
 // The original screenshot links still work when native dialogs are unavailable.

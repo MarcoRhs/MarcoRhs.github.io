@@ -58,6 +58,7 @@
     bar.setAttribute('aria-labelledby','credentials-title');
     function select(index) {
       cards.forEach((card, i) => {
+        if (i !== index) card.querySelector('.motion-art').classList.remove('in-frame');
         const tab = bar.children[i];
         tab.setAttribute('aria-selected', String(i === index));
         tab.tabIndex = i === index ? 0 : -1;
@@ -112,139 +113,113 @@
     });
   }
 
-  // A section can be reached by scrolling, a direct URL or a jump from another chapter.
-  // Never leave content invisible while waiting for an observer or a transition.
+  // Only the artwork or a single block enters. Controls never have their own entrance.
   if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
-  const effects = new Map();
-  const running = new Set();
   const ease = 'cubic-bezier(.18,.84,.21,1)';
-  function play(el, frames, duration = 630, delay = 0) {
-    if (!el || !motion.matches) return;
+  const running = new Set();
+  function play(el, frames, duration, delay = 0) {
     const animation = el.animate(frames,{duration,delay,easing:ease,fill:'backwards'});
     running.add(animation);
     animation.onfinish = animation.oncancel = () => running.delete(animation);
+    return animation;
   }
-  function lift(el, delay = 0, x = 0, y = 28) {
-    play(el,[{opacity:.08,translate:x+'px '+y+'px'},{opacity:1,translate:'0 0'}],570,delay);
+  function lift(el) {
+    return play(el,[{opacity:0,translate:'0 16px'},{opacity:1,translate:'0 0'}],570);
   }
-  function mask(el, delay = 0) {
-    play(el,[
+  function mask(el) {
+    return play(el,[
       {clipPath:'inset(0 0 100% -3%)',translate:'0 30px'},
       {clipPath:'inset(-8% -4% -14% -3%)',translate:'0 0'}
-    ],740,delay);
+    ],740);
   }
-  function sweep(el, delay = 0) {
-    play(el,[
-      {clipPath:'polygon(0 0, 0 0, -20% 100%, 0 100%)'},
-      {clipPath:'polygon(-10% -15%, 135% -15%, 115% 115%, -10% 115%)'}
-    ],670,delay);
+  function circle(el) {
+    return play(el,[{clipPath:'circle(0% at 50% 50%)',scale:'.86'},{clipPath:'circle(75% at 50% 50%)',scale:'1'}],710);
   }
-  function title(block) {
-    sweep(block.querySelector('.eyebrow'));
-    mask(block.querySelector('h1,h2'),65);
-    lift(block.querySelector('p:not(.eyebrow)'),145);
-  }
-  function stagger(block, selector, step = 65) {
-    block.querySelectorAll(selector).forEach((item,i) => lift(item,Math.min(i*step,280),12,19));
-  }
-  function onEntry(selector, effect) {
-    document.querySelectorAll(selector).forEach(node => effects.set(node, effect));
+  function contact(el) {
+    const reveal = play(el,[{clipPath:'circle(3% at 93% 5%)'},{clipPath:'circle(135% at 93% 5%)'}],800);
+    const signature = [...el.querySelectorAll('.closing-signature path')];
+    return [reveal,...signature.map((path,i) =>
+      play(path,[{strokeDashoffset:1},{strokeDashoffset:0}], [680,340,270][i], [390,1030,1340][i]))];
   }
 
-  onEntry('.hero-stage,.section-heading,.ask-intro,.detail-copy',title);
-  onEntry('.hero-actions', el => stagger(el,'a',105));
-  onEntry('.hero-facts', el => stagger(el,'a',90));
-  onEntry('.portfolio-video-preview,.case-nav,.topic-nav,.source-links,.store-links',el => sweep(el));
-  onEntry('.scene-adoption .project-art,.detail-art', el => {
-    play(el,[{clipPath:'circle(0% at 50% 50%)',scale:'.86'},{clipPath:'circle(75% at 50% 50%)',scale:'1'}],710);
-  });
-  onEntry('.career-earlier .career-case', el => {
-    sweep(el.querySelector('.career-meta'));
-    mask(el.querySelector('h4'),100);
-    lift(el.querySelector('p'),165);
-    lift(el.querySelector('.career-outcome'),220,34,0);
-  });
-  onEntry('.topic-stage', el => el.classList.add('in-frame'));
-  onEntry('.role-fit,.fit-panel,.case-proof,.proof-strip', el => stagger(el,':scope > *',95));
-  onEntry('.case-narrative', el => {
-    sweep(el.querySelector('.case-topline'));
-    mask(el.querySelector('h3'),95);
-    lift(el.querySelector('.case-lead'),155);
-  });
-  onEntry('.case-decisions > div', el => {
-    el.classList.add('in-frame');
-    sweep(el.querySelector('span'));
-    lift(el.querySelector('p'),85,22,0);
-  });
-  onEntry('.case-cta-row,.work-shortcuts', el => stagger(el,'a'));
-  onEntry('.screen-selector,.askbox,.case-ownership,.ownership-panel',el => lift(el));
-  onEntry('.ask-panel', el => {
-    play(el,[{clipPath:'inset(0 40% 85% round 44px)'},{clipPath:'inset(-10% round 28px)'}],650);
-    mask(el.querySelector('h3'),110);
-  });
-  onEntry('.chips',el => stagger(el,'button',54));
-  onEntry('.contact-section',el => {
-    play(el,[{clipPath:'circle(3% at 93% 5%)'},{clipPath:'circle(135% at 93% 5%)'}],800);
-    title(el);
-    stagger(el,'.contact-actions > *',90);
-    el.querySelectorAll('.closing-signature path').forEach((path,i) => {
-      play(path,[{strokeDashoffset:1},{strokeDashoffset:0}], [680,340,270][i], [390,1030,1340][i]);
-    });
-  });
-  onEntry('.detail-page :is(.credential-card,.decision-card,.arch-stage,.safety-step,.process-flow li),.agent-detail', el => {
-    const index = [...el.parentElement.children].indexOf(el);
-    lift(el,el.offsetLeft > el.parentElement.offsetLeft ? Math.min(index,4)*78 : 0,0,35);
-  });
-  onEntry('.legal-copy > section h2',el => mask(el));
-  onEntry('.chapter-link',el => lift(el,0,0,12));
-
-  const seen = new WeakSet();
-  function enter(el, replay = false) {
-    if (!motion.matches || (!replay && seen.has(el)) || !el.getClientRects().length) return;
-    seen.add(el);
-    effects.get(el)(el);
+  // Prepare the first frame before scrolling. Remove the observation *before*
+  // playing so even a transformed element crossing the threshold cannot restart.
+  const held = new Map();
+  function release(el, animate) {
+    const animations = held.get(el);
+    if (!animations) return; // A queued record can arrive after a jump.
+    observer.unobserve(el);
+    held.delete(el);
+    el.classList.remove('waiting');
+    if (animate && !animations.length) el.classList.add('in-frame');
+    for (const a of animations) animate ? a.play() : a.cancel();
   }
   const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      const el = entry.target;
-      if (entry.isIntersecting) enter(el);
-      else if (entry.boundingClientRect.bottom <= 0 || entry.boundingClientRect.top >= innerHeight - 24) {
-        seen.delete(el);
-        el.classList.remove('in-frame');
-      }
+    for (const {target,isIntersecting,boundingClientRect} of entries) {
+      if (isIntersecting) release(target, motion.matches);
+      else if (boundingClientRect.height && boundingClientRect.bottom <= 0) release(target, false);
     }
-  },{rootMargin:'0px 0px -24px'});
-  function setup() {
-    observer.disconnect();
-    for (const animation of running) animation.cancel();
-    for (const el of effects.keys()) {
-      seen.delete(el);
-      el.classList.remove('in-frame');
-      if (motion.matches) observer.observe(el);
+  }, {rootMargin:'0px 0px -12%'});
+  function onEntry(selector, effect) {
+    for (const el of document.querySelectorAll(selector)) {
+      const box = el.getBoundingClientRect();
+      if (box.height && box.bottom > 0 && box.top < innerHeight) continue;
+      const animations = effect ? [effect(el)].flat() : [];
+      for (const a of animations) {
+        a.pause();
+        a.currentTime = 0;
+      }
+      if (!effect) el.classList.add('waiting');
+      held.set(el,animations);
+      observer.observe(el);
     }
   }
-  setup();
-  motion.addEventListener('change',setup);
+  if (motion.matches) {
+    onEntry('.hero-stage h1,.section-heading h2,.ask-intro h2,.detail-copy h1',mask);
+    onEntry('.scene-adoption .project-art,.detail-art',circle);
+    onEntry('.motion-art,.case-decisions > div');
+    onEntry('.career-earlier .career-case,.case-intro,.ask-panel',lift);
+    onEntry('.detail-page :is(.credential-card,.decision-card,.arch-stage,.safety-step,.process-flow li):not(:has(a,button)),.agent-detail:not(:has(a,button))',lift);
+    onEntry('.contact-section',contact);
+  }
 
-  document.addEventListener('portfolio:open', e => {
-    if (!motion.matches) return;
-    const target = e.target;
-    for (const el of effects.keys()) {
-      if (!target.contains(el)) continue;
+  // Jump destinations and anything else visible behind the page transition
+  // are complete immediately. Unvisited sections keep their normal entrance.
+  function settle(target, viewport = false) {
+    const skip = el => {
+      // An unopened tab can still draw its diagram on the first manual visit.
+      if (target?.contains(el)) return !viewport || !el.closest('[hidden]');
+      if (!viewport) return false;
       const rect = el.getBoundingClientRect();
-      if (rect.bottom > 0 && rect.top < innerHeight) enter(el,true);
+      return rect.height && rect.bottom > 0 && rect.top < innerHeight;
+    };
+    for (const el of held.keys()) if (skip(el)) release(el,false);
+    for (const a of running) if (skip(a.effect.target)) a.cancel();
+    for (const el of document.querySelectorAll('.in-frame')) {
+      if (skip(el)) el.classList.remove('in-frame');
     }
+  }
+  document.addEventListener('portfolio:open', e => settle(e.target,true));
+  window.addEventListener('pagereveal', e => {
+    if (e.viewTransition) settle(null,true);
   });
+  document.addEventListener('focusin', e => {
+    const block = e.target.closest('.ask-panel,.contact-section,.direction-card');
+    if (block) settle(block);
+  });
+  motion.addEventListener('change', () => {
+    if (!motion.matches) settle(document.documentElement);
+  });
+
+  // User-triggered screen changes remain independent from scroll entrances.
   document.querySelectorAll('[data-screen-target]').forEach(button => {
     button.addEventListener('click',() => {
+      if (!motion.matches) return;
       const id = button.dataset.screenTarget;
       const shot = document.querySelector('[data-screen="'+id+'"] img');
-      play(shot,[{translate:(id==='milo'?'22%':'-22%')+' 0',opacity:.25,scale:'.88'},{translate:'0 0',opacity:1,scale:'1'}],565);
-      mask(document.querySelector('[data-screen-note="'+id+'"]'));
+      const note = document.querySelector('[data-screen-note="'+id+'"]');
+      if (shot) play(shot,[{translate:(id==='milo'?'22%':'-22%')+' 0',opacity:.25,scale:'.88'},{translate:'0 0',opacity:1,scale:'1'}],565);
+      if (note) mask(note);
     });
   });
-  const thread = document.getElementById('thread');
-  if (thread) new MutationObserver(() => {
-    lift(thread.querySelector(':scope > :first-child .a:not(:has(.status))'));
-  }).observe(thread,{childList:true,subtree:true});
 })();

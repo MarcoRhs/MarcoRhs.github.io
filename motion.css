@@ -131,42 +131,37 @@
   ::view-transition {pointer-events:none;}
   ::view-transition-image-pair(root) {isolation:isolate;}
   ::view-transition-old(root),::view-transition-new(root) {mix-blend-mode:normal;}
+  /* Hold only the artwork. Copy and links are always readable. */
+  .motion-art.waiting :is(.trace,.pieces),
+  .case-decisions > div.waiting::before,
+  .case-decisions > div.waiting::after {opacity:0;}
   .case-decisions > div.in-frame::before {animation:assemble .54s var(--spring) backwards;}
   .case-decisions > div.in-frame::after {animation:trace-decision .68s .12s var(--ease-out) backwards;}
   .chapter-link span {transition:background .3s,color .3s,transform .4s var(--ease-out);}
   .chapter-link:hover span {transform:translateY(4px);}
   .topic-tab {transition:color .22s, background .22s;}
-  .topic-stage.in-frame .credential-card {animation:page-turn .57s var(--ease-out) backwards;}
-  .topic-stage.in-frame #topic-panel-1 {animation-name:topic-iris;}
-  .topic-stage.in-frame #topic-panel-2 {animation-name:topic-up;}
-  .topic-stage.in-frame .topic-copy > * {animation:rise-copy .6s .12s var(--ease-out) backwards;}
-  .topic-stage.in-frame .topic-copy h3 {animation-delay:.19s;}
-  .topic-stage.in-frame .topic-copy p:last-child {animation-delay:.26s;}
-  .topic-stage.in-frame .pieces > g {transform-origin:center; transform-box:fill-box; animation:assemble .59s .16s var(--spring) backwards;}
-  .topic-stage.in-frame .pieces > g:nth-child(2) {animation-delay:.27s;}
-  .topic-stage.in-frame .pieces > g:nth-child(3) {animation-delay:.43s;}
-  .topic-stage.in-frame .pieces > g:nth-child(4) {animation-delay:.62s;}
-  .topic-stage.in-frame .pieces > g:nth-child(5) {animation-delay:.87s;}
-  .topic-stage.in-frame .trace path,.topic-stage.in-frame .monogram,.topic-stage.in-frame .check {
+  .motion-art.in-frame .pieces > g {transform-origin:center; transform-box:fill-box; animation:assemble .59s .16s var(--spring) backwards;}
+  .motion-art.in-frame .pieces > g:nth-child(2) {animation-delay:.27s;}
+  .motion-art.in-frame .pieces > g:nth-child(3) {animation-delay:.43s;}
+  .motion-art.in-frame .pieces > g:nth-child(4) {animation-delay:.62s;}
+  .motion-art.in-frame .pieces > g:nth-child(5) {animation-delay:.87s;}
+  .motion-art.in-frame .trace path,.motion-art.in-frame .monogram,.motion-art.in-frame .check {
     stroke-dasharray:1;animation:draw-link .95s .37s ease-in-out backwards;
   }
-  .topic-stage.in-frame .monogram {animation-delay:.75s;}
-  .topic-stage.in-frame .check {animation-delay:1.05s;animation-duration:.42s;}
-  .topic-stage.in-frame #topic-panel-1 .lens {animation:inspect .93s .18s var(--ease-out) backwards;}
-  .topic-stage.in-frame #topic-panel-1 .pieces > g:last-child {animation-delay:.95s;}
-  .topic-stage.in-frame #topic-panel-2 .pieces > g:nth-child(2) {animation-delay:.65s;}
-  .topic-stage.in-frame #topic-panel-2 .pieces > g:last-child {animation-delay:1.02s;}
-  .topic-stage.in-frame #topic-panel-2 .monogram {animation-delay:1.13s;}
+  .motion-art.in-frame .monogram {animation-delay:.75s;}
+  .motion-art.in-frame .check {animation-delay:1.05s;animation-duration:.42s;}
+  #topic-panel-1 .motion-art.in-frame .lens {animation:inspect-code .93s .18s var(--ease-out) backwards;}
+  #topic-panel-1 .motion-art.in-frame .pieces > g:last-child {animation-delay:.95s;}
+  #topic-panel-2 .motion-art.in-frame .pieces > g:nth-child(2) {animation-delay:.65s;}
+  #topic-panel-2 .motion-art.in-frame .pieces > g:last-child {animation-delay:1.02s;}
+  #topic-panel-2 .motion-art.in-frame .monogram {animation-delay:1.13s;}
 }
 @keyframes page-turn {
   from {clip-path:polygon(0 0,0 0,-16% 100%,0 100%);}
   to {clip-path:polygon(0 0,116% 0,100% 100%,0 100%);}
 }
-@keyframes topic-iris {from {clip-path:circle(0% at 70% 40%);}to {clip-path:circle(130% at 70% 40%);}}
-@keyframes topic-up {from {clip-path:inset(100% 0 0);}to {clip-path:inset(0);}}
-@keyframes rise-copy {from {opacity:0;transform:translateY(23px);}}
 @keyframes assemble {from {opacity:0;transform:scale(.55) rotate(-8deg);}}
-@keyframes inspect {from {opacity:0;transform:translate(-104px,34px) scale(.7);} 50% {opacity:1;}}
+@keyframes inspect-code {from {opacity:0;transform:translate(-104px,34px) scale(.7);} 50% {opacity:1;}}
 @keyframes draw-link {from {stroke-dashoffset:1;}to {stroke-dashoffset:0;}}
 
 /* The three decisions share a path through the product. */
