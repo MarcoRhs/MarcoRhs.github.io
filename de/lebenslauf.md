@@ -3,7 +3,7 @@
 **KI-Implementierung und Lösungsberatung | Enterprise Customer Success | Technische Umsetzung**
 
 Uplengen, Deutschland · marco.rohns12@gmail.com
-linkedin.com/in/marco-rohns · marcorhs.github.io/de/ · manemap.app
+linkedin.com/in/marco-rohns · marcorhs.github.io/de/ · manemap.app · [Chatbot am Flughafen Wien](https://marcorhs.github.io/de/#vienna)
 Ab sofort verfügbar · Unbefristet und remote aus Deutschland · Vollzeit oder passende Teilzeit
 
 ## Profil
@@ -22,6 +22,8 @@ Technologien: Kotlin · Compose Multiplatform · Supabase (PostgreSQL, Row Level
 - Entwickelte Prüfungen für gesundheitliche Risiken. Feste Muster und eine zusätzliche Modellklassifikation erkennen Notfallsignale vor der Antwort. Serverseitige Filter entfernen interne Kennzeichnungen und bedenkliche Angaben zu Medikamenten.
 - Verantworte Architektur, Zugriffsregeln, Tests und Freigaben. KI-Werkzeuge unterstützen die Umsetzung und Qualitätssicherung. Zeitmessungen pro Verarbeitungsschritt helfen bei der Fehlersuche.
 - Entwickelte den öffentlichen Lebenslauf-Assistenten AskCV mit Eingabeprüfung, Anfragelimits, geprüften Quellenbezeichnungen und dokumentierten Tests.
+- Nach einem Kundenhinweis fand ich heraus, dass Milo das falsche Pferdeprofil verwendete. Innerhalb eines Tages korrigierte ich die Auswahl auf dem Server.
+- Automatisierte den Tagesbericht und die Aktualisierung der Dashboards mit n8n. Behob Fehler bei API-Aufrufen und berücksichtigte die Zeitzonen der Datenquellen.
 
 ### Customer Success Manager · Senior ab September 2023 — Ryte GmbH (von Semrush übernommen)
 08.2022 – 09.2025 · Remote
@@ -41,7 +43,7 @@ Werkzeuge: Ryte-Plattform für Website-Optimierung und SEO · Jira · Confluence
 Schwerpunkt: KI-Chatbots im Kundenservice von Unternehmen
 
 - Begleitete Kundenserviceteams von der Einarbeitung bis zum Start ihrer KI-Chatbots. Verfolgte die Nutzung und Kundenzufriedenheit. Am Flughafen Wien begleitete ich als Teil des e-bot7-Teams die Einführung des Chatbots.
-- Koordinierte Übergaben an Zendesk und schulte Kundenteams in der Pflege der Chatbot-Inhalte.
+- Für den Flughafen Wien richtete ich die Übergabe an Zendesk ein, testete sie und schulte die für den Chatbot zuständige Person in der Pflege der Dialoge.
 - Konfigurierte Gesprächsabläufe, Trainingsdaten für die Sprachverarbeitung, Ausweich- und Eskalationsregeln. Stimmte REST-Schnittstellen, Datenformate, Anfragelimits und die Übergabe an Servicemitarbeitende ab.
 - Wertete Nutzungsdaten aus, um Einstiegshürden zu erkennen und Produktverbesserungen abzuleiten. Arbeitete mit Produkt, Vertrieb und Entwicklung in internationalen Teams und passte eingebettete Chat-Oberflächen mit CSS an.
 
@@ -68,7 +70,7 @@ Schwerpunkt: KI-Chatbots im Kundenservice von Unternehmen
 - **Kundenprojekte:** KI-Einführung, Enterprise Customer Success, Abstimmung mit Beteiligten, Projektmanagement, Jira, Confluence, monday.com
 - **KI und Sprachmodelle:** RAG, Vektorsuche mit pgvector, Embeddings, Prompt Engineering, Sicherheitsprüfungen, Evaluation und Wiederholungstests, Schutz vor manipulativen Anweisungen, Gemini, Claude / Anthropic API, OpenAI API, KI-Agenten, Claude Code und MCP-Anbindungen
 - **Entwicklung:** Kotlin, Compose Multiplatform, Supabase, PostgreSQL, Row Level Security, Edge Functions (Deno / TypeScript), REST-APIs, RevenueCat, Veröffentlichungen im App Store und bei Google Play
-- **Automatisierung:** Geschäftsprozesse, Make.com, Zapier, Schnittstellenanbindungen
+- **Automatisierung:** Geschäftsprozesse, n8n, Make.com, Zapier, Schnittstellenanbindungen
 
 ## Weiterbildung und Zertifikate
 

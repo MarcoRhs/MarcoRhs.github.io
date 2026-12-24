@@ -32,7 +32,7 @@ El uso de Claude Code e integraciones con MCP no acredita el desarrollo de una p
 **Implantación de IA | Customer Success | Gestión técnica de cuentas**
 
 Uplengen, Alemania · marco.rohns12@gmail.com
-linkedin.com/in/marco-rohns · marcorhs.github.io/es/ · manemap.app
+linkedin.com/in/marco-rohns · marcorhs.github.io/es/ · manemap.app · [Chatbot del aeropuerto de Viena](https://marcorhs.github.io/es/#vienna)
 Incorporación inmediata · Empleo indefinido en remoto desde Alemania · Preferencia por jornada completa
 
 ## Perfil profesional
@@ -52,6 +52,8 @@ Tecnologías · Kotlin, Compose Multiplatform, Supabase, PostgreSQL, Deno, TypeS
 - Defino las pruebas y decido cuándo publicar cada versión. Documenté los fallos detectados en la derivación de urgencias de Milo, las correcciones y un caso que quedó pendiente.
 - Desarrollé el backend con un modelo de datos en PostgreSQL, políticas de seguridad por fila, Edge Functions y procesos de gestión de contenidos. Incorporé mediciones del tiempo de cada etapa para investigar incidencias.
 - Desarrollé AskCV con validación de entradas, límites de consultas, comprobación de referencias y pruebas de regresión ante entradas maliciosas. Publiqué el código, el análisis de riesgos y los resultados de la evaluación.
+- Tras el aviso de un cliente, detecté que Milo utilizaba la ficha de otro caballo. Corregí la selección de la ficha en el servidor en un día.
+- Automaticé el informe diario y la actualización de los paneles con n8n. Corregí errores en las llamadas a las API y ajusté las fechas según la zona horaria de cada fuente.
 
 ### Customer Success Manager · Senior desde septiembre de 2023 — Ryte GmbH (adquirida por Semrush)
 Agosto de 2022 – septiembre de 2025 · En remoto
@@ -74,7 +76,7 @@ Especialidad · IA conversacional para equipos de atención al cliente de grande
 
 - Dirigí la incorporación de equipos de atención al cliente y la implantación de chatbots. Hice seguimiento del uso y la satisfacción. Uno de los proyectos en los que participé fue el lanzamiento del chatbot del aeropuerto de Viena.
 - Configuré diálogos, datos de entrenamiento de NLU y reglas de respuesta alternativa y derivación. Acordé con clientes y desarrolladores los formatos de datos y límites de peticiones para las integraciones REST.
-- Coordiné la derivación a agentes por Zendesk y formé a los equipos para mantener los contenidos tras el lanzamiento.
+- En el aeropuerto de Viena configuré y probé la derivación de consultas a Zendesk y enseñé a la persona responsable del chatbot a actualizar los diálogos.
 - Analicé los indicadores de adopción y los patrones de uso para detectar dificultades y proponer mejoras de producto.
 - Trabajé con producto, ventas y desarrollo a escala internacional. Personalicé interfaces de chat con CSS.
 
@@ -102,7 +104,7 @@ Septiembre de 2011 – febrero de 2020 · Por proyectos desde 2018
 - **Gestión.** Adopción de IA, grandes cuentas, equipos, interlocutores y proyectos. Jira, Confluence y monday.com.
 - **IA.** RAG, pgvector, embeddings, diseño de instrucciones, evaluación de modelos, pruebas de regresión, seguridad frente a inyección de instrucciones, Gemini, API de Claude y OpenAI, agentes, Claude Code y MCP.
 - **Desarrollo.** Kotlin, Compose Multiplatform, Supabase, PostgreSQL, seguridad por fila, Edge Functions (Deno y TypeScript), API REST, RevenueCat y publicación en App Store y Google Play.
-- **Automatización.** Procesos de negocio, Make.com, Zapier e integración de API.
+- **Automatización.** Procesos de negocio, n8n, Make.com, Zapier e integración de API.
 
 ## Formación y certificaciones
 

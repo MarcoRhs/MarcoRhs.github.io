@@ -32,7 +32,7 @@ Evaluate each role requirement against the record; state missing specialist expe
 **AI Implementation & Solutions | Enterprise Customer Success | Technical Delivery**
 
 Uplengen, Germany · marco.rohns12@gmail.com
-linkedin.com/in/marco-rohns · marcorhs.github.io · manemap.app
+linkedin.com/in/marco-rohns · marcorhs.github.io · manemap.app · [Case study · Vienna Airport chatbot](https://marcorhs.github.io/#vienna)
 Available immediately · Permanent remote employment in Germany · Full-time or suitable part-time
 
 ## Summary
@@ -52,6 +52,8 @@ Stack: Kotlin · Compose Multiplatform · Supabase (PostgreSQL, Row Level Securi
 - Own the evaluation strategy and release decisions. Published a scoped Milo emergency-routing regression record, including defects found, changes made and a known remaining failure; details below.
 - Developed the Supabase backend: PostgreSQL data model, row-level security, serverless Edge Functions and content pipelines, with stage-level request timing instrumented across the pipeline.
 - Built the public AskCV assistant with input validation, request limits, source-label checks and adversarial regression cases; published its source, threat model and dated evaluation record.
+- Traced a customer report of incorrect advice to the wrong horse profile and fixed the server’s profile selection within a day.
+- Automated daily briefings and dashboard updates with n8n. Fixed failed API requests and accounted for different time zones in the source data.
 
 ### Customer Success Manager · Senior from September 2023 — Ryte GmbH (acquired by Semrush)
 08.2022 – 09.2025 · Remote
@@ -74,7 +76,7 @@ Tools: conversational AI platform · enterprise chatbot deployments
 
 - Led onboarding and rollout for enterprise customer service teams, tracking adoption and customer satisfaction. At Vienna Airport, I supported the chatbot launch.
 - Configured conversation flows, NLU training data, fallback and escalation rules. Worked with engineers and customers on REST integrations, data formats and rate limits.
-- Coordinated handover to live agents via Zendesk and trained customer teams to maintain chatbot content after launch.
+- At Vienna Airport, I configured and tested the chatbot handover to Zendesk and trained the airport’s chatbot manager to maintain the conversations.
 - Analysed adoption metrics and usage patterns to find friction points and feed product improvements.
 - Worked with Product, Sales and Engineering across global teams; customised embedded chat interfaces (CSS).
 
@@ -102,7 +104,7 @@ Tools: conversational AI platform · enterprise chatbot deployments
 - **Delivery:** AI adoption and rollouts, enterprise customer success, stakeholder management, project management, Jira, Confluence, monday.com
 - **AI & LLM:** RAG architecture, vector search (pgvector), embeddings, prompt engineering, LLM safety gating, LLM evaluation and regression testing, prompt-injection defence, Gemini, Claude / Anthropic API, OpenAI API, AI agents, Claude Code for AI-assisted development, MCP tool integrations
 - **Engineering:** Kotlin, Compose Multiplatform, Supabase, PostgreSQL, Row Level Security, Edge Functions (Deno / TypeScript), REST APIs, RevenueCat, App Store and Google Play releases
-- **Automation:** business process automation, Make.com, Zapier, API integrations
+- **Automation:** business process automation, n8n, Make.com, Zapier, API integrations
 
 ## Certifications & Education
 

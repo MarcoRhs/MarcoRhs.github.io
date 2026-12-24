@@ -68,14 +68,14 @@ ROLE = style("role", fontName="Helvetica-Bold", fontSize=9.6, leading=12.6)
 DATE = style("date", fontSize=8.2, leading=11.3, textColor=MUTED)
 DETAIL = style("detail", fontSize=8.2, leading=11.3, textColor=MUTED)
 BODY = style("body", fontSize=8.9, leading=12.7)
-BULLET = style("bullet", fontSize=8.8, leading=12.4, leftIndent=9,
-               firstLineIndent=-9, spaceAfter=2)
+BULLET = style("bullet", fontSize=8.8, leading=11.8, leftIndent=9,
+               firstLineIndent=-9, spaceAfter=1.6)
 
 
 def markup(text):
     text = escape(text)
     text = re.sub(r"\[([^\]]+)\]\((https://[^)]+)\)",
-                  r'<a href="\2" color="#235347">\1</a>', text)
+                  r'<a href="\2" color="#235347"><u>\1</u></a>', text)
     return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", text)
 
 
@@ -128,7 +128,7 @@ def build(language="en"):
     title = intro[1].strip("*")
     left = [Paragraph(escape(intro[0][2:]), NAME), Spacer(1, 2),
             Paragraph(escape(title), TITLE), Spacer(1, 5)]
-    left.extend(Paragraph(escape(line), META) for line in intro[2:])
+    left.extend(Paragraph(markup(line), META) for line in intro[2:])
     photo = Image(str(ROOT / "photo.jpg"), width=25 * mm, height=25 * mm)
     header = Table([[left, photo]], colWidths=[doc.width - 28 * mm, 28 * mm])
     header.setStyle(TableStyle([
